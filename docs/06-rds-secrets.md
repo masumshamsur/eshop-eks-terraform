@@ -40,7 +40,7 @@ terraform apply
 
 ![Phase 6 apply: 7 resources and what each one needs](diagrams/phase-06-terraform-apply.svg)
 
-How the four applies fit together: [main-terraform-applies](diagrams/main-terraform-applies.svg).
+How all the applies fit together: [main-terraform-applies](diagrams/main-terraform-applies.svg).
 
 ### 2. External Secrets Operator
 This is your first Helm chart. **Helm** is a package manager for Kubernetes. A **chart** is a package. `values.yaml` holds your settings.

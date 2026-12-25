@@ -68,6 +68,8 @@ terraform -chdir=terraform apply
 
 **3 to add** (or 4, with the provider).
 
+![Phase 10 apply: 3 resources and what each one needs](diagrams/phase-10-terraform-apply.svg)
+
 ### 3. Give the role its Kubernetes rights
 
 ```bash
