@@ -1,0 +1,17 @@
+# A fixed name for a changing group of pods. ClusterIP = only reachable inside the cluster.
+# The Ingress uses this Service to find the backend pods.
+apiVersion: v1
+kind: Service
+metadata:
+  name: eshop-backend-svc
+  namespace: eshop
+  annotations:
+    # The page the load balancer opens to check these pods
+    alb.ingress.kubernetes.io/healthcheck-path: /api/health
+spec:
+  type: ClusterIP
+  selector:
+    app: eshop-backend
+  ports:
+    - port: 80
+      targetPort: http # = port 3000 in the pod

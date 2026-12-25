@@ -1,0 +1,122 @@
+# Checks the code. Needs no AWS access.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_call: # deploy.yml runs these same checks first
+
+permissions:
+  contents: read
+
+jobs:
+  frontend:
+    name: Frontend checks
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: app/frontend
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v7
+
+      - name: Install Node.js 24
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: app/frontend/package-lock.json
+
+      - name: Install packages
+        run: npm ci
+
+      - name: Check code and types (lint)
+        run: npm run lint
+
+      - name: Run unit tests
+        run: npm test
+
+      - name: Build the website
+        run: npm run build
+
+  backend:
+    name: Backend checks
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: app/backend
+    services:
+      db: # a real PostgreSQL, only for this job
+        image: postgres:17-alpine
+        env:
+          POSTGRES_DB: eshop
+          POSTGRES_USER: eshop
+          POSTGRES_PASSWORD: local-only
+        ports: ["5433:5432"]
+        options: --health-cmd "pg_isready -U eshop" --health-interval 3s --health-retries 20
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v7
+
+      - name: Install Node.js 24
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: app/backend/package-lock.json
+
+      - name: Install packages
+        run: npm ci
+
+      - name: Check code and types (lint)
+        run: npm run lint
+
+      - name: Run unit tests
+        run: npm test
+
+      - name: Run integration tests
+        run: npm run test:integration
+
+      - name: Build the backend
+        run: npm run build
+
+  images:
+    name: Build image (${{ matrix.app }})
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        app: [frontend, backend]
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v7
+
+      - name: Build the Docker image
+        run: docker build -t eshop-${{ matrix.app }}:ci app/${{ matrix.app }}
+
+  infrastructure:
+    name: Terraform and Kubernetes checks
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v7
+
+      - name: Install Terraform
+        uses: hashicorp/setup-terraform@v4
+
+      - name: Check Terraform formatting
+        run: terraform fmt -check -recursive terraform
+
+      - name: Prepare Terraform
+        run: terraform -chdir=terraform init -backend=false -input=false
+
+      - name: Validate Terraform code
+        run: terraform -chdir=terraform validate
+
+      - name: Validate Kubernetes manifests
+        run: |
+          docker run --rm -v "$PWD/kubernetes:/k8s:ro" ghcr.io/yannh/kubeconform:v0.8.0 \
+            -strict -summary -kubernetes-version 1.36.0 \
+            -schema-location default \
+            -schema-location 'https://raw.githubusercontent.com/datreeio/CRDs-catalog/main/{{.Group}}/{{.ResourceKind}}_{{.ResourceAPIVersion}}.json' \
+            /k8s

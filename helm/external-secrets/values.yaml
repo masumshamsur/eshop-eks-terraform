@@ -1,0 +1,6 @@
+# Settings for the chart external-secrets, version 2.15.0.
+installCRDs: true # teaches Kubernetes the types SecretStore and ExternalSecret
+
+serviceAccount:
+  create: true
+  name: external-secrets # terraform/secrets-manager.tf gives this name its IAM role (Pod Identity)

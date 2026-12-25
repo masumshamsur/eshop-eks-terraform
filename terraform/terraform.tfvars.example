@@ -1,0 +1,27 @@
+# Copy this file to terraform.tfvars and change what you need.
+# terraform.tfvars is in .gitignore. Never put passwords in it: this project needs none.
+
+region             = "us-east-1"
+environment        = "dev"
+cluster_name       = "eshop-eks"
+kubernetes_version = "1.36"
+
+# Who can reach the Kubernetes API. Safest: only your own IP (find it: curl -s https://checkip.amazonaws.com)
+#   allowed_api_cidrs = ["YOUR_PUBLIC_IP/32"]
+# Phase 10 (GitHub Actions) needs 0.0.0.0/0, because GitHub's runners use changing IPs.
+allowed_api_cidrs = ["0.0.0.0/0"]
+
+# Worker nodes. An AWS account on the Free plan refuses t3.medium (the default).
+# node_instance_type = "c7i-flex.large"
+
+# Cost switches
+single_nat_gateway = true  # false = one NAT Gateway per AZ
+db_multi_az        = false # true  = standby database
+
+# Phase 10: your GitHub repository
+# github_repo                 = "your-user/eshop-eks-terraform"
+# create_github_oidc_provider = false # true if your account has no GitHub OIDC provider yet
+
+# Phase 11: monitoring
+# enable_monitoring = true
+# alert_email       = "you@example.com"

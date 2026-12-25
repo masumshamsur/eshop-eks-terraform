@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="900" viewBox="0 0 1500 900" font-family="Helvetica, Arial, sans-serif">
+<title>Four applies, one project: what each one needs</title>
+<defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#222"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f6fe0"/></marker>
+    <marker id="c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/></marker>
+    <marker id="d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#a21caf"/></marker>
+    <marker id="e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c25700"/></marker>
+    <marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f8a4c"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dd344c"/></marker>
+    <style>
+      .t{font-size:13px;fill:#222}
+      .tb{font-size:14px;font-weight:700;fill:#222}
+      .lbl{font-size:13px;font-weight:600;fill:#222;text-anchor:middle}
+      .sm{font-size:12px;fill:#444}
+      .mono{font-family:Menlo,Consolas,monospace;font-size:12px;fill:#333}
+      .flow{stroke:#222;stroke-width:1.8;fill:none}
+      .cicd{stroke:#2f6fe0;stroke-width:1.8;fill:none;stroke-dasharray:6 4}
+      .api{stroke:#6b7280;stroke-width:1.6;fill:none;stroke-dasharray:4 3}
+      .s3gw{stroke:#1f8a4c;stroke-width:1.8;fill:none;stroke-dasharray:4 3}
+      .repl{stroke:#a21caf;stroke-width:1.8;fill:none;stroke-dasharray:5 3}
+    .or{stroke:#c25700;stroke-width:1.8;fill:none;stroke-dasharray:6 4}.sl{stroke:#6b7280;stroke-width:1.7;fill:none}.gn{stroke:#1f8a4c;stroke-width:2.4;fill:none}</style>
+
+</defs>
+<rect x="0" y="0" width="1500" height="900" rx="4" fill="#fff"/>
+<text x="750.0" y="50" font-size="28" font-weight="700" fill="#222" text-anchor="middle">Four applies, one project: what each one needs</text>
+<text x="750.0" y="77" font-size="14" font-weight="400" fill="#222" text-anchor="middle">23 + 17 + 4 + 7 = 51 resources · Orange arrows show what one apply takes from an earlier one</text>
+<rect x="50" y="140" width="390" height="300" rx="8" fill="#edf3fc" stroke="#2f6fe0" stroke-width="1.6"/>
+<rect x="50" y="140" width="390" height="44" rx="8" fill="#2f6fe0"/>
+<text x="66" y="168" font-size="16" font-weight="700" fill="#fff" text-anchor="start">Phase 1: network</text>
+<text x="424" y="168" font-size="14" font-weight="700" fill="#fff" text-anchor="end">23 resources</text>
+<text x="66" y="212" font-size="13" font-weight="400" fill="#222" text-anchor="start">1 VPC</text>
+<text x="66" y="234" font-size="13" font-weight="400" fill="#222" text-anchor="start">6 subnets (public, app, database)</text>
+<text x="66" y="256" font-size="13" font-weight="400" fill="#222" text-anchor="start">4 route tables + 6 links to subnets</text>
+<text x="66" y="278" font-size="13" font-weight="400" fill="#222" text-anchor="start">3 routes (1 internet, 2 NAT)</text>
+<text x="66" y="300" font-size="13" font-weight="400" fill="#222" text-anchor="start">1 Internet Gateway</text>
+<text x="66" y="322" font-size="13" font-weight="400" fill="#222" text-anchor="start">1 NAT Gateway + 1 Elastic IP</text>
+<text x="66" y="426" font-size="11" font-weight="400" fill="#555" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">terraform apply -target=... (5)</text>
+<rect x="645" y="140" width="390" height="300" rx="8" fill="#edf3fc" stroke="#2f6fe0" stroke-width="1.6"/>
+<rect x="645" y="140" width="390" height="44" rx="8" fill="#2f6fe0"/>
+<text x="661" y="168" font-size="16" font-weight="700" fill="#fff" text-anchor="start">Phase 2: EKS cluster</text>
+<text x="1019" y="168" font-size="14" font-weight="700" fill="#fff" text-anchor="end">17 resources</text>
+<text x="661" y="212" font-size="13" font-weight="400" fill="#222" text-anchor="start">1 cluster + 1 log group</text>
+<text x="661" y="234" font-size="13" font-weight="400" fill="#222" text-anchor="start">1 node group (2 worker nodes)</text>
+<text x="661" y="256" font-size="13" font-weight="400" fill="#222" text-anchor="start">4 add-ons</text>
+<text x="661" y="278" font-size="13" font-weight="400" fill="#222" text-anchor="start">3 IAM roles + 1 policy</text>
+<text x="661" y="300" font-size="13" font-weight="400" fill="#222" text-anchor="start">5 policy links</text>
+<text x="661" y="322" font-size="13" font-weight="400" fill="#222" text-anchor="start">1 Pod Identity link</text>
+<text x="661" y="426" font-size="11" font-weight="400" fill="#555" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">terraform apply -target=... (3)</text>
+<rect x="645" y="560" width="390" height="230" rx="8" fill="#edf3fc" stroke="#2f6fe0" stroke-width="1.6"/>
+<rect x="645" y="560" width="390" height="44" rx="8" fill="#2f6fe0"/>
+<text x="661" y="588" font-size="16" font-weight="700" fill="#fff" text-anchor="start">Phase 6: database</text>
+<text x="1019" y="588" font-size="14" font-weight="700" fill="#fff" text-anchor="end">7 resources</text>
+<text x="661" y="632" font-size="13" font-weight="400" fill="#222" text-anchor="start">1 PostgreSQL + 1 subnet group</text>
+<text x="661" y="654" font-size="13" font-weight="400" fill="#222" text-anchor="start">1 firewall + 1 rule</text>
+<text x="661" y="676" font-size="13" font-weight="400" fill="#222" text-anchor="start">1 IAM role + 1 permission</text>
+<text x="661" y="698" font-size="13" font-weight="400" fill="#222" text-anchor="start">1 Pod Identity link</text>
+<text x="661" y="776" font-size="11" font-weight="400" fill="#555" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">terraform apply</text>
+<rect x="1140" y="140" width="310" height="230" rx="8" fill="#edf3fc" stroke="#2f6fe0" stroke-width="1.6"/>
+<rect x="1140" y="140" width="310" height="44" rx="8" fill="#2f6fe0"/>
+<text x="1156" y="168" font-size="16" font-weight="700" fill="#fff" text-anchor="start">Phase 5: images</text>
+<text x="1434" y="168" font-size="14" font-weight="700" fill="#fff" text-anchor="end">4 resources</text>
+<text x="1156" y="212" font-size="13" font-weight="400" fill="#222" text-anchor="start">2 image repositories</text>
+<text x="1156" y="234" font-size="13" font-weight="400" fill="#222" text-anchor="start">2 cleanup rules</text>
+<text x="1156" y="356" font-size="11" font-weight="400" fill="#555" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">terraform apply -target=... (1)</text>
+<text x="1156" y="280" font-size="12.5" font-weight="400" fill="#444" text-anchor="start">Needs no other apply. You could</text>
+<text x="1156" y="298" font-size="12.5" font-weight="400" fill="#444" text-anchor="start">run it at any time.</text>
+<path d="M440 250 H641" class="or" marker-end="url(#e)"/>
+<text x="542" y="190" font-size="12.5" font-weight="400" fill="#c25700" text-anchor="middle">app subnets</text>
+<text x="542" y="208" font-size="12.5" font-weight="400" fill="#c25700" text-anchor="middle">their NAT routes</text>
+<text x="542" y="226" font-size="12.5" font-weight="400" fill="#c25700" text-anchor="middle">their links</text>
+<path d="M245 440 V675 H641" class="or" marker-end="url(#e)"/>
+<text x="440" y="640" font-size="12.5" font-weight="400" fill="#c25700" text-anchor="middle">database subnets</text>
+<text x="440" y="660" font-size="12.5" font-weight="400" fill="#c25700" text-anchor="middle">VPC</text>
+<path d="M840 440 V556" class="or" marker-end="url(#e)"/>
+<text x="856" y="490" font-size="12.5" font-weight="400" fill="#c25700" text-anchor="start">the cluster: for the firewall rule</text>
+<text x="856" y="508" font-size="12.5" font-weight="400" fill="#c25700" text-anchor="start">and the Pod Identity link</text>
+<rect x="1095" y="560" width="355" height="230" rx="6" fill="#fff" stroke="#9db7e8" stroke-width="1.5"/>
+<rect x="1095" y="560" width="355" height="38" rx="6" fill="#e6eefb" stroke="#9db7e8" stroke-width="1.5"/>
+<text x="1272.5" y="585" font-size="16" font-weight="700" fill="#2f6fe0" text-anchor="middle">Destroy goes backwards</text>
+<text x="1111" y="622" font-size="13" font-weight="400" fill="#222" text-anchor="start">✓ terraform destroy uses the same</text>
+<text x="1111" y="647" font-size="13" font-weight="400" fill="#222" text-anchor="start">  arrows in reverse.</text>
+<text x="1111" y="672" font-size="13" font-weight="400" fill="#222" text-anchor="start">✓ The database and cluster go first,</text>
+<text x="1111" y="697" font-size="13" font-weight="400" fill="#222" text-anchor="start">  the VPC goes last.</text>
+<text x="1111" y="722" font-size="13" font-weight="400" fill="#222" text-anchor="start">✓ Nothing is deleted while something</text>
+<text x="1111" y="747" font-size="13" font-weight="400" fill="#222" text-anchor="start">  else still needs it.</text>
+<text x="750" y="850" font-size="13" font-weight="400" fill="#444" text-anchor="middle">The numbers in brackets are how many -target options you used. Phase 6 needs none, because the rest already exists.</text>
+</svg>

@@ -1,0 +1,253 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1110" viewBox="0 0 1500 1110" font-family="Helvetica, Arial, sans-serif">
+<title>eShop Ingress on Amazon EKS: how a request reaches a pod</title>
+<defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#222"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f6fe0"/></marker>
+    <marker id="c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/></marker>
+    <marker id="d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#a21caf"/></marker>
+    <marker id="e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c25700"/></marker>
+    <marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f8a4c"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dd344c"/></marker>
+    <style>
+      .t{font-size:13px;fill:#222}
+      .tb{font-size:14px;font-weight:700;fill:#222}
+      .lbl{font-size:13px;font-weight:600;fill:#222;text-anchor:middle}
+      .sm{font-size:12px;fill:#444}
+      .mono{font-family:Menlo,Consolas,monospace;font-size:12px;fill:#333}
+      .flow{stroke:#222;stroke-width:1.8;fill:none}
+      .cicd{stroke:#2f6fe0;stroke-width:1.8;fill:none;stroke-dasharray:6 4}
+      .api{stroke:#6b7280;stroke-width:1.6;fill:none;stroke-dasharray:4 3}
+      .s3gw{stroke:#1f8a4c;stroke-width:1.8;fill:none;stroke-dasharray:4 3}
+      .repl{stroke:#a21caf;stroke-width:1.8;fill:none;stroke-dasharray:5 3}
+    .or{stroke:#c25700;stroke-width:1.8;fill:none;stroke-dasharray:6 4}.gn{stroke:#1f8a4c;stroke-width:2.4;fill:none}</style>
+<symbol id="i-alb" viewBox="0 0 48 48"><path fill="#8c4fff" fill-rule="evenodd" d="M33.69 34.375h2.345V32H33.69zm-6.939 0h2.375V32h-2.375zm-7.875 0h2.375V32h-2.375zm-6.91 0h2.285V32h-2.285zm6.035-17.5h12V11h-12zM37.035 30h-1.534v-3.375a1 1 0 0 0-1-1h-2.5V22.25a1 1 0 0 0-1-1h-6v-2.375h6a1 1 0 0 0 1-1V10a1 1 0 0 0-1-1h-14a1 1 0 0 0-1 1v7.875a1 1 0 0 0 1 1h6v2.375h-6a1 1 0 0 0-1 1v3.375h-2.5a1 1 0 0 0-1 1V30h-1.536a1 1 0 0 0-1 1v4.375a1 1 0 0 0 1 1h4.286a1 1 0 0 0 1-1V31a1 1 0 0 0-1-1h-.75v-2.375h4.125V30h-.75a1 1 0 0 0-1 1v4.375a1 1 0 0 0 1 1h4.375a1 1 0 0 0 1-1V31a1 1 0 0 0-1-1h-1.625v-3.375a1 1 0 0 0-1-1h-1.625V23.25h12v2.375h-1.625a1 1 0 0 0-1 1V30h-1.625a1 1 0 0 0-1 1v4.375a1 1 0 0 0 1 1h4.375a1 1 0 0 0 1-1V31a1 1 0 0 0-1-1h-.75v-2.375h4.125V30h-.811a1 1 0 0 0-1 1v4.375a1 1 0 0 0 1 1h4.345a1 1 0 0 0 1-1V31a1 1 0 0 0-1-1M24.001 44C12.972 44 4 35.028 4 24S12.972 4 24.001 4c11.028 0 20 8.972 20 20s-8.972 20-20 20m0-42C11.869 2 2 11.869 2 24s9.869 22 22.001 22c12.13 0 22-9.869 22-22s-9.87-22-22-22"/></symbol>
+<symbol id="i-awscloud" viewBox="0 0 40 40"><g fill="none" fill-rule="evenodd"><path fill="#242f3e" d="M0 0h40v40H0z"/><path fill="#fff" d="M32.698 23.9c.361.47-.4 2.4-.74 3.264-.105.262.117.365.35.168 1.512-1.284 1.904-3.975 1.593-4.363-.307-.386-2.95-.717-4.563.432-.249.177-.206.42.07.389.907-.112 2.93-.357 3.29.11m-.842 2.01c.518-.378.074-.941-.454-.72-3.513 1.464-7.327 2.173-10.8 2.173-5.143 0-10.127-1.39-14.156-3.695-.352-.202-.613.155-.319.414 3.733 3.316 8.67 5.309 14.147 5.309 3.91 0 8.451-1.208 11.582-3.481m-2.144-5.215a6.6 6.6 0 0 1-1.459-.161q-.714-.163-1.093-.373-.233-.128-.29-.258a.7.7 0 0 1-.059-.26v-.47q0-.29.216-.292.083.002.173.033.091.034.241.098.48.21 1.044.324.564.113 1.126.113.895 0 1.384-.308a.97.97 0 0 0 .49-.873.88.88 0 0 0-.258-.65q-.256-.258-.952-.484l-1.375-.421q-1.045-.325-1.517-.938a2.17 2.17 0 0 1-.472-1.347q0-.581.258-1.027.255-.445.676-.761.427-.314.99-.478A4.3 4.3 0 0 1 30.025 12q.315 0 .64.04a6.3 6.3 0 0 1 1.15.252q.248.082.4.162a.9.9 0 0 1 .28.227.5.5 0 0 1 .083.308v.436q0 .291-.217.29-.114.002-.364-.111c-.54-.24-1.15-.356-1.82-.356q-.815 0-1.262.258-.448.26-.448.827 0 .388.283.655.281.267 1.044.51l1.342.423q1.028.322 1.466.888.441.568.441 1.295 0 .6-.25 1.078-.248.477-.689.817a3.1 3.1 0 0 1-1.05.518q-.615.179-1.343.178m-12.165-.244q-.248.002-.365-.087-.117-.09-.199-.365l-2.222-7.157a1.8 1.8 0 0 1-.082-.371q0-.227.233-.227h.927q.265 0 .374.09.106.086.19.364l1.59 6.12 1.477-6.12q.066-.278.181-.364.116-.09.38-.09h.765q.263 0 .38.09.116.086.182.364l1.493 6.2 1.64-6.2q.082-.278.19-.364.109-.09.373-.09h.878q.233 0 .233.227a1 1 0 0 1-.016.144 2 2 0 0 1-.068.227l-2.286 7.157q-.083.275-.2.365-.116.088-.364.087h-.813q-.264.001-.38-.094-.116-.099-.182-.373l-1.476-5.96-1.457 5.96q-.067.274-.183.373-.116.095-.38.094zM9.94 19.449q.465 0 .98-.17.513-.17.893-.592.232-.259.324-.591.09-.33.09-.801v-.388a8 8 0 0 0-1.757-.211q-.945 0-1.408.373-.464.37-.465 1.07 0 .645.35.978.347.332.993.332m3.846-1.408q0 .517.107.825.11.31.307.664a.4.4 0 0 1 .066.209q0 .148-.182.276l-.597.39a.5.5 0 0 1-.248.08.4.4 0 0 1-.282-.128 2 2 0 0 1-.339-.43 6 6 0 0 1-.29-.544q-1.112 1.28-2.785 1.28-1.194.001-1.89-.664-.696-.664-.696-1.78 0-1.182.863-1.903.86-.72 2.32-.721.48 0 1.002.073t1.084.203v-.68q.001-1.052-.446-1.482-.446-.428-1.54-.428a4.5 4.5 0 0 0-1.02.12 7.5 7.5 0 0 0-1.02.315 3 3 0 0 1-.33.122.7.7 0 0 1-.15.024q-.199.001-.2-.292v-.452q.001-.228.068-.323.066-.099.265-.195a6 6 0 0 1 1.192-.421 6 6 0 0 1 1.476-.18c1.126 0 1.952.254 2.477.754q.787.753.788 2.275z"/></g></symbol>
+<symbol id="i-eks" viewBox="0 0 48 48"><rect width="48" height="48" rx="4" fill="#ED7100"/><g fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="M24 8l13.9 8v16L24 40l-13.9-8V16z"/><path d="M19.5 16.5v15M19.5 24.5l8.5-8M22.5 21.8l6 9.7"/></g></symbol>
+<symbol id="i-pod" viewBox="0 0 48 48"><rect width="48" height="48" rx="4" fill="#326CE5"/><g fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"><path d="M24 10l12 6v14l-12 6-12-6V16z"/><path d="M12 16l12 6 12-6M24 22v14"/></g></symbol>
+<symbol id="i-priv" viewBox="0 0 40 40"><g fill="none" fill-rule="evenodd"><path fill="#00a4a6" d="M0 0h40v40H0z"/><path fill="#fff" d="M19.536 22.049c1.106 0 2.006.899 2.006 2.005s-.9 2.006-2.006 2.006-2.006-.9-2.006-2.006.9-2.005 2.006-2.005m-.524 4.958v3.494h1v-3.489a3 3 0 0 0 2.53-2.958 3.01 3.01 0 0 0-3.006-3.005 3.01 3.01 0 0 0-3.006 3.005 3.006 3.006 0 0 0 2.482 2.953M10 33.014h19.012V18H10zm4.046-20.53A5.49 5.49 0 0 1 19.529 7a5.49 5.49 0 0 1 5.483 5.484V17H14.046zM29.512 17h-3.5v-4.516A6.49 6.49 0 0 0 19.529 6a6.49 6.49 0 0 0-6.483 6.484V17H9.5a.5.5 0 0 0-.5.5v16.014a.5.5 0 0 0 .5.5h20.012a.5.5 0 0 0 .5-.5V17.5a.5.5 0 0 0-.5-.5"/></g></symbol>
+<symbol id="i-pub" viewBox="0 0 40 40"><g fill="none" fill-rule="evenodd"><path fill="#7aa116" d="M0 0h40v40H0z"/><path fill="#fff" d="M19.536 22.049c1.106 0 2.006.899 2.006 2.005s-.9 2.006-2.006 2.006-2.006-.9-2.006-2.006.9-2.005 2.006-2.005m-.524 4.958v3.494h1v-3.489a3 3 0 0 0 2.53-2.958 3.01 3.01 0 0 0-3.006-3.005 3.01 3.01 0 0 0-3.006 3.005 3.006 3.006 0 0 0 2.482 2.953M10 33.014h19.012V18H10zm4.046-20.53A5.49 5.49 0 0 1 19.529 7a5.49 5.49 0 0 1 5.483 5.484V17H14.046zM29.512 17h-3.5v-4.516A6.49 6.49 0 0 0 19.529 6a6.49 6.49 0 0 0-6.483 6.484V17H9.5a.5.5 0 0 0-.5.5v16.014a.5.5 0 0 0 .5.5h20.012a.5.5 0 0 0 .5-.5V17.5a.5.5 0 0 0-.5-.5"/></g></symbol>
+<symbol id="i-users" viewBox="0 0 48 48"><path fill="#242f3e" fill-rule="evenodd" d="M28.639 9.286c0-2.915 2.413-5.286 5.38-5.286s5.378 2.371 5.378 5.286-2.412 5.286-5.378 5.286-5.38-2.371-5.38-5.286m11.524 7.048a11.7 11.7 0 0 0-2.035-1.001c1.97-1.31 3.269-3.531 3.269-6.047 0-4.017-3.31-7.286-7.378-7.286-4.069 0-7.38 3.269-7.38 7.286 0 2.51 1.293 4.728 3.256 6.039a11.9 11.9 0 0 0-3.546 2.1l1.303 1.518A9.77 9.77 0 0 1 34 16.572c1.802 0 3.569.505 5.109 1.461 2.74 1.702 4.538 4.692 4.844 7.967H34v2h11a1 1 0 0 0 1-1c0-4.343-2.236-8.43-5.837-10.666M8.639 9.286C8.639 6.371 11.052 4 14.019 4s5.378 2.371 5.378 5.286-2.412 5.286-5.378 5.286-5.38-2.371-5.38-5.286M14 26H4.046C4.53 20.717 8.81 16.572 14 16.572c1.802 0 3.569.505 5.109 1.461.432.269.849.575 1.24.91l1.303-1.517a11.71 11.71 0 0 0-3.524-2.093c1.97-1.31 3.269-3.531 3.269-6.047 0-4.017-3.31-7.286-7.378-7.286-4.069 0-7.38 3.269-7.38 7.286 0 2.515 1.298 4.737 3.268 6.046C5.302 17.071 2 21.638 2 27a1 1 0 0 0 1 1h11zm.046 18c.484-5.283 4.764-9.428 9.954-9.428 1.802 0 3.569.505 5.109 1.461 2.74 1.702 4.538 4.692 4.844 7.967zm4.593-16.714c0-2.915 2.413-5.286 5.38-5.286s5.378 2.371 5.378 5.286-2.412 5.286-5.378 5.286-5.38-2.371-5.38-5.286m11.524 7.048a11.7 11.7 0 0 0-2.035-1.001c1.97-1.31 3.269-3.531 3.269-6.047 0-4.017-3.31-7.286-7.378-7.286-4.069 0-7.38 3.269-7.38 7.286 0 2.515 1.298 4.737 3.268 6.046C15.302 35.071 12 39.638 12 45a1 1 0 0 0 1 1h22a1 1 0 0 0 1-1c0-4.343-2.236-8.43-5.837-10.666"/></symbol>
+<symbol id="i-vpc" viewBox="0 0 40 40"><g fill="none" fill-rule="evenodd"><path fill="#8c4fff" d="M0 0h40v40H0z"/><path fill="#fff" d="m30.97 21.03-2.943-1.264v10.49c2.545-.353 2.932-2.969 2.948-3.088zm-3.943 9.24V19.76l-3.035 1.272v6.201c.013.054.445 2.767 3.035 3.036m.306-11.723a.5.5 0 0 1 .39.001l3.945 1.692a.5.5 0 0 1 .303.46v6.533c-.183 1.447-1.357 4.063-4.527 4.063-3.075 0-4.254-2.612-4.448-3.994l-.004-6.603c0-.2.12-.383.306-.46zm5.65.637-5.461-2.406-5.53 2.327v7.128c-.001.042-.054 2.868 1.657 4.623.917.941 2.194 1.42 3.795 1.42 1.602 0 2.887-.48 3.819-1.423 1.735-1.758 1.72-4.585 1.72-4.613zM31.98 31.55c-1.127 1.144-2.654 1.725-4.536 1.725-1.884 0-3.404-.58-4.517-1.727-2.005-2.063-1.94-5.197-1.935-5.329v-7.446a.5.5 0 0 1 .305-.46l6.035-2.54a.5.5 0 0 1 .396.003l5.956 2.625c.182.08.299.26.299.457v7.375c.002.125.027 3.255-2.003 5.317m-20.988-7.314h8v1h-8c-2.811 0-4.811-2.016-4.98-5.016A4 4 0 0 1 6 19.841c0-2.509 1.318-4.223 3.817-4.979a8 8 0 0 1-.032-.647c0-2.916 1.577-5.445 4.017-6.445 3.298-1.348 7.042-.894 9.106 1.104a8.2 8.2 0 0 1 1.76 2.485c.609-.45 1.4-.66 2.349-.614 1.78.09 3.149 1.713 3.433 4.007 1.498.124 2.485.883 3.01 2.308l-.937.346c-.428-1.157-1.208-1.673-2.531-1.673a.5.5 0 0 1-.5-.47c-.138-2.338-1.406-3.463-2.526-3.519-.945-.053-1.645.22-2.08.791a.5.5 0 0 1-.472.193.5.5 0 0 1-.395-.323 7.4 7.4 0 0 0-1.807-2.814c-1.788-1.73-5.09-2.099-8.031-.895-2.063.845-3.396 3.011-3.396 5.52 0 .272.035.695.066.958a.5.5 0 0 1-.376.544C8.169 16.29 7 17.678 7 19.841c0 .101-.001.201.009.302.14 2.495 1.703 4.093 3.983 4.093"/></g></symbol>
+</defs>
+<rect x="0" y="0" width="1500" height="1110" rx="4" fill="#fff"/>
+<text x="750.0" y="50" font-size="28" font-weight="700" fill="#222" text-anchor="middle">eShop Ingress on Amazon EKS: how a request reaches a pod</text>
+<text x="750.0" y="77" font-size="14" font-weight="400" fill="#222" text-anchor="middle">Setup steps A–D run once, and again when you change the Ingress · Request steps 1–4 run for every user request</text>
+<use href="#i-users" x="82.0" y="330" width="56" height="56"/>
+<text x="110" y="402" font-size="13" font-weight="600" fill="#222" text-anchor="middle">User</text>
+<text x="110" y="417" font-size="12" font-weight="400" fill="#444" text-anchor="middle">GET /api/products</text>
+<rect x="230" y="105" width="860" height="610" rx="4" fill="none" stroke="#232f3e" stroke-width="1.5"/>
+<use href="#i-awscloud" x="230.0" y="105" width="40" height="40"/>
+<text x="280" y="129" font-size="14" font-weight="700" fill="#222" text-anchor="start">AWS Cloud · us-east-1</text>
+<rect x="560" y="122" width="340" height="96" rx="4" fill="#fdf1e6" stroke="#ed7100" stroke-width="1.6"/>
+<use href="#i-eks" x="566.0" y="130" width="28" height="28"/>
+<text x="602" y="146" font-size="14" font-weight="700" fill="#c25700" text-anchor="start">EKS control plane</text>
+<text x="602" y="161" font-size="11" font-weight="400" fill="#666" text-anchor="start">run by AWS, outside your VPC</text>
+<rect x="572" y="176" width="98" height="30" rx="4" fill="#fff" stroke="#f2c299" stroke-width="1"/>
+<text x="621.0" y="195" font-size="11" font-weight="600" fill="#222" text-anchor="middle">eshop-ingress</text>
+<rect x="676" y="176" width="98" height="30" rx="4" fill="#fff" stroke="#f2c299" stroke-width="1"/>
+<text x="725.0" y="195" font-size="11" font-weight="600" fill="#222" text-anchor="middle">frontend-svc</text>
+<rect x="780" y="176" width="106" height="30" rx="4" fill="#fff" stroke="#f2c299" stroke-width="1"/>
+<text x="833.0" y="195" font-size="11" font-weight="600" fill="#222" text-anchor="middle">backend-svc</text>
+<rect x="960" y="140" width="115" height="58" rx="4" fill="#fff" stroke="#222" stroke-width="1.2"/>
+<text x="1017" y="164" font-size="13" font-weight="700" fill="#222" text-anchor="middle">You</text>
+<text x="1017" y="182" font-size="11" font-weight="400" fill="#444" text-anchor="middle">kubectl apply</text>
+<path d="M960 170 H904" class="cicd" marker-end="url(#b)"/>
+<circle cx="932" cy="150" r="12" fill="#7b2fbe"/>
+<text x="932" y="154.5" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">A</text>
+<rect x="285" y="142" width="220" height="54" rx="4" fill="#fff" stroke="#222" stroke-width="1.2"/>
+<text x="395" y="165" font-size="12" font-weight="700" fill="#222" text-anchor="middle">AWS load balancer API</text>
+<text x="395" y="183" font-size="11" font-weight="400" fill="#444" text-anchor="middle">(Elastic Load Balancing)</text>
+<rect x="245" y="250" width="830" height="450" rx="4" fill="none" stroke="#8c4fff" stroke-width="1.5"/>
+<use href="#i-vpc" x="245.0" y="250" width="36" height="36"/>
+<text x="290" y="273" font-size="14" font-weight="700" fill="#8c4fff" text-anchor="start">eshop-vpc</text>
+<rect x="260" y="300" width="270" height="385" rx="0" fill="#eef6e7" stroke="#cfe3bf" stroke-width="1"/>
+<use href="#i-pub" x="267.0" y="307" width="24" height="24"/>
+<text x="299" y="324" font-size="13" font-weight="700" fill="#3b7a17" text-anchor="start">Public subnets</text>
+<rect x="275" y="345" width="240" height="325" rx="4" fill="#fff" stroke="#8c4fff" stroke-width="1.4"/>
+<use href="#i-alb" x="285.0" y="353" width="36" height="36"/>
+<text x="328" y="368" font-size="14" font-weight="700" fill="#222" text-anchor="start">eshop-alb</text>
+<text x="328" y="384" font-size="11" font-weight="400" fill="#666" text-anchor="start">internet-facing</text>
+<rect x="284" y="412" width="222" height="20" rx="4" fill="#f1eafc"/>
+<text x="292" y="426" font-size="12" font-weight="700" fill="#222" text-anchor="start">Listener</text>
+<text x="296" y="449" font-size="12" font-weight="400" fill="#222" text-anchor="start">• 80 (HTTP)</text>
+<text x="296" y="467" font-size="12" font-weight="400" fill="#222" text-anchor="start">• later: 443 (HTTPS)</text>
+<rect x="284" y="496" width="222" height="20" rx="4" fill="#f1eafc"/>
+<text x="292" y="510" font-size="12" font-weight="700" fill="#222" text-anchor="start">Rules, from the Ingress</text>
+<text x="296" y="533" font-size="12" font-weight="400" fill="#222" text-anchor="start">• /api*  → backend group</text>
+<text x="296" y="551" font-size="12" font-weight="400" fill="#222" text-anchor="start">• /*       → frontend group</text>
+<rect x="284" y="580" width="222" height="20" rx="4" fill="#f1eafc"/>
+<text x="292" y="594" font-size="12" font-weight="700" fill="#222" text-anchor="start">Target groups (type: ip)</text>
+<text x="296" y="617" font-size="12" font-weight="400" fill="#222" text-anchor="start">• backend: 3 pod IPs, port 3000</text>
+<text x="296" y="635" font-size="12" font-weight="400" fill="#222" text-anchor="start">• frontend: 2 pod IPs, port 8080</text>
+<rect x="580" y="300" width="480" height="385" rx="0" fill="#edf3fc" stroke="#c9dbf5" stroke-width="1"/>
+<use href="#i-priv" x="587.0" y="307" width="24" height="24"/>
+<text x="619" y="324" font-size="13" font-weight="700" fill="#2f6fe0" text-anchor="start">Private app subnets</text>
+<rect x="600" y="342" width="440" height="62" rx="4" fill="#fdf1e6" stroke="#ed7100" stroke-width="1.4"/>
+<use href="#i-pod" x="610.0" y="354" width="36" height="36"/>
+<text x="656" y="367" font-size="13" font-weight="700" fill="#c25700" text-anchor="start">AWS Load Balancer Controller</text>
+<text x="656" y="384" font-size="12" font-weight="400" fill="#444" text-anchor="start">pods that turn Ingress objects into load balancers</text>
+<path d="M890 218 V338" class="or" marker-end="url(#e)"/>
+<circle cx="890" cy="276" r="12" fill="#7b2fbe"/>
+<text x="890" y="280.5" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">B</text>
+<text x="908" y="274" font-size="12" font-weight="400" fill="#444" text-anchor="start">watches Ingress</text>
+<text x="908" y="289" font-size="12" font-weight="400" fill="#444" text-anchor="start">and Services</text>
+<path d="M790 342 V236 H400 V200" class="or" marker-end="url(#e)"/>
+<circle cx="530" cy="236" r="12" fill="#7b2fbe"/>
+<text x="530" y="240.5" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">C</text>
+<text x="414" y="228" font-size="12" font-weight="400" fill="#444" text-anchor="start">API calls</text>
+<path d="M480 196 V341" class="or" marker-end="url(#e)"/>
+<circle cx="480" cy="276" r="12" fill="#7b2fbe"/>
+<text x="480" y="280.5" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">D</text>
+<text x="462" y="280" font-size="12" font-weight="400" fill="#444" text-anchor="end">creates</text>
+<rect x="790" y="424" width="250" height="104" rx="4" fill="#fff" stroke="#c9dbf5" stroke-width="1.4"/>
+<text x="915" y="443" font-size="12" font-weight="700" fill="#222" text-anchor="middle">eshop-backend · 3 replicas</text>
+<use href="#i-pod" x="821.0" y="452" width="36" height="36"/>
+<text x="839" y="504" font-size="11" font-weight="400" fill="#444" text-anchor="middle">pod IP</text>
+<use href="#i-pod" x="897.0" y="452" width="36" height="36"/>
+<text x="915" y="504" font-size="11" font-weight="400" fill="#444" text-anchor="middle">pod IP</text>
+<use href="#i-pod" x="973.0" y="452" width="36" height="36"/>
+<text x="991" y="504" font-size="11" font-weight="400" fill="#444" text-anchor="middle">pod IP</text>
+<text x="915" y="521" font-size="11" font-weight="400" fill="#666" text-anchor="middle">:3000</text>
+<rect x="790" y="566" width="250" height="104" rx="4" fill="#fff" stroke="#c9dbf5" stroke-width="1.4"/>
+<text x="915" y="585" font-size="12" font-weight="700" fill="#222" text-anchor="middle">eshop-frontend · 2 replicas</text>
+<use href="#i-pod" x="859.0" y="594" width="36" height="36"/>
+<text x="877" y="646" font-size="11" font-weight="400" fill="#444" text-anchor="middle">pod IP</text>
+<use href="#i-pod" x="935.0" y="594" width="36" height="36"/>
+<text x="953" y="646" font-size="11" font-weight="400" fill="#444" text-anchor="middle">pod IP</text>
+<text x="915" y="663" font-size="11" font-weight="400" fill="#666" text-anchor="middle">:8080</text>
+<path d="M138 358 H271" class="gn" marker-end="url(#f)"/>
+<circle cx="200" cy="358" r="12" fill="#1f8a4c"/>
+<text x="200" y="362.5" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">2</text>
+<text x="200" y="387" font-size="11" font-weight="400" fill="#444" text-anchor="middle">HTTP :80</text>
+<rect x="40" y="190" width="150" height="66" rx="4" fill="#fff" stroke="#222" stroke-width="1.2"/>
+<text x="115" y="214" font-size="13" font-weight="700" fill="#222" text-anchor="middle">DNS</text>
+<text x="115" y="232" font-size="11" font-weight="400" fill="#444" text-anchor="middle">eshop-alb-….elb.</text>
+<text x="115" y="246" font-size="11" font-weight="400" fill="#444" text-anchor="middle">amazonaws.com</text>
+<path d="M110 326 V260" class="gn" marker-end="url(#f)"/>
+<circle cx="110" cy="294" r="12" fill="#1f8a4c"/>
+<text x="110" y="298.5" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">1</text>
+<path d="M515 476 H786" class="gn" marker-end="url(#f)"/>
+<circle cx="556" cy="476" r="12" fill="#1f8a4c"/>
+<text x="556" y="480.5" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">3</text>
+<text x="650" y="466" font-size="13" font-weight="700" fill="#1f8a4c" text-anchor="middle">/api*</text>
+<path d="M515 618 H786" class="gn" marker-end="url(#f)"/>
+<circle cx="556" cy="618" r="12" fill="#1f8a4c"/>
+<text x="556" y="622.5" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">3</text>
+<text x="650" y="608" font-size="13" font-weight="700" fill="#1f8a4c" text-anchor="middle">/*</text>
+<circle cx="752" cy="476" r="12" fill="#1f8a4c"/>
+<text x="752" y="480.5" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">4</text>
+<circle cx="752" cy="618" r="12" fill="#1f8a4c"/>
+<text x="752" y="622.5" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">4</text>
+<rect x="596" y="492" width="150" height="42" rx="4" fill="#fff" stroke="#6b7280" stroke-width="1.1" stroke-dasharray="4 3"/>
+<text x="671" y="509" font-size="11" font-weight="700" fill="#444" text-anchor="middle">eshop-backend-svc</text>
+<text x="671" y="524" font-size="11" font-weight="400" fill="#666" text-anchor="middle">list of pod IPs</text>
+<path d="M746 513 H786" class="api"/>
+<rect x="596" y="634" width="150" height="42" rx="4" fill="#fff" stroke="#6b7280" stroke-width="1.1" stroke-dasharray="4 3"/>
+<text x="671" y="651" font-size="11" font-weight="700" fill="#444" text-anchor="middle">eshop-frontend-svc</text>
+<text x="671" y="666" font-size="11" font-weight="400" fill="#666" text-anchor="middle">list of pod IPs</text>
+<path d="M746 655 H786" class="api"/>
+<rect x="1110" y="105" width="360" height="300" rx="6" fill="#fff" stroke="#cbb3ee" stroke-width="1.5"/>
+<rect x="1110" y="105" width="360" height="46" rx="6" fill="#f1eafc" stroke="#cbb3ee" stroke-width="1.5"/>
+<text x="1290" y="126" font-size="16" font-weight="700" fill="#7b2fbe" text-anchor="middle">Setup (A–D)</text>
+<text x="1290" y="143" font-size="11" font-weight="400" fill="#444" text-anchor="middle">once, and after every change</text>
+<circle cx="1134" cy="177" r="12" fill="#7b2fbe"/>
+<text x="1134" y="181.5" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">A</text>
+<text x="1158" y="178" font-size="13" font-weight="700" fill="#222" text-anchor="start">Apply</text>
+<text x="1158" y="195" font-size="12" font-weight="400" fill="#333" text-anchor="start">You send the Ingress and Services</text>
+<text x="1158" y="210" font-size="12" font-weight="400" fill="#333" text-anchor="start">to the Kubernetes API.</text>
+<circle cx="1134" cy="239" r="12" fill="#7b2fbe"/>
+<text x="1134" y="243.5" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">B</text>
+<text x="1158" y="240" font-size="13" font-weight="700" fill="#222" text-anchor="start">Watch</text>
+<text x="1158" y="257" font-size="12" font-weight="400" fill="#333" text-anchor="start">The controller sees a new Ingress with</text>
+<text x="1158" y="272" font-size="12" font-weight="400" fill="#333" text-anchor="start">class &quot;alb&quot;.</text>
+<circle cx="1134" cy="301" r="12" fill="#7b2fbe"/>
+<text x="1134" y="305.5" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">C</text>
+<text x="1158" y="302" font-size="13" font-weight="700" fill="#222" text-anchor="start">Call AWS</text>
+<text x="1158" y="319" font-size="12" font-weight="400" fill="#333" text-anchor="start">It calls the load balancer API, with its</text>
+<text x="1158" y="334" font-size="12" font-weight="400" fill="#333" text-anchor="start">own IAM role (Pod Identity).</text>
+<circle cx="1134" cy="363" r="12" fill="#7b2fbe"/>
+<text x="1134" y="367.5" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">D</text>
+<text x="1158" y="364" font-size="13" font-weight="700" fill="#222" text-anchor="start">ALB is ready</text>
+<text x="1158" y="381" font-size="12" font-weight="400" fill="#333" text-anchor="start">Listener, rules and target groups exist.</text>
+<text x="1158" y="396" font-size="12" font-weight="400" fill="#333" text-anchor="start">kubectl get ingress shows the address.</text>
+<rect x="1110" y="415" width="360" height="300" rx="6" fill="#fff" stroke="#b8d9a0" stroke-width="1.5"/>
+<rect x="1110" y="415" width="360" height="46" rx="6" fill="#eef6e7" stroke="#b8d9a0" stroke-width="1.5"/>
+<text x="1290" y="436" font-size="16" font-weight="700" fill="#1f8a4c" text-anchor="middle">Request (1–4)</text>
+<text x="1290" y="453" font-size="11" font-weight="400" fill="#444" text-anchor="middle">for every user request</text>
+<circle cx="1134" cy="487" r="12" fill="#1f8a4c"/>
+<text x="1134" y="491.5" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">1</text>
+<text x="1158" y="488" font-size="13" font-weight="700" fill="#222" text-anchor="start">DNS</text>
+<text x="1158" y="505" font-size="12" font-weight="400" fill="#333" text-anchor="start">The ALB name becomes an IP address.</text>
+<circle cx="1134" cy="549" r="12" fill="#1f8a4c"/>
+<text x="1134" y="553.5" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">2</text>
+<text x="1158" y="550" font-size="13" font-weight="700" fill="#222" text-anchor="start">Reach the ALB</text>
+<text x="1158" y="567" font-size="12" font-weight="400" fill="#333" text-anchor="start">The request enters through the</text>
+<text x="1158" y="582" font-size="12" font-weight="400" fill="#333" text-anchor="start">Internet Gateway.</text>
+<circle cx="1134" cy="611" r="12" fill="#1f8a4c"/>
+<text x="1134" y="615.5" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">3</text>
+<text x="1158" y="612" font-size="13" font-weight="700" fill="#222" text-anchor="start">Match a rule</text>
+<text x="1158" y="629" font-size="12" font-weight="400" fill="#333" text-anchor="start">Longest path wins: /api* goes to the</text>
+<text x="1158" y="644" font-size="12" font-weight="400" fill="#333" text-anchor="start">backend group, the rest to the frontend.</text>
+<circle cx="1134" cy="673" r="12" fill="#1f8a4c"/>
+<text x="1134" y="677.5" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">4</text>
+<text x="1158" y="674" font-size="13" font-weight="700" fill="#222" text-anchor="start">Go to a healthy pod</text>
+<text x="1158" y="691" font-size="12" font-weight="400" fill="#333" text-anchor="start">Straight to the pod IP. The answer goes</text>
+<text x="1158" y="706" font-size="12" font-weight="400" fill="#333" text-anchor="start">back through the ALB.</text>
+<rect x="30" y="735" width="400" height="350" rx="6" fill="#0f2138"/>
+<text x="48" y="761" font-size="13" font-weight="700" fill="#fff" text-anchor="start">kubernetes/ingress.yaml (the important part)</text>
+<text x="48" y="789" font-size="12.5" font-weight="400" fill="#d8e3f0" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">kind: Ingress</text>
+<text x="48" y="808" font-size="12.5" font-weight="400" fill="#d8e3f0" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">metadata:</text>
+<text x="48" y="827" font-size="12.5" font-weight="400" fill="#ffd27a" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">  name: eshop-ingress</text>
+<text x="48" y="846" font-size="12.5" font-weight="400" fill="#d8e3f0" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">  annotations:</text>
+<text x="48" y="865" font-size="12.5" font-weight="400" fill="#ffd27a" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">    …/scheme: internet-facing</text>
+<text x="48" y="884" font-size="12.5" font-weight="400" fill="#ffd27a" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">    …/target-type: ip</text>
+<text x="48" y="903" font-size="12.5" font-weight="400" fill="#d8e3f0" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">spec:</text>
+<text x="48" y="922" font-size="12.5" font-weight="400" fill="#ffd27a" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">  ingressClassName: alb</text>
+<text x="48" y="941" font-size="12.5" font-weight="400" fill="#d8e3f0" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">  rules:</text>
+<text x="48" y="960" font-size="12.5" font-weight="400" fill="#d8e3f0" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">    - http:</text>
+<text x="48" y="979" font-size="12.5" font-weight="400" fill="#d8e3f0" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">        paths:</text>
+<text x="48" y="998" font-size="12.5" font-weight="400" fill="#d8e3f0" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">          - path: /api</text>
+<text x="48" y="1017" font-size="12.5" font-weight="400" fill="#ffd27a" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">            backend: eshop-backend-svc:80</text>
+<text x="48" y="1036" font-size="12.5" font-weight="400" fill="#d8e3f0" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">          - path: /</text>
+<text x="48" y="1055" font-size="12.5" font-weight="400" fill="#ffd27a" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">            backend: eshop-frontend-svc:80</text>
+<text x="48" y="1075" font-size="11" font-weight="400" fill="#9fb2c8" text-anchor="start">Shortened. Open the file for the full syntax.</text>
+<rect x="450" y="735" width="470" height="350" rx="6" fill="#fff" stroke="#cbb3ee" stroke-width="1.5"/>
+<rect x="450" y="735" width="470" height="38" rx="6" fill="#f1eafc" stroke="#cbb3ee" stroke-width="1.5"/>
+<text x="685.0" y="760" font-size="16" font-weight="700" fill="#7b2fbe" text-anchor="middle">Remember</text>
+<text x="466" y="797" font-size="13" font-weight="400" fill="#222" text-anchor="start">✓ An Ingress is a list of rules, not a load balancer.</text>
+<text x="466" y="825" font-size="13" font-weight="400" fill="#222" text-anchor="start">✓ The controller builds the ALB. It never carries traffic.</text>
+<text x="466" y="853" font-size="13" font-weight="400" fill="#222" text-anchor="start">✓ The ALB carries the traffic.</text>
+<text x="466" y="881" font-size="13" font-weight="400" fill="#222" text-anchor="start">✓ With target-type ip, the ALB skips the Service and sends</text>
+<text x="466" y="909" font-size="13" font-weight="400" fill="#222" text-anchor="start">  requests straight to the pod IPs. The Service is only the list</text>
+<text x="466" y="937" font-size="13" font-weight="400" fill="#222" text-anchor="start">  that tells the controller which pods belong together.</text>
+<text x="466" y="965" font-size="13" font-weight="400" fill="#222" text-anchor="start">✓ New pod? The controller updates the target group.</text>
+<text x="466" y="993" font-size="13" font-weight="400" fill="#222" text-anchor="start">✓ No kubernetes.io/role/elb tag on the public subnets = no ALB.</text>
+<text x="466" y="1021" font-size="13" font-weight="400" fill="#222" text-anchor="start">✓ Delete the Ingress BEFORE terraform destroy. Terraform</text>
+<text x="466" y="1049" font-size="13" font-weight="400" fill="#222" text-anchor="start">  does not know this ALB and cannot delete it.</text>
+<rect x="940" y="735" width="530" height="350" rx="6" fill="#fff" stroke="#9db7e8" stroke-width="1.5"/>
+<rect x="940" y="735" width="530" height="38" rx="6" fill="#e6eefb" stroke="#9db7e8" stroke-width="1.5"/>
+<text x="1205" y="760" font-size="16" font-weight="700" fill="#2f6fe0" text-anchor="middle">Who is who</text>
+<text x="956" y="797" font-size="13" font-weight="700" fill="#222" text-anchor="start">Ingress</text>
+<text x="1130" y="797" font-size="12.5" font-weight="400" fill="#222" text-anchor="start">The routing rules, as a Kubernetes object</text>
+<text x="1130" y="814" font-size="11" font-weight="400" fill="#555" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">kubectl get ingress</text>
+<path d="M956 825 H1454" class="api"/>
+<text x="956" y="845" font-size="13" font-weight="700" fill="#222" text-anchor="start">Load Balancer Controller</text>
+<text x="1130" y="845" font-size="12.5" font-weight="400" fill="#222" text-anchor="start">Program that turns rules into an ALB</text>
+<text x="1130" y="862" font-size="11" font-weight="400" fill="#555" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">kubectl -n kube-system get pods</text>
+<path d="M956 873 H1454" class="api"/>
+<text x="956" y="893" font-size="13" font-weight="700" fill="#222" text-anchor="start">ALB</text>
+<text x="1130" y="893" font-size="12.5" font-weight="400" fill="#222" text-anchor="start">Receives all HTTP traffic from the internet</text>
+<text x="1130" y="910" font-size="11" font-weight="400" fill="#555" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">EC2 console → Load Balancers</text>
+<path d="M956 921 H1454" class="api"/>
+<text x="956" y="941" font-size="13" font-weight="700" fill="#222" text-anchor="start">Target group</text>
+<text x="1130" y="941" font-size="12.5" font-weight="400" fill="#222" text-anchor="start">The pod IPs behind one rule, and their health</text>
+<text x="1130" y="958" font-size="11" font-weight="400" fill="#555" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">EC2 console → Target Groups</text>
+<path d="M956 969 H1454" class="api"/>
+<text x="956" y="989" font-size="13" font-weight="700" fill="#222" text-anchor="start">Service</text>
+<text x="1130" y="989" font-size="12.5" font-weight="400" fill="#222" text-anchor="start">Fixed name for a changing group of pods</text>
+<text x="1130" y="1006" font-size="11" font-weight="400" fill="#555" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">kubectl get svc</text>
+<path d="M956 1017 H1454" class="api"/>
+<text x="956" y="1037" font-size="13" font-weight="700" fill="#222" text-anchor="start">Pod</text>
+<text x="1130" y="1037" font-size="12.5" font-weight="400" fill="#222" text-anchor="start">Runs your container</text>
+<text x="1130" y="1054" font-size="11" font-weight="400" fill="#555" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">kubectl get pods -o wide</text>
+</svg>

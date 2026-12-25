@@ -1,0 +1,13 @@
+# Settings for the chart eks/aws-load-balancer-controller, version 3.8.0.
+# The VPC id is different in every account, so it is given on the command line (see README.md).
+clusterName: eshop-eks
+region: us-east-1
+
+serviceAccount:
+  create: true
+  name: aws-load-balancer-controller # terraform/iam.tf gives this name its IAM role (Pod Identity)
+
+replicaCount: 2 # one works, the other takes over if it fails
+
+# We only use Ingress. Off = Services don't depend on the controller being up.
+enableServiceMutatorWebhook: false

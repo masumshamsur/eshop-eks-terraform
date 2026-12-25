@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="930" viewBox="0 0 1500 930" font-family="Helvetica, Arial, sans-serif">
+<title>Phase 6 apply: the database, 7 resources</title>
+<defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#222"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f6fe0"/></marker>
+    <marker id="c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/></marker>
+    <marker id="d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#a21caf"/></marker>
+    <marker id="e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c25700"/></marker>
+    <marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f8a4c"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dd344c"/></marker>
+    <style>
+      .t{font-size:13px;fill:#222}
+      .tb{font-size:14px;font-weight:700;fill:#222}
+      .lbl{font-size:13px;font-weight:600;fill:#222;text-anchor:middle}
+      .sm{font-size:12px;fill:#444}
+      .mono{font-family:Menlo,Consolas,monospace;font-size:12px;fill:#333}
+      .flow{stroke:#222;stroke-width:1.8;fill:none}
+      .cicd{stroke:#2f6fe0;stroke-width:1.8;fill:none;stroke-dasharray:6 4}
+      .api{stroke:#6b7280;stroke-width:1.6;fill:none;stroke-dasharray:4 3}
+      .s3gw{stroke:#1f8a4c;stroke-width:1.8;fill:none;stroke-dasharray:4 3}
+      .repl{stroke:#a21caf;stroke-width:1.8;fill:none;stroke-dasharray:5 3}
+    .or{stroke:#c25700;stroke-width:1.8;fill:none;stroke-dasharray:6 4}.sl{stroke:#6b7280;stroke-width:1.7;fill:none}.gn{stroke:#1f8a4c;stroke-width:2.4;fill:none}</style>
+
+</defs>
+<rect x="0" y="0" width="1500" height="930" rx="4" fill="#fff"/>
+<text x="750.0" y="50" font-size="28" font-weight="700" fill="#222" text-anchor="middle">Phase 6 apply: the database, 7 resources</text>
+<text x="750.0" y="77" font-size="14" font-weight="400" fill="#222" text-anchor="middle">Arrows show what must exist first · Gray boxes were already there from Phases 1 and 2</text>
+<rect x="50" y="126" width="230" height="28" rx="14" fill="#0f2138"/>
+<text x="165.0" y="145" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">already there</text>
+<rect x="440" y="126" width="230" height="28" rx="14" fill="#0f2138"/>
+<text x="555.0" y="145" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">1. first</text>
+<rect x="830" y="126" width="230" height="28" rx="14" fill="#0f2138"/>
+<text x="945.0" y="145" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">2. then</text>
+<rect x="1220" y="126" width="230" height="28" rx="14" fill="#0f2138"/>
+<text x="1335.0" y="145" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">3. last</text>
+<path d="M280 208.0 C358.0 208.0 358.0 208.0 436 208.0" class="or" marker-end="url(#e)"/>
+<path d="M280 296.0 C358.0 296.0 358.0 296.0 436 296.0" class="or" marker-end="url(#e)"/>
+<path d="M670 208.0 C748.0 208.0 748.0 233.2 826 233.2" class="sl" marker-end="url(#c)"/>
+<path d="M670 288.0 C748.0 288.0 748.0 255.2 826 255.2" class="sl" marker-end="url(#c)"/>
+<path d="M670 306.0 C748.0 306.0 748.0 352.0 826 352.0" class="sl" marker-end="url(#c)"/>
+<path d="M280 453.2 C509.32 453.2 596.6800000000001 374.0 826 374.0" class="or" marker-end="url(#e)"/>
+<path d="M280 471.2 C509.32 471.2 596.6800000000001 457.2 826 457.2" class="or" marker-end="url(#e)"/>
+<path d="M670 558.8 C748.0 558.8 748.0 477.2 826 477.2" class="sl" marker-end="url(#c)"/>
+<path d="M670 578.8 C899.3199999999999 578.8 986.6800000000001 578.8 1216 578.8" class="sl" marker-end="url(#c)"/>
+<path d="M1060 255.2 C1138.0 255.2 1138.0 554.8 1216 554.8" class="sl" marker-end="url(#c)"/>
+<rect x="50" y="172" width="230" height="72" rx="6" fill="#f3f4f6" stroke="#6b7280" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="62" y="195" font-size="14" font-weight="700" fill="#222" text-anchor="start">Database subnets</text>
+<rect x="214" y="180" width="58" height="18" rx="9" fill="#c25700"/>
+<text x="243" y="193" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">Phase 1</text>
+<text x="62" y="215" font-size="10" font-weight="400" fill="#333" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">aws_subnet</text>
+<text x="62" y="233" font-size="11.5" font-weight="400" fill="#555" text-anchor="start">.private_db</text>
+<rect x="50" y="260" width="230" height="72" rx="6" fill="#f3f4f6" stroke="#6b7280" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="62" y="283" font-size="14" font-weight="700" fill="#222" text-anchor="start">VPC</text>
+<rect x="214" y="268" width="58" height="18" rx="9" fill="#c25700"/>
+<text x="243" y="281" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">Phase 1</text>
+<text x="62" y="303" font-size="10" font-weight="400" fill="#333" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">aws_vpc</text>
+<text x="62" y="321" font-size="11.5" font-weight="400" fill="#555" text-anchor="start">.this</text>
+<rect x="50" y="427.2" width="230" height="72" rx="6" fill="#f3f4f6" stroke="#6b7280" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="62" y="450.2" font-size="14" font-weight="700" fill="#222" text-anchor="start">EKS cluster</text>
+<rect x="214" y="435.2" width="58" height="18" rx="9" fill="#c25700"/>
+<text x="243" y="448.2" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">Phase 2</text>
+<text x="62" y="470.2" font-size="10" font-weight="400" fill="#333" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">aws_eks_cluster</text>
+<text x="62" y="488.2" font-size="11.5" font-weight="400" fill="#555" text-anchor="start">.this</text>
+<rect x="440" y="172" width="230" height="72" rx="6" fill="#edf3fc" stroke="#2f6fe0" stroke-width="1.5"/>
+<text x="452" y="195" font-size="14" font-weight="700" fill="#222" text-anchor="start">DB subnet group</text>
+<text x="452" y="215" font-size="10" font-weight="400" fill="#333" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">aws_db_subnet_group</text>
+<text x="452" y="233" font-size="11.5" font-weight="400" fill="#555" text-anchor="start">.this · which subnets RDS may use</text>
+<rect x="440" y="260" width="230" height="72" rx="6" fill="#edf3fc" stroke="#2f6fe0" stroke-width="1.5"/>
+<text x="452" y="283" font-size="14" font-weight="700" fill="#222" text-anchor="start">Database firewall</text>
+<text x="452" y="303" font-size="10" font-weight="400" fill="#333" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">aws_security_group</text>
+<text x="452" y="321" font-size="11.5" font-weight="400" fill="#555" text-anchor="start">.db</text>
+<rect x="440" y="532.8" width="230" height="72" rx="6" fill="#edf3fc" stroke="#2f6fe0" stroke-width="1.5"/>
+<text x="452" y="555.8" font-size="14" font-weight="700" fill="#222" text-anchor="start">Operator role</text>
+<text x="452" y="575.8" font-size="10" font-weight="400" fill="#333" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">aws_iam_role</text>
+<text x="452" y="593.8" font-size="11.5" font-weight="400" fill="#555" text-anchor="start">.external_secrets · needs nothing</text>
+<rect x="830" y="207.2" width="230" height="72" rx="6" fill="#edf3fc" stroke="#2f6fe0" stroke-width="1.5"/>
+<text x="842" y="230.2" font-size="14" font-weight="700" fill="#222" text-anchor="start">PostgreSQL database</text>
+<text x="842" y="250.2" font-size="10" font-weight="400" fill="#333" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">aws_db_instance</text>
+<text x="842" y="268.2" font-size="11.5" font-weight="400" fill="#555" text-anchor="start">.this · about 10 minutes</text>
+<rect x="830" y="326.0" width="230" height="72" rx="6" fill="#edf3fc" stroke="#2f6fe0" stroke-width="1.5"/>
+<text x="842" y="349.0" font-size="14" font-weight="700" fill="#222" text-anchor="start">Firewall rule</text>
+<text x="842" y="369.0" font-size="10" font-weight="400" fill="#333" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">aws_vpc_security_group_ingress_rule</text>
+<text x="842" y="387.0" font-size="11.5" font-weight="400" fill="#555" text-anchor="start">.db_from_eks · port 5432</text>
+<rect x="830" y="427.2" width="230" height="72" rx="6" fill="#edf3fc" stroke="#2f6fe0" stroke-width="1.5"/>
+<text x="842" y="450.2" font-size="14" font-weight="700" fill="#222" text-anchor="start">Pod Identity link</text>
+<text x="842" y="470.2" font-size="10" font-weight="400" fill="#333" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">aws_eks_pod_identity_association</text>
+<text x="842" y="488.2" font-size="11.5" font-weight="400" fill="#555" text-anchor="start">.external_secrets · role → pods</text>
+<rect x="1220" y="532.8" width="230" height="72" rx="6" fill="#edf3fc" stroke="#2f6fe0" stroke-width="1.5"/>
+<text x="1232" y="555.8" font-size="14" font-weight="700" fill="#222" text-anchor="start">Permission on role</text>
+<text x="1232" y="575.8" font-size="10" font-weight="400" fill="#333" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">aws_iam_role_policy</text>
+<text x="1232" y="593.8" font-size="11.5" font-weight="400" fill="#555" text-anchor="start">.external_secrets · read 1 secret</text>
+<rect x="1220" y="207.2" width="230" height="72" rx="6" fill="#fff" stroke="#c25700" stroke-width="1.4" stroke-dasharray="4 3"/>
+<text x="1232" y="230.2" font-size="14" font-weight="700" fill="#222" text-anchor="start">Password secret</text>
+<text x="1232" y="250.2" font-size="11.5" font-weight="400" fill="#555" text-anchor="start">made by RDS, not by Terraform,</text>
+<text x="1232" y="266.2" font-size="11.5" font-weight="400" fill="#555" text-anchor="start">so it is not one of the 7</text>
+<path d="M1060 231.2 H1216" class="sl" marker-end="url(#c)"/>
+<text x="1140" y="223.2" font-size="11.5" font-weight="400" fill="#444" text-anchor="middle">creates</text>
+<text x="1238" y="400.8" font-size="12" font-weight="400" fill="#444" text-anchor="start">waits for the database: it needs</text>
+<text x="1238" y="416.8" font-size="12" font-weight="400" fill="#444" text-anchor="start">the secret&#x27;s address (ARN)</text>
+<rect x="50" y="655" width="430" height="250" rx="6" fill="#0f2138"/>
+<text x="68" y="682" font-size="14" font-weight="700" fill="#fff" text-anchor="start">The command</text>
+<text x="68" y="709" font-size="11.5" font-weight="400" fill="#d8e3f0" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">terraform apply</text>
+<text x="68" y="728" font-size="11.5" font-weight="400" fill="#d8e3f0" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve"></text>
+<text x="68" y="747" font-size="11.5" font-weight="400" fill="#d8e3f0" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">No -target: everything else that is</text>
+<text x="68" y="766" font-size="11.5" font-weight="400" fill="#d8e3f0" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">switched on already exists.</text>
+<path d="M68 848 H108" stroke="#c3ccd8" stroke-width="2"/>
+<text x="118" y="853" font-size="11.5" font-weight="400" fill="#d8e3f0" text-anchor="start">made in this apply, and needed by the next box</text>
+<path d="M68 872 H108" stroke="#ffb070" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="118" y="877" font-size="11.5" font-weight="400" fill="#d8e3f0" text-anchor="start">comes from an earlier apply (gray box)</text>
+<rect x="500" y="655" width="475" height="250" rx="6" fill="#fff" stroke="#9db7e8" stroke-width="1.5"/>
+<rect x="500" y="655" width="475" height="38" rx="6" fill="#e6eefb" stroke="#9db7e8" stroke-width="1.5"/>
+<text x="737.5" y="680" font-size="16" font-weight="700" fill="#2f6fe0" text-anchor="middle">Why this order?</text>
+<text x="516" y="717" font-size="13" font-weight="400" fill="#222" text-anchor="start">✓ The database needs its subnets and firewall.</text>
+<text x="516" y="741" font-size="13" font-weight="400" fill="#222" text-anchor="start">✓ The firewall rule names the cluster, not an IP</text>
+<text x="516" y="765" font-size="13" font-weight="400" fill="#222" text-anchor="start">  range: only nodes and pods may connect.</text>
+<text x="516" y="789" font-size="13" font-weight="400" fill="#222" text-anchor="start">✓ The permission comes last. It names one secret,</text>
+<text x="516" y="813" font-size="13" font-weight="400" fill="#222" text-anchor="start">  and RDS makes that secret with the database.</text>
+<rect x="995" y="655" width="455" height="250" rx="6" fill="#fff" stroke="#f0b98a" stroke-width="1.5"/>
+<rect x="995" y="655" width="455" height="38" rx="6" fill="#fdf1e6" stroke="#f0b98a" stroke-width="1.5"/>
+<text x="1222.5" y="680" font-size="16" font-weight="700" fill="#c25700" text-anchor="middle">Links to the other applies</text>
+<text x="1011" y="717" font-size="13" font-weight="400" fill="#222" text-anchor="start">Needs from Phase 1:  db subnets, VPC</text>
+<text x="1011" y="741" font-size="13" font-weight="400" fill="#222" text-anchor="start">Needs from Phase 2:  the cluster</text>
+<text x="1011" y="765" font-size="13" font-weight="400" fill="#222" text-anchor="start"></text>
+<text x="1011" y="789" font-size="13" font-weight="400" fill="#222" text-anchor="start">Used later by:</text>
+<text x="1011" y="813" font-size="13" font-weight="400" fill="#222" text-anchor="start">• Helm (step 2): the operator uses the role</text>
+<text x="1011" y="837" font-size="13" font-weight="400" fill="#222" text-anchor="start">• Phase 7: the backend connects to the database</text>
+</svg>

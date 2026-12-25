@@ -1,0 +1,211 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1110" viewBox="0 0 1500 1110" font-family="Helvetica, Arial, sans-serif">
+<title>eShop security groups: who may connect to whom</title>
+<defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#222"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f6fe0"/></marker>
+    <marker id="c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/></marker>
+    <marker id="d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#a21caf"/></marker>
+    <marker id="e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c25700"/></marker>
+    <marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f8a4c"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dd344c"/></marker>
+    <style>
+      .t{font-size:13px;fill:#222}
+      .tb{font-size:14px;font-weight:700;fill:#222}
+      .lbl{font-size:13px;font-weight:600;fill:#222;text-anchor:middle}
+      .sm{font-size:12px;fill:#444}
+      .mono{font-family:Menlo,Consolas,monospace;font-size:12px;fill:#333}
+      .flow{stroke:#222;stroke-width:1.8;fill:none}
+      .cicd{stroke:#2f6fe0;stroke-width:1.8;fill:none;stroke-dasharray:6 4}
+      .api{stroke:#6b7280;stroke-width:1.6;fill:none;stroke-dasharray:4 3}
+      .s3gw{stroke:#1f8a4c;stroke-width:1.8;fill:none;stroke-dasharray:4 3}
+      .repl{stroke:#a21caf;stroke-width:1.8;fill:none;stroke-dasharray:5 3}
+    .or{stroke:#c25700;stroke-width:1.8;fill:none;stroke-dasharray:6 4}.gn{stroke:#1f8a4c;stroke-width:2.4;fill:none}</style>
+<symbol id="i-alb" viewBox="0 0 48 48"><path fill="#8c4fff" fill-rule="evenodd" d="M33.69 34.375h2.345V32H33.69zm-6.939 0h2.375V32h-2.375zm-7.875 0h2.375V32h-2.375zm-6.91 0h2.285V32h-2.285zm6.035-17.5h12V11h-12zM37.035 30h-1.534v-3.375a1 1 0 0 0-1-1h-2.5V22.25a1 1 0 0 0-1-1h-6v-2.375h6a1 1 0 0 0 1-1V10a1 1 0 0 0-1-1h-14a1 1 0 0 0-1 1v7.875a1 1 0 0 0 1 1h6v2.375h-6a1 1 0 0 0-1 1v3.375h-2.5a1 1 0 0 0-1 1V30h-1.536a1 1 0 0 0-1 1v4.375a1 1 0 0 0 1 1h4.286a1 1 0 0 0 1-1V31a1 1 0 0 0-1-1h-.75v-2.375h4.125V30h-.75a1 1 0 0 0-1 1v4.375a1 1 0 0 0 1 1h4.375a1 1 0 0 0 1-1V31a1 1 0 0 0-1-1h-1.625v-3.375a1 1 0 0 0-1-1h-1.625V23.25h12v2.375h-1.625a1 1 0 0 0-1 1V30h-1.625a1 1 0 0 0-1 1v4.375a1 1 0 0 0 1 1h4.375a1 1 0 0 0 1-1V31a1 1 0 0 0-1-1h-.75v-2.375h4.125V30h-.811a1 1 0 0 0-1 1v4.375a1 1 0 0 0 1 1h4.345a1 1 0 0 0 1-1V31a1 1 0 0 0-1-1M24.001 44C12.972 44 4 35.028 4 24S12.972 4 24.001 4c11.028 0 20 8.972 20 20s-8.972 20-20 20m0-42C11.869 2 2 11.869 2 24s9.869 22 22.001 22c12.13 0 22-9.869 22-22s-9.87-22-22-22"/></symbol>
+<symbol id="i-awscloud" viewBox="0 0 40 40"><g fill="none" fill-rule="evenodd"><path fill="#242f3e" d="M0 0h40v40H0z"/><path fill="#fff" d="M32.698 23.9c.361.47-.4 2.4-.74 3.264-.105.262.117.365.35.168 1.512-1.284 1.904-3.975 1.593-4.363-.307-.386-2.95-.717-4.563.432-.249.177-.206.42.07.389.907-.112 2.93-.357 3.29.11m-.842 2.01c.518-.378.074-.941-.454-.72-3.513 1.464-7.327 2.173-10.8 2.173-5.143 0-10.127-1.39-14.156-3.695-.352-.202-.613.155-.319.414 3.733 3.316 8.67 5.309 14.147 5.309 3.91 0 8.451-1.208 11.582-3.481m-2.144-5.215a6.6 6.6 0 0 1-1.459-.161q-.714-.163-1.093-.373-.233-.128-.29-.258a.7.7 0 0 1-.059-.26v-.47q0-.29.216-.292.083.002.173.033.091.034.241.098.48.21 1.044.324.564.113 1.126.113.895 0 1.384-.308a.97.97 0 0 0 .49-.873.88.88 0 0 0-.258-.65q-.256-.258-.952-.484l-1.375-.421q-1.045-.325-1.517-.938a2.17 2.17 0 0 1-.472-1.347q0-.581.258-1.027.255-.445.676-.761.427-.314.99-.478A4.3 4.3 0 0 1 30.025 12q.315 0 .64.04a6.3 6.3 0 0 1 1.15.252q.248.082.4.162a.9.9 0 0 1 .28.227.5.5 0 0 1 .083.308v.436q0 .291-.217.29-.114.002-.364-.111c-.54-.24-1.15-.356-1.82-.356q-.815 0-1.262.258-.448.26-.448.827 0 .388.283.655.281.267 1.044.51l1.342.423q1.028.322 1.466.888.441.568.441 1.295 0 .6-.25 1.078-.248.477-.689.817a3.1 3.1 0 0 1-1.05.518q-.615.179-1.343.178m-12.165-.244q-.248.002-.365-.087-.117-.09-.199-.365l-2.222-7.157a1.8 1.8 0 0 1-.082-.371q0-.227.233-.227h.927q.265 0 .374.09.106.086.19.364l1.59 6.12 1.477-6.12q.066-.278.181-.364.116-.09.38-.09h.765q.263 0 .38.09.116.086.182.364l1.493 6.2 1.64-6.2q.082-.278.19-.364.109-.09.373-.09h.878q.233 0 .233.227a1 1 0 0 1-.016.144 2 2 0 0 1-.068.227l-2.286 7.157q-.083.275-.2.365-.116.088-.364.087h-.813q-.264.001-.38-.094-.116-.099-.182-.373l-1.476-5.96-1.457 5.96q-.067.274-.183.373-.116.095-.38.094zM9.94 19.449q.465 0 .98-.17.513-.17.893-.592.232-.259.324-.591.09-.33.09-.801v-.388a8 8 0 0 0-1.757-.211q-.945 0-1.408.373-.464.37-.465 1.07 0 .645.35.978.347.332.993.332m3.846-1.408q0 .517.107.825.11.31.307.664a.4.4 0 0 1 .066.209q0 .148-.182.276l-.597.39a.5.5 0 0 1-.248.08.4.4 0 0 1-.282-.128 2 2 0 0 1-.339-.43 6 6 0 0 1-.29-.544q-1.112 1.28-2.785 1.28-1.194.001-1.89-.664-.696-.664-.696-1.78 0-1.182.863-1.903.86-.72 2.32-.721.48 0 1.002.073t1.084.203v-.68q.001-1.052-.446-1.482-.446-.428-1.54-.428a4.5 4.5 0 0 0-1.02.12 7.5 7.5 0 0 0-1.02.315 3 3 0 0 1-.33.122.7.7 0 0 1-.15.024q-.199.001-.2-.292v-.452q.001-.228.068-.323.066-.099.265-.195a6 6 0 0 1 1.192-.421 6 6 0 0 1 1.476-.18c1.126 0 1.952.254 2.477.754q.787.753.788 2.275z"/></g></symbol>
+<symbol id="i-pod" viewBox="0 0 48 48"><rect width="48" height="48" rx="4" fill="#326CE5"/><g fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"><path d="M24 10l12 6v14l-12 6-12-6V16z"/><path d="M12 16l12 6 12-6M24 22v14"/></g></symbol>
+<symbol id="i-priv" viewBox="0 0 40 40"><g fill="none" fill-rule="evenodd"><path fill="#00a4a6" d="M0 0h40v40H0z"/><path fill="#fff" d="M19.536 22.049c1.106 0 2.006.899 2.006 2.005s-.9 2.006-2.006 2.006-2.006-.9-2.006-2.006.9-2.005 2.006-2.005m-.524 4.958v3.494h1v-3.489a3 3 0 0 0 2.53-2.958 3.01 3.01 0 0 0-3.006-3.005 3.01 3.01 0 0 0-3.006 3.005 3.006 3.006 0 0 0 2.482 2.953M10 33.014h19.012V18H10zm4.046-20.53A5.49 5.49 0 0 1 19.529 7a5.49 5.49 0 0 1 5.483 5.484V17H14.046zM29.512 17h-3.5v-4.516A6.49 6.49 0 0 0 19.529 6a6.49 6.49 0 0 0-6.483 6.484V17H9.5a.5.5 0 0 0-.5.5v16.014a.5.5 0 0 0 .5.5h20.012a.5.5 0 0 0 .5-.5V17.5a.5.5 0 0 0-.5-.5"/></g></symbol>
+<symbol id="i-pub" viewBox="0 0 40 40"><g fill="none" fill-rule="evenodd"><path fill="#7aa116" d="M0 0h40v40H0z"/><path fill="#fff" d="M19.536 22.049c1.106 0 2.006.899 2.006 2.005s-.9 2.006-2.006 2.006-2.006-.9-2.006-2.006.9-2.005 2.006-2.005m-.524 4.958v3.494h1v-3.489a3 3 0 0 0 2.53-2.958 3.01 3.01 0 0 0-3.006-3.005 3.01 3.01 0 0 0-3.006 3.005 3.006 3.006 0 0 0 2.482 2.953M10 33.014h19.012V18H10zm4.046-20.53A5.49 5.49 0 0 1 19.529 7a5.49 5.49 0 0 1 5.483 5.484V17H14.046zM29.512 17h-3.5v-4.516A6.49 6.49 0 0 0 19.529 6a6.49 6.49 0 0 0-6.483 6.484V17H9.5a.5.5 0 0 0-.5.5v16.014a.5.5 0 0 0 .5.5h20.012a.5.5 0 0 0 .5-.5V17.5a.5.5 0 0 0-.5-.5"/></g></symbol>
+<symbol id="i-rds" viewBox="0 0 48 48"><rect width="48" height="48" rx="4" fill="#C925D1"/><g fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"><ellipse cx="24" cy="13" rx="11" ry="4"/><path d="M13 13v22c0 2.2 4.9 4 11 4s11-1.8 11-4V13M13 20.5c0 2.2 4.9 4 11 4s11-1.8 11-4M13 28c0 2.2 4.9 4 11 4s11-1.8 11-4"/></g></symbol>
+<symbol id="i-users" viewBox="0 0 48 48"><path fill="#242f3e" fill-rule="evenodd" d="M28.639 9.286c0-2.915 2.413-5.286 5.38-5.286s5.378 2.371 5.378 5.286-2.412 5.286-5.378 5.286-5.38-2.371-5.38-5.286m11.524 7.048a11.7 11.7 0 0 0-2.035-1.001c1.97-1.31 3.269-3.531 3.269-6.047 0-4.017-3.31-7.286-7.378-7.286-4.069 0-7.38 3.269-7.38 7.286 0 2.51 1.293 4.728 3.256 6.039a11.9 11.9 0 0 0-3.546 2.1l1.303 1.518A9.77 9.77 0 0 1 34 16.572c1.802 0 3.569.505 5.109 1.461 2.74 1.702 4.538 4.692 4.844 7.967H34v2h11a1 1 0 0 0 1-1c0-4.343-2.236-8.43-5.837-10.666M8.639 9.286C8.639 6.371 11.052 4 14.019 4s5.378 2.371 5.378 5.286-2.412 5.286-5.378 5.286-5.38-2.371-5.38-5.286M14 26H4.046C4.53 20.717 8.81 16.572 14 16.572c1.802 0 3.569.505 5.109 1.461.432.269.849.575 1.24.91l1.303-1.517a11.71 11.71 0 0 0-3.524-2.093c1.97-1.31 3.269-3.531 3.269-6.047 0-4.017-3.31-7.286-7.378-7.286-4.069 0-7.38 3.269-7.38 7.286 0 2.515 1.298 4.737 3.268 6.046C5.302 17.071 2 21.638 2 27a1 1 0 0 0 1 1h11zm.046 18c.484-5.283 4.764-9.428 9.954-9.428 1.802 0 3.569.505 5.109 1.461 2.74 1.702 4.538 4.692 4.844 7.967zm4.593-16.714c0-2.915 2.413-5.286 5.38-5.286s5.378 2.371 5.378 5.286-2.412 5.286-5.378 5.286-5.38-2.371-5.38-5.286m11.524 7.048a11.7 11.7 0 0 0-2.035-1.001c1.97-1.31 3.269-3.531 3.269-6.047 0-4.017-3.31-7.286-7.378-7.286-4.069 0-7.38 3.269-7.38 7.286 0 2.515 1.298 4.737 3.268 6.046C15.302 35.071 12 39.638 12 45a1 1 0 0 0 1 1h22a1 1 0 0 0 1-1c0-4.343-2.236-8.43-5.837-10.666"/></symbol>
+<symbol id="i-vpc" viewBox="0 0 40 40"><g fill="none" fill-rule="evenodd"><path fill="#8c4fff" d="M0 0h40v40H0z"/><path fill="#fff" d="m30.97 21.03-2.943-1.264v10.49c2.545-.353 2.932-2.969 2.948-3.088zm-3.943 9.24V19.76l-3.035 1.272v6.201c.013.054.445 2.767 3.035 3.036m.306-11.723a.5.5 0 0 1 .39.001l3.945 1.692a.5.5 0 0 1 .303.46v6.533c-.183 1.447-1.357 4.063-4.527 4.063-3.075 0-4.254-2.612-4.448-3.994l-.004-6.603c0-.2.12-.383.306-.46zm5.65.637-5.461-2.406-5.53 2.327v7.128c-.001.042-.054 2.868 1.657 4.623.917.941 2.194 1.42 3.795 1.42 1.602 0 2.887-.48 3.819-1.423 1.735-1.758 1.72-4.585 1.72-4.613zM31.98 31.55c-1.127 1.144-2.654 1.725-4.536 1.725-1.884 0-3.404-.58-4.517-1.727-2.005-2.063-1.94-5.197-1.935-5.329v-7.446a.5.5 0 0 1 .305-.46l6.035-2.54a.5.5 0 0 1 .396.003l5.956 2.625c.182.08.299.26.299.457v7.375c.002.125.027 3.255-2.003 5.317m-20.988-7.314h8v1h-8c-2.811 0-4.811-2.016-4.98-5.016A4 4 0 0 1 6 19.841c0-2.509 1.318-4.223 3.817-4.979a8 8 0 0 1-.032-.647c0-2.916 1.577-5.445 4.017-6.445 3.298-1.348 7.042-.894 9.106 1.104a8.2 8.2 0 0 1 1.76 2.485c.609-.45 1.4-.66 2.349-.614 1.78.09 3.149 1.713 3.433 4.007 1.498.124 2.485.883 3.01 2.308l-.937.346c-.428-1.157-1.208-1.673-2.531-1.673a.5.5 0 0 1-.5-.47c-.138-2.338-1.406-3.463-2.526-3.519-.945-.053-1.645.22-2.08.791a.5.5 0 0 1-.472.193.5.5 0 0 1-.395-.323 7.4 7.4 0 0 0-1.807-2.814c-1.788-1.73-5.09-2.099-8.031-.895-2.063.845-3.396 3.011-3.396 5.52 0 .272.035.695.066.958a.5.5 0 0 1-.376.544C8.169 16.29 7 17.678 7 19.841c0 .101-.001.201.009.302.14 2.495 1.703 4.093 3.983 4.093"/></g></symbol>
+</defs>
+<rect x="0" y="0" width="1500" height="1110" rx="4" fill="#fff"/>
+<text x="750.0" y="50" font-size="28" font-weight="700" fill="#222" text-anchor="middle">eShop security groups: who may connect to whom</text>
+<text x="750.0" y="77" font-size="14" font-weight="400" fill="#222" text-anchor="middle">A security group is a firewall around a resource · Each layer only accepts traffic from the layer before it</text>
+<rect x="215" y="105" width="875" height="620" rx="4" fill="none" stroke="#232f3e" stroke-width="1.5"/>
+<use href="#i-awscloud" x="215.0" y="105" width="40" height="40"/>
+<text x="265" y="129" font-size="14" font-weight="700" fill="#222" text-anchor="start">AWS Cloud · us-east-1</text>
+<rect x="235" y="160" width="840" height="550" rx="4" fill="none" stroke="#8c4fff" stroke-width="1.5"/>
+<use href="#i-vpc" x="235.0" y="160" width="36" height="36"/>
+<text x="280" y="183" font-size="14" font-weight="700" fill="#8c4fff" text-anchor="start">eshop-vpc · 10.0.0.0/16</text>
+<rect x="30" y="300" width="150" height="86" rx="4" fill="#fff" stroke="#222" stroke-width="1.2"/>
+<use href="#i-users" x="87.0" y="306" width="36" height="36"/>
+<text x="105" y="359" font-size="13" font-weight="700" fill="#222" text-anchor="middle">Internet</text>
+<text x="105" y="375" font-size="11" font-weight="400" fill="#444" text-anchor="middle">any customer</text>
+<rect x="250" y="205" width="222" height="400" rx="0" fill="#eef6e7" stroke="#cfe3bf" stroke-width="1"/>
+<use href="#i-pub" x="257.0" y="211" width="24" height="24"/>
+<text x="288" y="228" font-size="13" font-weight="700" fill="#3b7a17" text-anchor="start">Public subnets</text>
+<rect x="545" y="205" width="250" height="400" rx="0" fill="#edf3fc" stroke="#c9dbf5" stroke-width="1"/>
+<use href="#i-priv" x="552.0" y="211" width="24" height="24"/>
+<text x="583" y="228" font-size="13" font-weight="700" fill="#2f6fe0" text-anchor="start">Private app subnets</text>
+<rect x="868" y="205" width="192" height="400" rx="0" fill="#f8f0fb" stroke="#e6cdee" stroke-width="1"/>
+<use href="#i-priv" x="875.0" y="211" width="24" height="24"/>
+<text x="906" y="228" font-size="13" font-weight="700" fill="#a21caf" text-anchor="start">Private DB subnets</text>
+<rect x="262" y="250" width="198" height="335" rx="6" fill="none" stroke="#c62828" stroke-width="2" stroke-dasharray="7 4"/>
+<rect x="270" y="258" width="182" height="40" rx="4" fill="#fdecec"/>
+<text x="361.0" y="274" font-size="12" font-weight="700" fill="#c62828" text-anchor="middle">ALB security groups</text>
+<text x="361.0" y="290" font-size="10.5" font-weight="400" fill="#444" text-anchor="middle">made by the controller</text>
+<rect x="274" y="478" width="174" height="94" rx="4" fill="#fff" stroke="#c62828" stroke-width="1.2"/>
+<text x="361.0" y="497" font-size="11" font-weight="700" fill="#c62828" text-anchor="middle">ALLOWED IN</text>
+<text x="361.0" y="520" font-size="14" font-weight="700" fill="#222" text-anchor="middle">port 80 (HTTP)</text>
+<text x="361.0" y="541" font-size="12" font-weight="400" fill="#333" text-anchor="middle">from 0.0.0.0/0</text>
+<text x="361.0" y="558" font-size="11" font-weight="400" fill="#666" text-anchor="middle">= anyone</text>
+<rect x="557" y="250" width="226" height="335" rx="6" fill="none" stroke="#c62828" stroke-width="2" stroke-dasharray="7 4"/>
+<rect x="565" y="258" width="210" height="40" rx="4" fill="#fdecec"/>
+<text x="670.0" y="274" font-size="12" font-weight="700" fill="#c62828" text-anchor="middle">Cluster security group</text>
+<text x="670.0" y="290" font-size="10.5" font-weight="400" fill="#444" text-anchor="middle">made by EKS, on every node</text>
+<rect x="569" y="478" width="202" height="94" rx="4" fill="#fff" stroke="#c62828" stroke-width="1.2"/>
+<text x="670.0" y="497" font-size="11" font-weight="700" fill="#c62828" text-anchor="middle">ALLOWED IN</text>
+<text x="670.0" y="520" font-size="14" font-weight="700" fill="#222" text-anchor="middle">ports 3000 and 8080</text>
+<text x="670.0" y="541" font-size="12" font-weight="400" fill="#333" text-anchor="middle">from the ALB</text>
+<text x="670.0" y="558" font-size="11" font-weight="400" fill="#666" text-anchor="middle">and from the cluster itself</text>
+<rect x="878" y="250" width="172" height="335" rx="6" fill="none" stroke="#c62828" stroke-width="2" stroke-dasharray="7 4"/>
+<rect x="886" y="258" width="156" height="40" rx="4" fill="#fdecec"/>
+<text x="964.0" y="274" font-size="12" font-weight="700" fill="#c62828" text-anchor="middle">eshop-db-sg</text>
+<text x="964.0" y="290" font-size="10.5" font-weight="400" fill="#444" text-anchor="middle">made by Terraform</text>
+<rect x="890" y="478" width="148" height="94" rx="4" fill="#fff" stroke="#c62828" stroke-width="1.2"/>
+<text x="964.0" y="497" font-size="11" font-weight="700" fill="#c62828" text-anchor="middle">ALLOWED IN</text>
+<text x="964.0" y="520" font-size="14" font-weight="700" fill="#222" text-anchor="middle">port 5432</text>
+<text x="964.0" y="541" font-size="12" font-weight="400" fill="#333" text-anchor="middle">from the cluster</text>
+<text x="964.0" y="558" font-size="11" font-weight="400" fill="#666" text-anchor="middle">security group</text>
+<use href="#i-alb" x="333.0" y="315" width="56" height="56"/>
+<text x="361" y="387" font-size="13" font-weight="600" fill="#222" text-anchor="middle">eshop-alb</text>
+<text x="361" y="402" font-size="12" font-weight="400" fill="#444" text-anchor="middle">load balancer</text>
+<use href="#i-pod" x="584.0" y="315" width="56" height="56"/>
+<text x="612" y="387" font-size="13" font-weight="600" fill="#222" text-anchor="middle">frontend</text>
+<text x="612" y="402" font-size="12" font-weight="400" fill="#444" text-anchor="middle">:8080</text>
+<use href="#i-pod" x="700.0" y="315" width="56" height="56"/>
+<text x="728" y="387" font-size="13" font-weight="600" fill="#222" text-anchor="middle">backend</text>
+<text x="728" y="402" font-size="12" font-weight="400" fill="#444" text-anchor="middle">:3000</text>
+<text x="670" y="432" font-size="11" font-weight="400" fill="#444" text-anchor="middle">pods use their node’s group</text>
+<use href="#i-rds" x="936.0" y="315" width="56" height="56"/>
+<text x="964" y="387" font-size="13" font-weight="600" fill="#222" text-anchor="middle">PostgreSQL</text>
+<text x="964" y="402" font-size="12" font-weight="400" fill="#444" text-anchor="middle">eshop-db</text>
+<text x="964" y="440" font-size="11" font-weight="400" fill="#444" text-anchor="middle">allowed out: nothing</text>
+<path d="M180 343 H258" class="gn" marker-end="url(#f)"/>
+<circle cx="199" cy="343" r="12" fill="#1f8a4c"/>
+<text x="199" y="347.5" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">1</text>
+<text x="197" y="374" font-size="12" font-weight="700" fill="#1f8a4c" text-anchor="middle">:80</text>
+<path d="M460 343 H553" class="gn" marker-end="url(#f)"/>
+<circle cx="500.5" cy="343" r="12" fill="#1f8a4c"/>
+<text x="500.5" y="347.5" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">2</text>
+<path d="M783 343 H874" class="gn" marker-end="url(#f)"/>
+<circle cx="822.5" cy="343" r="12" fill="#1f8a4c"/>
+<text x="822.5" y="347.5" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">3</text>
+<text x="828.5" y="374" font-size="12" font-weight="700" fill="#1f8a4c" text-anchor="middle">:5432</text>
+<text x="503" y="374" font-size="12" font-weight="700" fill="#1f8a4c" text-anchor="middle">:3000</text>
+<text x="503" y="390" font-size="12" font-weight="700" fill="#1f8a4c" text-anchor="middle">:8080</text>
+<path d="M125 386 V638 H670 V622" fill="none" stroke="#c62828" stroke-width="2" stroke-dasharray="6 4"/>
+<circle cx="670" cy="612" r="12" fill="#c62828"/>
+<text x="670" y="616.5" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">✕</text>
+<text x="262" y="630" font-size="12" font-weight="600" fill="#c62828" text-anchor="start">Internet → nodes: no public IP and no rule</text>
+<path d="M85 386 V682 H964 V622" fill="none" stroke="#c62828" stroke-width="2" stroke-dasharray="6 4"/>
+<circle cx="964" cy="612" r="12" fill="#c62828"/>
+<text x="964" y="616.5" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">✕</text>
+<text x="262" y="674" font-size="12" font-weight="600" fill="#c62828" text-anchor="start">Internet → database: no public IP, no route and no rule</text>
+<rect x="1110" y="105" width="360" height="300" rx="6" fill="#fff" stroke="#b8d9a0" stroke-width="1.5"/>
+<rect x="1110" y="105" width="360" height="46" rx="6" fill="#eef6e7" stroke="#b8d9a0" stroke-width="1.5"/>
+<text x="1290" y="126" font-size="16" font-weight="700" fill="#1f8a4c" text-anchor="middle">The way in (1–3)</text>
+<text x="1290" y="143" font-size="11" font-weight="400" fill="#444" text-anchor="middle">each group opens only one step</text>
+<circle cx="1134" cy="177" r="12" fill="#1f8a4c"/>
+<text x="1134" y="181.5" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">1</text>
+<text x="1158" y="178" font-size="13" font-weight="700" fill="#222" text-anchor="start">Internet → ALB</text>
+<text x="1158" y="195" font-size="12" font-weight="400" fill="#333" text-anchor="start">The only part of the shop that is open</text>
+<text x="1158" y="210" font-size="12" font-weight="400" fill="#333" text-anchor="start">to everyone.</text>
+<circle cx="1134" cy="239" r="12" fill="#1f8a4c"/>
+<text x="1134" y="243.5" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">2</text>
+<text x="1158" y="240" font-size="13" font-weight="700" fill="#222" text-anchor="start">ALB → pods</text>
+<text x="1158" y="257" font-size="12" font-weight="400" fill="#333" text-anchor="start">Straight to the pod IPs: frontend 8080,</text>
+<text x="1158" y="272" font-size="12" font-weight="400" fill="#333" text-anchor="start">backend 3000.</text>
+<circle cx="1134" cy="301" r="12" fill="#1f8a4c"/>
+<text x="1134" y="305.5" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">3</text>
+<text x="1158" y="302" font-size="13" font-weight="700" fill="#222" text-anchor="start">Pods → database</text>
+<text x="1158" y="319" font-size="12" font-weight="400" fill="#333" text-anchor="start">The backend opens PostgreSQL</text>
+<text x="1158" y="334" font-size="12" font-weight="400" fill="#333" text-anchor="start">on port 5432.</text>
+<circle cx="1134" cy="363" r="12" fill="#1f8a4c"/>
+<text x="1134" y="367.5" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">✕</text>
+<text x="1158" y="364" font-size="13" font-weight="700" fill="#222" text-anchor="start">Everything else</text>
+<text x="1158" y="381" font-size="12" font-weight="400" fill="#333" text-anchor="start">What no rule allows is blocked. You do</text>
+<text x="1158" y="396" font-size="12" font-weight="400" fill="#333" text-anchor="start">not write &quot;deny&quot; rules.</text>
+<circle cx="1134" cy="363" r="12" fill="#c62828"/>
+<text x="1134" y="367.5" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">✕</text>
+<rect x="1110" y="421" width="360" height="304" rx="6" fill="#fff" stroke="#cbb3ee" stroke-width="1.5"/>
+<rect x="1110" y="421" width="360" height="46" rx="6" fill="#f1eafc" stroke="#cbb3ee" stroke-width="1.5"/>
+<text x="1290" y="442" font-size="16" font-weight="700" fill="#7b2fbe" text-anchor="middle">Who makes which group (A–C)</text>
+<text x="1290" y="459" font-size="11" font-weight="400" fill="#444" text-anchor="middle">Terraform makes only the last one</text>
+<circle cx="1134" cy="493" r="12" fill="#7b2fbe"/>
+<text x="1134" y="497.5" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">A</text>
+<text x="1158" y="494" font-size="13" font-weight="700" fill="#222" text-anchor="start">ALB groups</text>
+<text x="1158" y="511" font-size="12" font-weight="400" fill="#333" text-anchor="start">The Load Balancer Controller, when you</text>
+<text x="1158" y="526" font-size="12" font-weight="400" fill="#333" text-anchor="start">apply the Ingress (Phase 9).</text>
+<circle cx="1134" cy="555" r="12" fill="#7b2fbe"/>
+<text x="1134" y="559.5" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">B</text>
+<text x="1158" y="556" font-size="13" font-weight="700" fill="#222" text-anchor="start">Cluster group</text>
+<text x="1158" y="573" font-size="12" font-weight="400" fill="#333" text-anchor="start">EKS, together with the cluster (Phase 2).</text>
+<text x="1158" y="588" font-size="12" font-weight="400" fill="#333" text-anchor="start">It is put on every node.</text>
+<circle cx="1134" cy="617" r="12" fill="#7b2fbe"/>
+<text x="1134" y="621.5" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">B+</text>
+<text x="1158" y="618" font-size="13" font-weight="700" fill="#222" text-anchor="start">Opening B for the ALB</text>
+<text x="1158" y="635" font-size="12" font-weight="400" fill="#333" text-anchor="start">Also the controller: it adds the rule</text>
+<text x="1158" y="650" font-size="12" font-weight="400" fill="#333" text-anchor="start">for ports 3000 and 8080 (Phase 9).</text>
+<circle cx="1134" cy="679" r="12" fill="#7b2fbe"/>
+<text x="1134" y="683.5" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">C</text>
+<text x="1158" y="680" font-size="13" font-weight="700" fill="#222" text-anchor="start">Database group</text>
+<text x="1158" y="697" font-size="12" font-weight="400" fill="#333" text-anchor="start">Terraform, in security-groups.tf</text>
+<text x="1158" y="712" font-size="12" font-weight="400" fill="#333" text-anchor="start">(Phase 6).</text>
+<rect x="30" y="745" width="400" height="340" rx="6" fill="#0f2138"/>
+<text x="48" y="771" font-size="13" font-weight="700" fill="#fff" text-anchor="start">terraform/security-groups.tf</text>
+<text x="48" y="797" font-size="12.5" font-weight="400" fill="#8fd19e" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve"># The firewall around the database</text>
+<text x="48" y="814" font-size="12.5" font-weight="400" fill="#d8e3f0" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">resource &quot;aws_security_group&quot; &quot;db&quot; {</text>
+<text x="48" y="831" font-size="12.5" font-weight="400" fill="#d8e3f0" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">  name   = &quot;${local.name}-db&quot;</text>
+<text x="48" y="848" font-size="12.5" font-weight="400" fill="#d8e3f0" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">  vpc_id = aws_vpc.this.id</text>
+<text x="48" y="865" font-size="12.5" font-weight="400" fill="#d8e3f0" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">}</text>
+<text x="48" y="882" font-size="12.5" font-weight="400" fill="#d8e3f0" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve"></text>
+<text x="48" y="899" font-size="12.5" font-weight="400" fill="#8fd19e" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve"># The one door in it</text>
+<text x="48" y="916" font-size="12.5" font-weight="400" fill="#d8e3f0" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">resource &quot;aws_vpc_security_group_ingress_rule&quot;</text>
+<text x="48" y="933" font-size="12.5" font-weight="400" fill="#d8e3f0" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">         &quot;db_from_eks&quot; {</text>
+<text x="48" y="950" font-size="12.5" font-weight="400" fill="#d8e3f0" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">  security_group_id = ...db.id</text>
+<text x="48" y="967" font-size="12.5" font-weight="400" fill="#ffd27a" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">  referenced_security_group_id =</text>
+<text x="48" y="984" font-size="12.5" font-weight="400" fill="#ffd27a" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">    ...cluster_security_group_id</text>
+<text x="48" y="1001" font-size="12.5" font-weight="400" fill="#d8e3f0" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">  ip_protocol = &quot;tcp&quot;</text>
+<text x="48" y="1018" font-size="12.5" font-weight="400" fill="#ffd27a" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">  from_port   = 5432</text>
+<text x="48" y="1035" font-size="12.5" font-weight="400" fill="#ffd27a" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">  to_port     = 5432</text>
+<text x="48" y="1052" font-size="12.5" font-weight="400" fill="#d8e3f0" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">}</text>
+<text x="48" y="1073" font-size="11" font-weight="400" fill="#9fb2c8" text-anchor="start">Shortened. Open the file for the full code.</text>
+<rect x="450" y="745" width="310" height="340" rx="6" fill="#fff" stroke="#cbb3ee" stroke-width="1.5"/>
+<rect x="450" y="745" width="310" height="38" rx="6" fill="#f1eafc" stroke="#cbb3ee" stroke-width="1.5"/>
+<text x="605.0" y="770" font-size="16" font-weight="700" fill="#7b2fbe" text-anchor="middle">Remember</text>
+<text x="466" y="807" font-size="13" font-weight="400" fill="#222" text-anchor="start">✓ No rule = blocked.</text>
+<text x="466" y="835" font-size="13" font-weight="400" fill="#222" text-anchor="start">✓ Answers to allowed traffic may always</text>
+<text x="466" y="863" font-size="13" font-weight="400" fill="#222" text-anchor="start">  go back (stateful).</text>
+<text x="466" y="891" font-size="13" font-weight="400" fill="#222" text-anchor="start">✓ A rule can point to another group,</text>
+<text x="466" y="919" font-size="13" font-weight="400" fill="#222" text-anchor="start">  not only to IP addresses.</text>
+<text x="466" y="947" font-size="13" font-weight="400" fill="#222" text-anchor="start">✓ In the VPC, only the ALB is public.</text>
+<text x="466" y="975" font-size="13" font-weight="400" fill="#222" text-anchor="start">✓ The database never starts a</text>
+<text x="466" y="1003" font-size="13" font-weight="400" fill="#222" text-anchor="start">  connection, so it has no outbound rule.</text>
+<text x="466" y="1031" font-size="13" font-weight="400" fill="#222" text-anchor="start">✓ No SSH port is open anywhere.</text>
+<rect x="780" y="745" width="690" height="340" rx="6" fill="#fff" stroke="#9db7e8" stroke-width="1.5"/>
+<rect x="780" y="745" width="690" height="38" rx="6" fill="#e6eefb" stroke="#9db7e8" stroke-width="1.5"/>
+<text x="1125" y="770" font-size="16" font-weight="700" fill="#2f6fe0" text-anchor="middle">Why &quot;from a group&quot; and not &quot;from an IP address&quot;?</text>
+<text x="796" y="819" font-size="13" font-weight="700" fill="#222" text-anchor="start">With IP addresses</text>
+<text x="960" y="819" font-size="13" font-weight="400" fill="#222" text-anchor="start">A pod gets a new IP every time it is replaced.</text>
+<text x="960" y="839" font-size="13" font-weight="400" fill="#222" text-anchor="start">The rule would be wrong after every release.</text>
+<path d="M796 867 H1454" class="api"/>
+<text x="796" y="909" font-size="13" font-weight="700" fill="#222" text-anchor="start">With a group</text>
+<text x="960" y="909" font-size="13" font-weight="400" fill="#222" text-anchor="start">&quot;Everything that wears the cluster group may come in.&quot;</text>
+<text x="960" y="929" font-size="13" font-weight="400" fill="#222" text-anchor="start">New node or new pod? It works at once, no change needed.</text>
+<path d="M796 957 H1454" class="api"/>
+<text x="796" y="999" font-size="13" font-weight="700" fill="#222" text-anchor="start">Good to know</text>
+<text x="960" y="999" font-size="13" font-weight="400" fill="#222" text-anchor="start">Every pod in the cluster can reach port 5432, because pods share the</text>
+<text x="960" y="1019" font-size="13" font-weight="400" fill="#222" text-anchor="start">group of their node. They still need the database password.</text>
+</svg>

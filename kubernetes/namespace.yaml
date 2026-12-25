@@ -1,0 +1,11 @@
+# A namespace is a folder for Kubernetes objects. Everything of the app lives in "eshop".
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: eshop
+  labels:
+    # Kubernetes refuses pods that run as root or ask for extra powers.
+    pod-security.kubernetes.io/enforce: restricted
+    # New pods count as ready only after the load balancer says they are healthy.
+    # That prevents errors during a rolling update. (Works once Phase 8 is done.)
+    elbv2.k8s.aws/pod-readiness-gate-inject: enabled

@@ -1,0 +1,42 @@
+# The Ingress is a list of routing RULES. It is not a load balancer.
+# The AWS Load Balancer Controller reads it and builds a real Application Load Balancer.
+#
+#   /api/...         -> backend pods
+#   everything else  -> frontend pods
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: eshop-ingress
+  namespace: eshop
+  annotations:
+    alb.ingress.kubernetes.io/load-balancer-name: eshop-alb
+    alb.ingress.kubernetes.io/scheme: internet-facing # in the public subnets
+    alb.ingress.kubernetes.io/target-type: ip # send traffic straight to the pod IPs
+    alb.ingress.kubernetes.io/listen-ports: '[{"HTTP": 80}]'
+
+    # HTTPS, later: when you own a domain and have an ACM certificate, delete the
+    # listen-ports line above and use these four lines instead.
+    # alb.ingress.kubernetes.io/listen-ports: '[{"HTTP": 80}, {"HTTPS": 443}]'
+    # alb.ingress.kubernetes.io/ssl-redirect: "443"
+    # alb.ingress.kubernetes.io/ssl-policy: ELBSecurityPolicy-TLS13-1-2-2021-06
+    # alb.ingress.kubernetes.io/certificate-arn: arn:aws:acm:us-east-1:YOUR_ACCOUNT_ID:certificate/YOUR_CERTIFICATE_ID
+spec:
+  ingressClassName: alb # "this Ingress is for the AWS Load Balancer Controller"
+  rules:
+    # No "host": the rules work for any address, also the one AWS gives to the ALB.
+    - http:
+        paths:
+          - path: /api
+            pathType: Prefix
+            backend:
+              service:
+                name: eshop-backend-svc
+                port:
+                  number: 80
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: eshop-frontend-svc
+                port:
+                  number: 80

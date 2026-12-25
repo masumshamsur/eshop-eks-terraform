@@ -1,0 +1,267 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1110" viewBox="0 0 1500 1110" font-family="Helvetica, Arial, sans-serif">
+<title>eShop CI workflow: is the code OK?</title>
+<defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#222"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f6fe0"/></marker>
+    <marker id="c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/></marker>
+    <marker id="d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#a21caf"/></marker>
+    <marker id="e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c25700"/></marker>
+    <marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f8a4c"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dd344c"/></marker>
+    <style>
+      .t{font-size:13px;fill:#222}
+      .tb{font-size:14px;font-weight:700;fill:#222}
+      .lbl{font-size:13px;font-weight:600;fill:#222;text-anchor:middle}
+      .sm{font-size:12px;fill:#444}
+      .mono{font-family:Menlo,Consolas,monospace;font-size:12px;fill:#333}
+      .flow{stroke:#222;stroke-width:1.8;fill:none}
+      .cicd{stroke:#2f6fe0;stroke-width:1.8;fill:none;stroke-dasharray:6 4}
+      .api{stroke:#6b7280;stroke-width:1.6;fill:none;stroke-dasharray:4 3}
+      .s3gw{stroke:#1f8a4c;stroke-width:1.8;fill:none;stroke-dasharray:4 3}
+      .repl{stroke:#a21caf;stroke-width:1.8;fill:none;stroke-dasharray:5 3}
+    .or{stroke:#c25700;stroke-width:1.8;fill:none;stroke-dasharray:6 4}.gn{stroke:#1f8a4c;stroke-width:2.4;fill:none}</style>
+<symbol id="i-github" viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></symbol>
+<symbol id="i-rds" viewBox="0 0 48 48"><rect width="48" height="48" rx="4" fill="#C925D1"/><g fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"><ellipse cx="24" cy="13" rx="11" ry="4"/><path d="M13 13v22c0 2.2 4.9 4 11 4s11-1.8 11-4V13M13 20.5c0 2.2 4.9 4 11 4s11-1.8 11-4M13 28c0 2.2 4.9 4 11 4s11-1.8 11-4"/></g></symbol>
+</defs>
+<rect x="0" y="0" width="1500" height="1110" rx="4" fill="#fff"/>
+<text x="750.0" y="50" font-size="28" font-weight="700" fill="#222" text-anchor="middle">eShop CI workflow: is the code OK?</text>
+<text x="750.0" y="77" font-size="14" font-weight="400" fill="#222" text-anchor="middle">ci.yml checks every change · It needs no AWS login and changes nothing in AWS</text>
+<rect x="30" y="105" width="1060" height="620" rx="4" fill="none" stroke="#24292f" stroke-width="1.5"/>
+<use href="#i-github" x="39.0" y="113" width="30" height="30"/>
+<text x="78" y="134" font-size="14" font-weight="700" fill="#222" text-anchor="start">GitHub Actions</text>
+<rect x="70" y="152" width="240" height="50" rx="4" fill="#e6eefb" stroke="#2f6fe0" stroke-width="1.4"/>
+<text x="190" y="173" font-size="13" font-weight="700" fill="#222" text-anchor="middle">You open a pull request</text>
+<text x="190" y="191" font-size="11" font-weight="700" fill="#2f6fe0" text-anchor="middle" font-family="Menlo, Consolas, monospace" xml:space="preserve">pull_request</text>
+<path d="M190 202 V232" class="flow"/>
+<rect x="440" y="152" width="240" height="50" rx="4" fill="#e6eefb" stroke="#2f6fe0" stroke-width="1.4"/>
+<text x="560" y="173" font-size="13" font-weight="700" fill="#222" text-anchor="middle">You push to main</text>
+<text x="560" y="191" font-size="11" font-weight="700" fill="#2f6fe0" text-anchor="middle" font-family="Menlo, Consolas, monospace" xml:space="preserve">push: branches: [main]</text>
+<path d="M560 202 V232" class="flow"/>
+<rect x="810" y="152" width="240" height="50" rx="4" fill="#e6eefb" stroke="#2f6fe0" stroke-width="1.4"/>
+<text x="930" y="173" font-size="13" font-weight="700" fill="#222" text-anchor="middle">deploy.yml asks for the checks</text>
+<text x="930" y="191" font-size="11" font-weight="700" fill="#2f6fe0" text-anchor="middle" font-family="Menlo, Consolas, monospace" xml:space="preserve">workflow_call</text>
+<path d="M930 202 V232" class="flow"/>
+<path d="M171.5 232 H948.5" class="flow"/>
+<path d="M171.5 232 V266" class="flow" marker-end="url(#a)"/>
+<path d="M430.5 232 V266" class="flow" marker-end="url(#a)"/>
+<path d="M689.5 232 V266" class="flow" marker-end="url(#a)"/>
+<path d="M948.5 232 V266" class="flow" marker-end="url(#a)"/>
+<circle cx="560" cy="232" r="12" fill="#222"/>
+<text x="560" y="236.5" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">1</text>
+<circle cx="818" cy="232" r="12" fill="#222"/>
+<text x="818" y="236.5" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">2</text>
+<text x="818" y="261" font-size="12" font-weight="400" fill="#444" text-anchor="middle">all jobs start at the same time</text>
+<rect x="50" y="270" width="243" height="366" rx="6" fill="#fff" stroke="#2f6fe0" stroke-width="1.6"/>
+<rect x="50" y="270" width="243" height="46" rx="6" fill="#e6eefb" stroke="#2f6fe0" stroke-width="1.6"/>
+<circle cx="72" cy="293" r="12" fill="#2f6fe0"/>
+<text x="72" y="297.5" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">A</text>
+<text x="92" y="290" font-size="13.5" font-weight="700" fill="#2f6fe0" text-anchor="start">Frontend checks</text>
+<text x="92" y="306" font-size="11" font-weight="400" fill="#444" text-anchor="start">the React app</text>
+<rect x="62" y="328" width="219" height="25" rx="3" fill="#f7f8fa" stroke="#d5dae1" stroke-width="1"/>
+<text x="70" y="345" font-size="12" font-weight="400" fill="#222" text-anchor="start">1. Get the code</text>
+<rect x="62" y="361" width="219" height="25" rx="3" fill="#f7f8fa" stroke="#d5dae1" stroke-width="1"/>
+<text x="70" y="378" font-size="12" font-weight="400" fill="#222" text-anchor="start">2. Install Node.js 24</text>
+<rect x="62" y="394" width="219" height="25" rx="3" fill="#f7f8fa" stroke="#d5dae1" stroke-width="1"/>
+<text x="70" y="411" font-size="12" font-weight="400" fill="#222" text-anchor="start">3. Install packages</text>
+<text x="273" y="411" font-size="10.5" font-weight="700" fill="#2f6fe0" text-anchor="end" font-family="Menlo, Consolas, monospace" xml:space="preserve">npm ci</text>
+<rect x="62" y="427" width="219" height="25" rx="3" fill="#f7f8fa" stroke="#d5dae1" stroke-width="1"/>
+<text x="70" y="444" font-size="12" font-weight="400" fill="#222" text-anchor="start">4. Check code and types</text>
+<text x="273" y="444" font-size="10.5" font-weight="700" fill="#2f6fe0" text-anchor="end" font-family="Menlo, Consolas, monospace" xml:space="preserve">lint</text>
+<rect x="62" y="460" width="219" height="25" rx="3" fill="#f7f8fa" stroke="#d5dae1" stroke-width="1"/>
+<text x="70" y="477" font-size="12" font-weight="400" fill="#222" text-anchor="start">5. Run unit tests</text>
+<text x="273" y="477" font-size="10.5" font-weight="700" fill="#2f6fe0" text-anchor="end" font-family="Menlo, Consolas, monospace" xml:space="preserve">npm test</text>
+<rect x="62" y="493" width="219" height="25" rx="3" fill="#f7f8fa" stroke="#d5dae1" stroke-width="1"/>
+<text x="70" y="510" font-size="12" font-weight="400" fill="#222" text-anchor="start">6. Build the website</text>
+<rect x="309" y="270" width="243" height="366" rx="6" fill="#fff" stroke="#1f8a4c" stroke-width="1.6"/>
+<rect x="309" y="270" width="243" height="46" rx="6" fill="#eef6e7" stroke="#1f8a4c" stroke-width="1.6"/>
+<circle cx="331" cy="293" r="12" fill="#1f8a4c"/>
+<text x="331" y="297.5" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">B</text>
+<text x="351" y="290" font-size="13.5" font-weight="700" fill="#1f8a4c" text-anchor="start">Backend checks</text>
+<text x="351" y="306" font-size="11" font-weight="400" fill="#444" text-anchor="start">the Node.js API</text>
+<rect x="321" y="328" width="219" height="25" rx="3" fill="#f7f8fa" stroke="#d5dae1" stroke-width="1"/>
+<text x="329" y="345" font-size="12" font-weight="400" fill="#222" text-anchor="start">1. Get the code</text>
+<rect x="321" y="361" width="219" height="25" rx="3" fill="#f7f8fa" stroke="#d5dae1" stroke-width="1"/>
+<text x="329" y="378" font-size="12" font-weight="400" fill="#222" text-anchor="start">2. Install Node.js 24</text>
+<rect x="321" y="394" width="219" height="25" rx="3" fill="#f7f8fa" stroke="#d5dae1" stroke-width="1"/>
+<text x="329" y="411" font-size="12" font-weight="400" fill="#222" text-anchor="start">3. Install packages</text>
+<text x="532" y="411" font-size="10.5" font-weight="700" fill="#1f8a4c" text-anchor="end" font-family="Menlo, Consolas, monospace" xml:space="preserve">npm ci</text>
+<rect x="321" y="427" width="219" height="25" rx="3" fill="#f7f8fa" stroke="#d5dae1" stroke-width="1"/>
+<text x="329" y="444" font-size="12" font-weight="400" fill="#222" text-anchor="start">4. Check code and types</text>
+<text x="532" y="444" font-size="10.5" font-weight="700" fill="#1f8a4c" text-anchor="end" font-family="Menlo, Consolas, monospace" xml:space="preserve">lint</text>
+<rect x="321" y="460" width="219" height="25" rx="3" fill="#f7f8fa" stroke="#d5dae1" stroke-width="1"/>
+<text x="329" y="477" font-size="12" font-weight="400" fill="#222" text-anchor="start">5. Run unit tests</text>
+<text x="532" y="477" font-size="10.5" font-weight="700" fill="#1f8a4c" text-anchor="end" font-family="Menlo, Consolas, monospace" xml:space="preserve">npm test</text>
+<rect x="321" y="493" width="219" height="25" rx="3" fill="#f7f8fa" stroke="#d5dae1" stroke-width="1"/>
+<text x="329" y="510" font-size="12" font-weight="400" fill="#222" text-anchor="start">6. Run integration tests</text>
+<rect x="321" y="526" width="219" height="25" rx="3" fill="#f7f8fa" stroke="#d5dae1" stroke-width="1"/>
+<text x="329" y="543" font-size="12" font-weight="400" fill="#222" text-anchor="start">7. Build the backend</text>
+<rect x="568" y="270" width="243" height="366" rx="6" fill="#fff" stroke="#c25700" stroke-width="1.6"/>
+<rect x="568" y="270" width="243" height="46" rx="6" fill="#fdf1e6" stroke="#c25700" stroke-width="1.6"/>
+<circle cx="590" cy="293" r="12" fill="#c25700"/>
+<text x="590" y="297.5" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">C</text>
+<text x="610" y="290" font-size="13.5" font-weight="700" fill="#c25700" text-anchor="start">Build image</text>
+<text x="610" y="306" font-size="11" font-weight="400" fill="#444" text-anchor="start">the two Dockerfiles</text>
+<rect x="580" y="328" width="219" height="25" rx="3" fill="#f7f8fa" stroke="#d5dae1" stroke-width="1"/>
+<text x="588" y="345" font-size="12" font-weight="400" fill="#222" text-anchor="start">1. Get the code</text>
+<rect x="580" y="361" width="219" height="25" rx="3" fill="#f7f8fa" stroke="#d5dae1" stroke-width="1"/>
+<text x="588" y="378" font-size="12" font-weight="400" fill="#222" text-anchor="start">2. Build the Docker image</text>
+<rect x="827" y="270" width="243" height="366" rx="6" fill="#fff" stroke="#7b2fbe" stroke-width="1.6"/>
+<rect x="827" y="270" width="243" height="46" rx="6" fill="#f1eafc" stroke="#7b2fbe" stroke-width="1.6"/>
+<circle cx="849" cy="293" r="12" fill="#7b2fbe"/>
+<text x="849" y="297.5" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">D</text>
+<text x="869" y="290" font-size="13.5" font-weight="700" fill="#7b2fbe" text-anchor="start">Terraform and Kubernetes</text>
+<text x="869" y="306" font-size="11" font-weight="400" fill="#444" text-anchor="start">the infrastructure files</text>
+<rect x="839" y="328" width="219" height="25" rx="3" fill="#f7f8fa" stroke="#d5dae1" stroke-width="1"/>
+<text x="847" y="345" font-size="12" font-weight="400" fill="#222" text-anchor="start">1. Get the code</text>
+<rect x="839" y="361" width="219" height="25" rx="3" fill="#f7f8fa" stroke="#d5dae1" stroke-width="1"/>
+<text x="847" y="378" font-size="12" font-weight="400" fill="#222" text-anchor="start">2. Install Terraform</text>
+<rect x="839" y="394" width="219" height="25" rx="3" fill="#f7f8fa" stroke="#d5dae1" stroke-width="1"/>
+<text x="847" y="411" font-size="12" font-weight="400" fill="#222" text-anchor="start">3. Check formatting</text>
+<text x="1050" y="411" font-size="10.5" font-weight="700" fill="#7b2fbe" text-anchor="end" font-family="Menlo, Consolas, monospace" xml:space="preserve">fmt</text>
+<rect x="839" y="427" width="219" height="25" rx="3" fill="#f7f8fa" stroke="#d5dae1" stroke-width="1"/>
+<text x="847" y="444" font-size="12" font-weight="400" fill="#222" text-anchor="start">4. Prepare Terraform</text>
+<text x="1050" y="444" font-size="10.5" font-weight="700" fill="#7b2fbe" text-anchor="end" font-family="Menlo, Consolas, monospace" xml:space="preserve">init</text>
+<rect x="839" y="460" width="219" height="25" rx="3" fill="#f7f8fa" stroke="#d5dae1" stroke-width="1"/>
+<text x="847" y="477" font-size="12" font-weight="400" fill="#222" text-anchor="start">5. Validate Terraform</text>
+<text x="1050" y="477" font-size="10.5" font-weight="700" fill="#7b2fbe" text-anchor="end" font-family="Menlo, Consolas, monospace" xml:space="preserve">validate</text>
+<rect x="839" y="493" width="219" height="25" rx="3" fill="#f7f8fa" stroke="#d5dae1" stroke-width="1"/>
+<text x="847" y="510" font-size="12" font-weight="400" fill="#222" text-anchor="start">6. Validate Kubernetes files</text>
+<rect x="321" y="570" width="219" height="54" rx="4" fill="#f8f0fb" stroke="#c925d1" stroke-width="1.2" stroke-dasharray="4 3"/>
+<use href="#i-rds" x="330.0" y="581" width="30" height="30"/>
+<text x="369" y="593" font-size="12" font-weight="700" fill="#222" text-anchor="start">a real PostgreSQL</text>
+<text x="369" y="609" font-size="11" font-weight="400" fill="#444" text-anchor="start">only for step 6, then deleted</text>
+<text x="689.5" y="420" font-size="12" font-weight="700" fill="#c25700" text-anchor="middle">matrix: runs twice, once per app</text>
+<rect x="598" y="436" width="183" height="50" rx="4" fill="#fff" stroke="#c25700" stroke-width="1.2" stroke-dasharray="4 3"/>
+<text x="689.5" y="457" font-size="13" font-weight="700" fill="#222" text-anchor="middle">frontend</text>
+<text x="689.5" y="474" font-size="10.5" font-weight="700" fill="#444" text-anchor="middle" font-family="Menlo, Consolas, monospace" xml:space="preserve">eshop-frontend:ci</text>
+<rect x="598" y="498" width="183" height="50" rx="4" fill="#fff" stroke="#c25700" stroke-width="1.2" stroke-dasharray="4 3"/>
+<text x="689.5" y="519" font-size="13" font-weight="700" fill="#222" text-anchor="middle">backend</text>
+<text x="689.5" y="536" font-size="10.5" font-weight="700" fill="#444" text-anchor="middle" font-family="Menlo, Consolas, monospace" xml:space="preserve">eshop-backend:ci</text>
+<text x="689.5" y="590" font-size="11.5" font-weight="400" fill="#444" text-anchor="middle">The images are only a test.</text>
+<text x="689.5" y="606" font-size="11.5" font-weight="400" fill="#444" text-anchor="middle">They are not pushed to ECR.</text>
+<text x="948.5" y="560" font-size="11.5" font-weight="400" fill="#444" text-anchor="middle">Reads the files only.</text>
+<text x="948.5" y="576" font-size="11.5" font-weight="400" fill="#444" text-anchor="middle">No AWS login, no cluster,</text>
+<text x="948.5" y="592" font-size="11.5" font-weight="400" fill="#444" text-anchor="middle">nothing is created.</text>
+<text x="171.5" y="560" font-size="11.5" font-weight="400" fill="#444" text-anchor="middle">No database needed.</text>
+<path d="M171.5 636 V648" class="flow"/>
+<path d="M430.5 636 V648" class="flow"/>
+<path d="M689.5 636 V648" class="flow"/>
+<path d="M948.5 636 V648" class="flow"/>
+<path d="M171.5 648 H948.5" class="flow"/>
+<path d="M300 648 V669" class="flow" marker-end="url(#a)"/>
+<path d="M820 648 V669" class="flow" marker-end="url(#a)"/>
+<circle cx="560" cy="648" r="12" fill="#222"/>
+<text x="560" y="652.5" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">4</text>
+<circle cx="50" cy="440" r="12" fill="#222"/>
+<text x="50" y="444.5" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">3</text>
+<rect x="50" y="673" width="500" height="46" rx="4" fill="#eef6e7" stroke="#1f8a4c" stroke-width="1.6"/>
+<text x="66" y="693" font-size="14" font-weight="700" fill="#1f8a4c" text-anchor="start">✓ All green</text>
+<text x="66" y="710" font-size="12" font-weight="400" fill="#222" text-anchor="start">The change is OK. Called by deploy.yml? Then the deployment starts.</text>
+<rect x="570" y="673" width="500" height="46" rx="4" fill="#fdecef" stroke="#dd344c" stroke-width="1.6"/>
+<text x="586" y="693" font-size="14" font-weight="700" fill="#c0273d" text-anchor="start">✕ One job is red</text>
+<text x="586" y="710" font-size="12" font-weight="400" fill="#222" text-anchor="start">Open the red step and read its log. Nothing is deployed.</text>
+<rect x="1110" y="105" width="360" height="300" rx="6" fill="#fff" stroke="#d1d5db" stroke-width="1.5"/>
+<rect x="1110" y="105" width="360" height="46" rx="6" fill="#f3f4f6" stroke="#d1d5db" stroke-width="1.5"/>
+<text x="1290" y="126" font-size="16" font-weight="700" fill="#222" text-anchor="middle">What happens (1–4)</text>
+<text x="1290" y="143" font-size="11" font-weight="400" fill="#444" text-anchor="middle">from top to bottom</text>
+<circle cx="1134" cy="177" r="12" fill="#222"/>
+<text x="1134" y="181.5" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">1</text>
+<text x="1158" y="178" font-size="13" font-weight="700" fill="#222" text-anchor="start">Something starts it</text>
+<text x="1158" y="195" font-size="12" font-weight="400" fill="#333" text-anchor="start">A pull request, a push to main, or</text>
+<text x="1158" y="210" font-size="12" font-weight="400" fill="#333" text-anchor="start">deploy.yml.</text>
+<circle cx="1134" cy="239" r="12" fill="#222"/>
+<text x="1134" y="243.5" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">2</text>
+<text x="1158" y="240" font-size="13" font-weight="700" fill="#222" text-anchor="start">GitHub starts new machines</text>
+<text x="1158" y="257" font-size="12" font-weight="400" fill="#333" text-anchor="start">Every job gets its own, and it is empty.</text>
+<text x="1158" y="272" font-size="12" font-weight="400" fill="#333" text-anchor="start">So every job first gets the code.</text>
+<circle cx="1134" cy="301" r="12" fill="#222"/>
+<text x="1134" y="305.5" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">3</text>
+<text x="1158" y="302" font-size="13" font-weight="700" fill="#222" text-anchor="start">The steps run in order</text>
+<text x="1158" y="319" font-size="12" font-weight="400" fill="#333" text-anchor="start">When a step fails, the rest of that job is</text>
+<text x="1158" y="334" font-size="12" font-weight="400" fill="#333" text-anchor="start">skipped.</text>
+<circle cx="1134" cy="363" r="12" fill="#222"/>
+<text x="1134" y="367.5" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">4</text>
+<text x="1158" y="364" font-size="13" font-weight="700" fill="#222" text-anchor="start">You get a result</text>
+<text x="1158" y="381" font-size="12" font-weight="400" fill="#333" text-anchor="start">A green check or a red cross, next to</text>
+<text x="1158" y="396" font-size="12" font-weight="400" fill="#333" text-anchor="start">your commit or pull request.</text>
+<rect x="1110" y="421" width="360" height="304" rx="6" fill="#fff" stroke="#9db7e8" stroke-width="1.5"/>
+<rect x="1110" y="421" width="360" height="46" rx="6" fill="#e6eefb" stroke="#9db7e8" stroke-width="1.5"/>
+<text x="1290" y="442" font-size="16" font-weight="700" fill="#2f6fe0" text-anchor="middle">What each job answers (A–D)</text>
+<text x="1290" y="459" font-size="11" font-weight="400" fill="#444" text-anchor="middle">the letters in the picture</text>
+<circle cx="1134" cy="493" r="12" fill="#2f6fe0"/>
+<text x="1134" y="497.5" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">A</text>
+<text x="1158" y="494" font-size="13" font-weight="700" fill="#222" text-anchor="start">Does the website work?</text>
+<text x="1158" y="511" font-size="12" font-weight="400" fill="#333" text-anchor="start">Clean code, 4 tests, and it can be built.</text>
+<circle cx="1134" cy="555" r="12" fill="#2f6fe0"/>
+<text x="1134" y="559.5" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">B</text>
+<text x="1158" y="556" font-size="13" font-weight="700" fill="#222" text-anchor="start">Does the API work?</text>
+<text x="1158" y="573" font-size="12" font-weight="400" fill="#333" text-anchor="start">14 unit tests, then 5 integration tests</text>
+<text x="1158" y="588" font-size="12" font-weight="400" fill="#333" text-anchor="start">with a real database.</text>
+<circle cx="1134" cy="617" r="12" fill="#2f6fe0"/>
+<text x="1134" y="621.5" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">C</text>
+<text x="1158" y="618" font-size="13" font-weight="700" fill="#222" text-anchor="start">Do the Dockerfiles work?</text>
+<text x="1158" y="635" font-size="12" font-weight="400" fill="#333" text-anchor="start">Can both images be built?</text>
+<circle cx="1134" cy="679" r="12" fill="#2f6fe0"/>
+<text x="1134" y="683.5" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">D</text>
+<text x="1158" y="680" font-size="13" font-weight="700" fill="#222" text-anchor="start">Are the other files correct?</text>
+<text x="1158" y="697" font-size="12" font-weight="400" fill="#333" text-anchor="start">Terraform code and the Kubernetes</text>
+<text x="1158" y="712" font-size="12" font-weight="400" fill="#333" text-anchor="start">YAML files, without using AWS.</text>
+<rect x="30" y="745" width="400" height="340" rx="6" fill="#0f2138"/>
+<text x="48" y="771" font-size="13" font-weight="700" fill="#fff" text-anchor="start">.github/workflows/ci.yml</text>
+<text x="48" y="797" font-size="12.5" font-weight="400" fill="#8fd19e" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve"># WHEN it runs</text>
+<text x="48" y="814" font-size="12.5" font-weight="400" fill="#d8e3f0" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">on:</text>
+<text x="48" y="831" font-size="12.5" font-weight="400" fill="#ffd27a" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">  pull_request:</text>
+<text x="48" y="848" font-size="12.5" font-weight="400" fill="#ffd27a" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">  push:</text>
+<text x="48" y="865" font-size="12.5" font-weight="400" fill="#ffd27a" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">    branches: [main]</text>
+<text x="48" y="882" font-size="12.5" font-weight="400" fill="#ffd27a" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">  workflow_call:</text>
+<text x="48" y="899" font-size="12.5" font-weight="400" fill="#d8e3f0" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve"></text>
+<text x="48" y="916" font-size="12.5" font-weight="400" fill="#8fd19e" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve"># WHAT it does</text>
+<text x="48" y="933" font-size="12.5" font-weight="400" fill="#d8e3f0" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">jobs:</text>
+<text x="48" y="950" font-size="12.5" font-weight="400" fill="#d8e3f0" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">  frontend:</text>
+<text x="48" y="967" font-size="12.5" font-weight="400" fill="#d8e3f0" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">    runs-on: ubuntu-latest</text>
+<text x="48" y="984" font-size="12.5" font-weight="400" fill="#d8e3f0" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">    steps:</text>
+<text x="48" y="1001" font-size="12.5" font-weight="400" fill="#d8e3f0" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">      - name: Get the code</text>
+<text x="48" y="1018" font-size="12.5" font-weight="400" fill="#ffd27a" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">        uses: actions/checkout@v7</text>
+<text x="48" y="1035" font-size="12.5" font-weight="400" fill="#d8e3f0" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">      - name: Install packages</text>
+<text x="48" y="1052" font-size="12.5" font-weight="400" fill="#ffd27a" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">        run: npm ci</text>
+<text x="48" y="1073" font-size="11" font-weight="400" fill="#9fb2c8" text-anchor="start">Shortened. Open the file for the full code.</text>
+<rect x="450" y="745" width="310" height="340" rx="6" fill="#fff" stroke="#cbb3ee" stroke-width="1.5"/>
+<rect x="450" y="745" width="310" height="38" rx="6" fill="#f1eafc" stroke="#cbb3ee" stroke-width="1.5"/>
+<text x="605.0" y="770" font-size="16" font-weight="700" fill="#7b2fbe" text-anchor="middle">Remember</text>
+<text x="466" y="807" font-size="13" font-weight="400" fill="#222" text-anchor="start">✓ CI only checks. It never deploys.</text>
+<text x="466" y="834" font-size="13" font-weight="400" fill="#222" text-anchor="start">✓ deploy.yml runs these same checks</text>
+<text x="466" y="861" font-size="13" font-weight="400" fill="#222" text-anchor="start">  first, and deploys only when all</text>
+<text x="466" y="888" font-size="13" font-weight="400" fill="#222" text-anchor="start">  are green.</text>
+<text x="466" y="915" font-size="13" font-weight="400" fill="#222" text-anchor="start">✓ Jobs run side by side, steps run</text>
+<text x="466" y="942" font-size="13" font-weight="400" fill="#222" text-anchor="start">  one after another.</text>
+<text x="466" y="969" font-size="13" font-weight="400" fill="#222" text-anchor="start">✓ No AWS keys and no secrets here:</text>
+<text x="466" y="996" font-size="13" font-weight="400" fill="#222" text-anchor="start">  the job may only read the code.</text>
+<text x="466" y="1023" font-size="13" font-weight="400" fill="#222" text-anchor="start">✓ The machines are thrown away</text>
+<text x="466" y="1050" font-size="13" font-weight="400" fill="#222" text-anchor="start">  when the job ends.</text>
+<rect x="780" y="745" width="690" height="340" rx="6" fill="#fff" stroke="#9db7e8" stroke-width="1.5"/>
+<rect x="780" y="745" width="690" height="38" rx="6" fill="#e6eefb" stroke="#9db7e8" stroke-width="1.5"/>
+<text x="1125" y="770" font-size="16" font-weight="700" fill="#2f6fe0" text-anchor="middle">The words in the file</text>
+<text x="796" y="807" font-size="13" font-weight="700" fill="#222" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">on</text>
+<text x="900" y="807" font-size="13" font-weight="700" fill="#222" text-anchor="start">When does it run?</text>
+<text x="900" y="824" font-size="12" font-weight="400" fill="#444" text-anchor="start">pull request, push to main, or called by deploy.yml</text>
+<path d="M796 835 H1454" class="api"/>
+<text x="796" y="855" font-size="13" font-weight="700" fill="#222" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">jobs</text>
+<text x="900" y="855" font-size="13" font-weight="700" fill="#222" text-anchor="start">Groups of steps</text>
+<text x="900" y="872" font-size="12" font-weight="400" fill="#444" text-anchor="start">each job runs on its own machine</text>
+<path d="M796 883 H1454" class="api"/>
+<text x="796" y="903" font-size="13" font-weight="700" fill="#222" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">uses</text>
+<text x="900" y="903" font-size="13" font-weight="700" fill="#222" text-anchor="start">Run a ready-made action</text>
+<text x="900" y="920" font-size="12" font-weight="400" fill="#444" text-anchor="start">for example: get the code, install Node.js</text>
+<path d="M796 931 H1454" class="api"/>
+<text x="796" y="951" font-size="13" font-weight="700" fill="#222" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">run</text>
+<text x="900" y="951" font-size="13" font-weight="700" fill="#222" text-anchor="start">Run a command</text>
+<text x="900" y="968" font-size="12" font-weight="400" fill="#444" text-anchor="start">the same command you type in your terminal</text>
+<path d="M796 979 H1454" class="api"/>
+<text x="796" y="999" font-size="13" font-weight="700" fill="#222" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">services</text>
+<text x="900" y="999" font-size="13" font-weight="700" fill="#222" text-anchor="start">An extra container for one job</text>
+<text x="900" y="1016" font-size="12" font-weight="400" fill="#444" text-anchor="start">here: PostgreSQL for the integration tests</text>
+<path d="M796 1027 H1454" class="api"/>
+<text x="796" y="1047" font-size="13" font-weight="700" fill="#222" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">matrix</text>
+<text x="900" y="1047" font-size="13" font-weight="700" fill="#222" text-anchor="start">Run the same job several times</text>
+<text x="900" y="1064" font-size="12" font-weight="400" fill="#444" text-anchor="start">here: once for frontend, once for backend</text>
+</svg>

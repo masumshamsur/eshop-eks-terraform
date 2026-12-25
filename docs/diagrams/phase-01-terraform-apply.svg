@@ -1,0 +1,161 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1190" viewBox="0 0 1500 1190" font-family="Helvetica, Arial, sans-serif">
+<title>Phase 1 apply: the network, 23 resources</title>
+<defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#222"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f6fe0"/></marker>
+    <marker id="c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/></marker>
+    <marker id="d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#a21caf"/></marker>
+    <marker id="e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c25700"/></marker>
+    <marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f8a4c"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dd344c"/></marker>
+    <style>
+      .t{font-size:13px;fill:#222}
+      .tb{font-size:14px;font-weight:700;fill:#222}
+      .lbl{font-size:13px;font-weight:600;fill:#222;text-anchor:middle}
+      .sm{font-size:12px;fill:#444}
+      .mono{font-family:Menlo,Consolas,monospace;font-size:12px;fill:#333}
+      .flow{stroke:#222;stroke-width:1.8;fill:none}
+      .cicd{stroke:#2f6fe0;stroke-width:1.8;fill:none;stroke-dasharray:6 4}
+      .api{stroke:#6b7280;stroke-width:1.6;fill:none;stroke-dasharray:4 3}
+      .s3gw{stroke:#1f8a4c;stroke-width:1.8;fill:none;stroke-dasharray:4 3}
+      .repl{stroke:#a21caf;stroke-width:1.8;fill:none;stroke-dasharray:5 3}
+    .or{stroke:#c25700;stroke-width:1.8;fill:none;stroke-dasharray:6 4}.sl{stroke:#6b7280;stroke-width:1.7;fill:none}.gn{stroke:#1f8a4c;stroke-width:2.4;fill:none}</style>
+
+</defs>
+<rect x="0" y="0" width="1500" height="1190" rx="4" fill="#fff"/>
+<text x="750.0" y="50" font-size="28" font-weight="700" fill="#222" text-anchor="middle">Phase 1 apply: the network, 23 resources</text>
+<text x="750.0" y="77" font-size="14" font-weight="400" fill="#222" text-anchor="middle">Arrows show what must exist first · Terraform finds this order by itself, from the references in the code</text>
+<rect x="50" y="126" width="230" height="28" rx="14" fill="#0f2138"/>
+<text x="165.0" y="145" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">1. first</text>
+<rect x="440" y="126" width="230" height="28" rx="14" fill="#0f2138"/>
+<text x="555.0" y="145" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">2. then</text>
+<rect x="830" y="126" width="230" height="28" rx="14" fill="#0f2138"/>
+<text x="945.0" y="145" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">3. then</text>
+<rect x="1220" y="126" width="230" height="28" rx="14" fill="#0f2138"/>
+<text x="1335.0" y="145" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">4. last</text>
+<path d="M280 516.0 C358.0 516.0 358.0 208.0 436 208.0" class="sl" marker-end="url(#c)"/>
+<path d="M280 516.0 C358.0 516.0 358.0 296.0 436 296.0" class="sl" marker-end="url(#c)"/>
+<path d="M280 516.0 C358.0 516.0 358.0 384.0 436 384.0" class="sl" marker-end="url(#c)"/>
+<path d="M280 516.0 C358.0 516.0 358.0 560.0 436 560.0" class="sl" marker-end="url(#c)"/>
+<path d="M280 516.0 C358.0 516.0 358.0 648.0 436 648.0" class="sl" marker-end="url(#c)"/>
+<path d="M280 516.0 C358.0 516.0 358.0 736.0 436 736.0" class="sl" marker-end="url(#c)"/>
+<path d="M280 516.0 C358.0 516.0 358.0 824.0 436 824.0" class="sl" marker-end="url(#c)"/>
+<path d="M670 202.0 C748.0 202.0 748.0 228.8 826 228.8" class="sl" marker-end="url(#c)"/>
+<path d="M670 288.0 C748.0 288.0 748.0 248.8 826 248.8" class="sl" marker-end="url(#c)"/>
+<path d="M670 304.0 C748.0 304.0 748.0 321.2 826 321.2" class="sl" marker-end="url(#c)"/>
+<path d="M670 376.0 C748.0 376.0 748.0 341.2 826 341.2" class="sl" marker-end="url(#c)"/>
+<path d="M670 218.0 C748.0 218.0 748.0 416.8 826 416.8" class="sl" marker-end="url(#c)"/>
+<path d="M670 392.0 C748.0 392.0 748.0 436.8 826 436.8" class="sl" marker-end="url(#c)"/>
+<path d="M670 472.0 C748.0 472.0 748.0 456.8 826 456.8" class="sl" marker-end="url(#c)"/>
+<path d="M670 570.0 C748.0 570.0 748.0 611.6 826 611.6" class="sl" marker-end="url(#c)"/>
+<path d="M670 648.0 C748.0 648.0 748.0 631.6 826 631.6" class="sl" marker-end="url(#c)"/>
+<path d="M670 736.0 C748.0 736.0 748.0 770.0 826 770.0" class="sl" marker-end="url(#c)"/>
+<path d="M670 824.0 C748.0 824.0 748.0 790.0 826 790.0" class="sl" marker-end="url(#c)"/>
+<path d="M1060 436.8 C1138.0 436.8 1138.0 497.2 1216 497.2" class="sl" marker-end="url(#c)"/>
+<path d="M670 550.0 C899.3199999999999 550.0 986.6800000000001 519.2 1216 519.2" class="sl" marker-end="url(#c)"/>
+<rect x="50" y="480.0" width="230" height="72" rx="6" fill="#edf3fc" stroke="#2f6fe0" stroke-width="1.5"/>
+<text x="62" y="503.0" font-size="14" font-weight="700" fill="#222" text-anchor="start">VPC</text>
+<text x="62" y="523.0" font-size="10" font-weight="400" fill="#333" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">aws_vpc</text>
+<text x="62" y="541.0" font-size="11.5" font-weight="400" fill="#555" text-anchor="start">.this · 10.0.0.0/16</text>
+<rect x="440" y="172" width="230" height="72" rx="6" fill="#edf3fc" stroke="#2f6fe0" stroke-width="1.5"/>
+<text x="452" y="195" font-size="14" font-weight="700" fill="#222" text-anchor="start">Internet Gateway</text>
+<text x="452" y="215" font-size="10" font-weight="400" fill="#333" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">aws_internet_gateway</text>
+<text x="452" y="233" font-size="11.5" font-weight="400" fill="#555" text-anchor="start">.this · the door to the internet</text>
+<rect x="440" y="260" width="230" height="72" rx="6" fill="#edf3fc" stroke="#2f6fe0" stroke-width="1.5"/>
+<text x="452" y="283" font-size="14" font-weight="700" fill="#222" text-anchor="start">Public route table</text>
+<text x="452" y="303" font-size="10" font-weight="400" fill="#333" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">aws_route_table</text>
+<text x="452" y="321" font-size="11.5" font-weight="400" fill="#555" text-anchor="start">.public</text>
+<rect x="440" y="348" width="230" height="72" rx="6" fill="#edf3fc" stroke="#2f6fe0" stroke-width="1.5"/>
+<text x="452" y="371" font-size="14" font-weight="700" fill="#222" text-anchor="start">Public subnets</text>
+<rect x="632" y="355" width="30" height="20" rx="10" fill="#2f6fe0"/>
+<text x="647" y="369.5" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">×2</text>
+<text x="452" y="391" font-size="10" font-weight="400" fill="#333" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">aws_subnet</text>
+<text x="452" y="409" font-size="11.5" font-weight="400" fill="#555" text-anchor="start">.public · one per AZ</text>
+<rect x="440" y="436" width="230" height="72" rx="6" fill="#edf3fc" stroke="#2f6fe0" stroke-width="1.5"/>
+<text x="452" y="459" font-size="14" font-weight="700" fill="#222" text-anchor="start">Elastic IP</text>
+<text x="452" y="479" font-size="10" font-weight="400" fill="#333" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">aws_eip</text>
+<text x="452" y="497" font-size="11.5" font-weight="400" fill="#555" text-anchor="start">.nat · needs nothing, starts at once</text>
+<rect x="440" y="524" width="230" height="72" rx="6" fill="#edf3fc" stroke="#2f6fe0" stroke-width="1.5"/>
+<text x="452" y="547" font-size="14" font-weight="700" fill="#222" text-anchor="start">App route tables</text>
+<rect x="632" y="531" width="30" height="20" rx="10" fill="#2f6fe0"/>
+<text x="647" y="545.5" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">×2</text>
+<text x="452" y="567" font-size="10" font-weight="400" fill="#333" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">aws_route_table</text>
+<text x="452" y="585" font-size="11.5" font-weight="400" fill="#555" text-anchor="start">.private_app · one per AZ</text>
+<rect x="440" y="612" width="230" height="72" rx="6" fill="#edf3fc" stroke="#2f6fe0" stroke-width="1.5"/>
+<text x="452" y="635" font-size="14" font-weight="700" fill="#222" text-anchor="start">Private app subnets</text>
+<rect x="632" y="619" width="30" height="20" rx="10" fill="#2f6fe0"/>
+<text x="647" y="633.5" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">×2</text>
+<text x="452" y="655" font-size="10" font-weight="400" fill="#333" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">aws_subnet</text>
+<text x="452" y="673" font-size="11.5" font-weight="400" fill="#555" text-anchor="start">.private_app · one per AZ</text>
+<rect x="440" y="700" width="230" height="72" rx="6" fill="#edf3fc" stroke="#2f6fe0" stroke-width="1.5"/>
+<text x="452" y="723" font-size="14" font-weight="700" fill="#222" text-anchor="start">Database route table</text>
+<text x="452" y="743" font-size="10" font-weight="400" fill="#333" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">aws_route_table</text>
+<text x="452" y="761" font-size="11.5" font-weight="400" fill="#555" text-anchor="start">.private_db · no internet route</text>
+<rect x="440" y="788" width="230" height="72" rx="6" fill="#edf3fc" stroke="#2f6fe0" stroke-width="1.5"/>
+<text x="452" y="811" font-size="14" font-weight="700" fill="#222" text-anchor="start">Private db subnets</text>
+<rect x="632" y="795" width="30" height="20" rx="10" fill="#2f6fe0"/>
+<text x="647" y="809.5" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">×2</text>
+<text x="452" y="831" font-size="10" font-weight="400" fill="#333" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">aws_subnet</text>
+<text x="452" y="849" font-size="11.5" font-weight="400" fill="#555" text-anchor="start">.private_db · one per AZ</text>
+<rect x="830" y="202.8" width="230" height="72" rx="6" fill="#edf3fc" stroke="#2f6fe0" stroke-width="1.5"/>
+<text x="842" y="225.8" font-size="14" font-weight="700" fill="#222" text-anchor="start">Route to the internet</text>
+<text x="842" y="245.8" font-size="10" font-weight="400" fill="#333" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">aws_route</text>
+<text x="842" y="263.8" font-size="11.5" font-weight="400" fill="#555" text-anchor="start">.public_internet · 0.0.0.0/0 → IGW</text>
+<rect x="830" y="295.2" width="230" height="72" rx="6" fill="#edf3fc" stroke="#2f6fe0" stroke-width="1.5"/>
+<text x="842" y="318.2" font-size="14" font-weight="700" fill="#222" text-anchor="start">Link: table + subnet</text>
+<rect x="1022" y="302.2" width="30" height="20" rx="10" fill="#2f6fe0"/>
+<text x="1037" y="316.7" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">×2</text>
+<text x="842" y="338.2" font-size="10" font-weight="400" fill="#333" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">aws_route_table_association</text>
+<text x="842" y="356.2" font-size="11.5" font-weight="400" fill="#555" text-anchor="start">.public</text>
+<rect x="830" y="400.8" width="230" height="72" rx="6" fill="#edf3fc" stroke="#2f6fe0" stroke-width="1.5"/>
+<text x="842" y="423.8" font-size="14" font-weight="700" fill="#222" text-anchor="start">NAT Gateway</text>
+<text x="842" y="443.8" font-size="10" font-weight="400" fill="#333" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">aws_nat_gateway</text>
+<text x="842" y="461.8" font-size="11.5" font-weight="400" fill="#555" text-anchor="start">.this · about 2 minutes</text>
+<rect x="830" y="585.6" width="230" height="72" rx="6" fill="#edf3fc" stroke="#2f6fe0" stroke-width="1.5"/>
+<text x="842" y="608.6" font-size="14" font-weight="700" fill="#222" text-anchor="start">Link: table + subnet</text>
+<rect x="1022" y="592.6" width="30" height="20" rx="10" fill="#2f6fe0"/>
+<text x="1037" y="607.1" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">×2</text>
+<text x="842" y="628.6" font-size="10" font-weight="400" fill="#333" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">aws_route_table_association</text>
+<text x="842" y="646.6" font-size="11.5" font-weight="400" fill="#555" text-anchor="start">.private_app</text>
+<rect x="830" y="744.0" width="230" height="72" rx="6" fill="#edf3fc" stroke="#2f6fe0" stroke-width="1.5"/>
+<text x="842" y="767.0" font-size="14" font-weight="700" fill="#222" text-anchor="start">Link: table + subnet</text>
+<rect x="1022" y="751.0" width="30" height="20" rx="10" fill="#2f6fe0"/>
+<text x="1037" y="765.5" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">×2</text>
+<text x="842" y="787.0" font-size="10" font-weight="400" fill="#333" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">aws_route_table_association</text>
+<text x="842" y="805.0" font-size="11.5" font-weight="400" fill="#555" text-anchor="start">.private_db</text>
+<rect x="1220" y="471.2" width="230" height="72" rx="6" fill="#edf3fc" stroke="#2f6fe0" stroke-width="1.5"/>
+<text x="1232" y="494.2" font-size="14" font-weight="700" fill="#222" text-anchor="start">Route to the NAT</text>
+<rect x="1412" y="478.2" width="30" height="20" rx="10" fill="#2f6fe0"/>
+<text x="1427" y="492.7" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">×2</text>
+<text x="1232" y="514.2" font-size="10" font-weight="400" fill="#333" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">aws_route</text>
+<text x="1232" y="532.2" font-size="11.5" font-weight="400" fill="#555" text-anchor="start">.private_app_nat · 0.0.0.0/0 → NAT</text>
+<rect x="50" y="905" width="430" height="250" rx="6" fill="#0f2138"/>
+<text x="68" y="932" font-size="14" font-weight="700" fill="#fff" text-anchor="start">The command</text>
+<text x="68" y="959" font-size="11.5" font-weight="400" fill="#d8e3f0" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">terraform apply \</text>
+<text x="68" y="978" font-size="11.5" font-weight="400" fill="#ffd27a" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">  -target=aws_route.public_internet \</text>
+<text x="68" y="997" font-size="11.5" font-weight="400" fill="#ffd27a" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">  -target=aws_route.private_app_nat \</text>
+<text x="68" y="1016" font-size="11.5" font-weight="400" fill="#ffd27a" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">  -target=aws_route_table_association.public \</text>
+<text x="68" y="1035" font-size="11.5" font-weight="400" fill="#ffd27a" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">  -target=aws_route_table_association.private_app \</text>
+<text x="68" y="1054" font-size="11.5" font-weight="400" fill="#ffd27a" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">  -target=aws_route_table_association.private_db</text>
+<path d="M68 1098 H108" stroke="#c3ccd8" stroke-width="2"/>
+<text x="118" y="1103" font-size="11.5" font-weight="400" fill="#d8e3f0" text-anchor="start">made in this apply, and needed by the next box</text>
+<rect x="500" y="905" width="475" height="250" rx="6" fill="#fff" stroke="#9db7e8" stroke-width="1.5"/>
+<rect x="500" y="905" width="475" height="38" rx="6" fill="#e6eefb" stroke="#9db7e8" stroke-width="1.5"/>
+<text x="737.5" y="930" font-size="16" font-weight="700" fill="#2f6fe0" text-anchor="middle">Why this order?</text>
+<text x="516" y="967" font-size="13" font-weight="400" fill="#222" text-anchor="start">✓ Everything lives in the VPC, so it comes first.</text>
+<text x="516" y="991" font-size="13" font-weight="400" fill="#222" text-anchor="start">✓ A route needs its table and its target.</text>
+<text x="516" y="1015" font-size="13" font-weight="400" fill="#222" text-anchor="start">✓ A link needs a route table and a subnet.</text>
+<text x="516" y="1039" font-size="13" font-weight="400" fill="#222" text-anchor="start">✓ The NAT Gateway needs a public subnet, an</text>
+<text x="516" y="1063" font-size="13" font-weight="400" fill="#222" text-anchor="start">  Elastic IP and the Internet Gateway.</text>
+<text x="516" y="1087" font-size="13" font-weight="400" fill="#222" text-anchor="start">✓ The 5 targets are the last boxes. Terraform</text>
+<text x="516" y="1111" font-size="13" font-weight="400" fill="#222" text-anchor="start">  adds everything they need: 23 in total.</text>
+<rect x="995" y="905" width="455" height="250" rx="6" fill="#fff" stroke="#f0b98a" stroke-width="1.5"/>
+<rect x="995" y="905" width="455" height="38" rx="6" fill="#fdf1e6" stroke="#f0b98a" stroke-width="1.5"/>
+<text x="1222.5" y="930" font-size="16" font-weight="700" fill="#c25700" text-anchor="middle">Links to the other applies</text>
+<text x="1011" y="967" font-size="13" font-weight="400" fill="#222" text-anchor="start">Needs from earlier:  nothing, it is the first one</text>
+<text x="1011" y="991" font-size="13" font-weight="400" fill="#222" text-anchor="start"></text>
+<text x="1011" y="1015" font-size="13" font-weight="400" fill="#222" text-anchor="start">Used later by:</text>
+<text x="1011" y="1039" font-size="13" font-weight="400" fill="#222" text-anchor="start">• Phase 2: private app subnets, their route to</text>
+<text x="1011" y="1063" font-size="13" font-weight="400" fill="#222" text-anchor="start">  the NAT Gateway, and their links</text>
+<text x="1011" y="1087" font-size="13" font-weight="400" fill="#222" text-anchor="start">• Phase 6: private db subnets and the VPC</text>
+</svg>

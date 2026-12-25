@@ -1,0 +1,13 @@
+# Settings that are NOT secret. The backend reads them as environment variables.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: eshop-config
+  namespace: eshop
+data:
+  PORT: "3000"
+  LOG_LEVEL: info
+  DB_HOST: DB_HOST_VALUE # filled in by scripts/render-k8s.sh
+  DB_PORT: "5432"
+  DB_NAME: eshop
+  DB_CA_PATH: /app/rds-ca.pem # in the image; turns on encryption to RDS

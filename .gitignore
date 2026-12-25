@@ -1,0 +1,25 @@
+# Terraform: state can contain sensitive values, tfvars are yours alone
+**/.terraform/
+**/*.tfstate
+**/*.tfstate.*
+**/terraform.tfvars
+**/*.tfplan
+**/backend.tf
+
+# Node
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+
+# Local settings and secrets
+.env
+
+# Made by scripts/render-k8s.sh: your account's values
+kubernetes/rendered/
+
+.DS_Store
+
+# My private study notes
+docs/eshop-guide.html
+docs/ingress-explained.md

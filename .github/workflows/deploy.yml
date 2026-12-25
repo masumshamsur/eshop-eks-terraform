@@ -1,0 +1,98 @@
+# Puts a new version of the app on EKS. It never runs Terraform: infrastructure changes are
+# made by a person who has read the plan.
+#
+# Set these repository variables first (docs/10-cicd.md). They are not secrets:
+#   AWS_ROLE_ARN   terraform output github_deploy_role_arn
+#   AWS_REGION     us-east-1
+#   EKS_CLUSTER    eshop-eks
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+    paths: ["app/**", ".github/workflows/deploy.yml"]
+  workflow_dispatch: # the "Run workflow" button
+
+# Never two deployments at the same time
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    name: Checks
+    uses: ./.github/workflows/ci.yml
+
+  deploy:
+    name: Deploy to EKS
+    needs: checks
+    # Skipped until AWS_ROLE_ARN is set. Only main: AWS refuses other branches anyway.
+    if: vars.AWS_ROLE_ARN != '' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write # lets this job ask GitHub for an OIDC token
+    env:
+      TAG: ${{ github.sha }} # one commit = one image
+      EKS_CLUSTER: ${{ vars.EKS_CLUSTER }}
+      AWS_REGION: ${{ vars.AWS_REGION }}
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v7
+
+      - name: Log in to AWS (OIDC, no stored keys)
+        uses: aws-actions/configure-aws-credentials@v6
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+
+      - name: Log in to ECR
+        id: ecr
+        uses: aws-actions/amazon-ecr-login@v2
+
+      - name: Build and push images
+        env:
+          REGISTRY: ${{ steps.ecr.outputs.registry }}
+        run: |
+          for APP in backend frontend; do
+            # Tags are immutable. When you re-run this workflow, the image is already there.
+            if aws ecr describe-images --repository-name "eshop-$APP" --image-ids imageTag="$TAG" > /dev/null 2>&1; then
+              echo "eshop-$APP:$TAG is already in ECR"
+              continue
+            fi
+            docker build --provenance=false -t "$REGISTRY/eshop-$APP:$TAG" "app/$APP"
+            docker push "$REGISTRY/eshop-$APP:$TAG"
+          done
+
+      - name: Connect kubectl to EKS
+        run: aws eks update-kubeconfig --name "$EKS_CLUSTER" --region "$AWS_REGION"
+
+      - name: Update the Deployments and wait
+        env:
+          REGISTRY: ${{ steps.ecr.outputs.registry }}
+        run: |
+          # Backend first, so a new frontend never talks to an old API.
+          for APP in backend frontend; do
+            kubectl -n eshop set image "deployment/eshop-$APP" "$APP=$REGISTRY/eshop-$APP:$TAG"
+            if ! kubectl -n eshop rollout status "deployment/eshop-$APP" --timeout=5m; then
+              echo "::error::eshop-$APP did not become ready. Going back to the previous version."
+              kubectl -n eshop get pods -l "app=eshop-$APP" -o wide
+              kubectl -n eshop get events --sort-by=.lastTimestamp | tail -n 15
+              kubectl -n eshop rollout undo "deployment/eshop-$APP"
+              exit 1
+            fi
+          done
+
+      - name: Report the result
+        if: always()
+        run: |
+          {
+            echo "### Deployment: ${{ job.status }}"
+            echo "Image tag: \`$TAG\`"
+            echo '```'
+            kubectl -n eshop get deployments -o wide || true
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
