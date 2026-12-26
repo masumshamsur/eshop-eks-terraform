@@ -1,0 +1,164 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1090" viewBox="0 0 1500 1090" font-family="Helvetica, Arial, sans-serif">
+<title>Phase 12: Customer login with Amazon Cognito</title>
+<defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#222"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f6fe0"/></marker>
+    <marker id="c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/></marker>
+    <marker id="d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#a21caf"/></marker>
+    <marker id="e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c25700"/></marker>
+    <marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f8a4c"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dd344c"/></marker>
+    <style>
+      .t{font-size:13px;fill:#222}
+      .tb{font-size:14px;font-weight:700;fill:#222}
+      .lbl{font-size:13px;font-weight:600;fill:#222;text-anchor:middle}
+      .sm{font-size:12px;fill:#444}
+      .mono{font-family:Menlo,Consolas,monospace;font-size:12px;fill:#333}
+      .flow{stroke:#222;stroke-width:1.8;fill:none}
+      .cicd{stroke:#2f6fe0;stroke-width:1.8;fill:none;stroke-dasharray:6 4}
+      .api{stroke:#6b7280;stroke-width:1.6;fill:none;stroke-dasharray:4 3}
+      .s3gw{stroke:#1f8a4c;stroke-width:1.8;fill:none;stroke-dasharray:4 3}
+      .repl{stroke:#a21caf;stroke-width:1.8;fill:none;stroke-dasharray:5 3}
+    .or{stroke:#c25700;stroke-width:1.8;fill:none;stroke-dasharray:6 4}.gn{stroke:#1f8a4c;stroke-width:2.4;fill:none}</style>
+<symbol id="i-alb" viewBox="0 0 48 48"><path fill="#8c4fff" fill-rule="evenodd" d="M33.69 34.375h2.345V32H33.69zm-6.939 0h2.375V32h-2.375zm-7.875 0h2.375V32h-2.375zm-6.91 0h2.285V32h-2.285zm6.035-17.5h12V11h-12zM37.035 30h-1.534v-3.375a1 1 0 0 0-1-1h-2.5V22.25a1 1 0 0 0-1-1h-6v-2.375h6a1 1 0 0 0 1-1V10a1 1 0 0 0-1-1h-14a1 1 0 0 0-1 1v7.875a1 1 0 0 0 1 1h6v2.375h-6a1 1 0 0 0-1 1v3.375h-2.5a1 1 0 0 0-1 1V30h-1.536a1 1 0 0 0-1 1v4.375a1 1 0 0 0 1 1h4.286a1 1 0 0 0 1-1V31a1 1 0 0 0-1-1h-.75v-2.375h4.125V30h-.75a1 1 0 0 0-1 1v4.375a1 1 0 0 0 1 1h4.375a1 1 0 0 0 1-1V31a1 1 0 0 0-1-1h-1.625v-3.375a1 1 0 0 0-1-1h-1.625V23.25h12v2.375h-1.625a1 1 0 0 0-1 1V30h-1.625a1 1 0 0 0-1 1v4.375a1 1 0 0 0 1 1h4.375a1 1 0 0 0 1-1V31a1 1 0 0 0-1-1h-.75v-2.375h4.125V30h-.811a1 1 0 0 0-1 1v4.375a1 1 0 0 0 1 1h4.345a1 1 0 0 0 1-1V31a1 1 0 0 0-1-1M24.001 44C12.972 44 4 35.028 4 24S12.972 4 24.001 4c11.028 0 20 8.972 20 20s-8.972 20-20 20m0-42C11.869 2 2 11.869 2 24s9.869 22 22.001 22c12.13 0 22-9.869 22-22s-9.87-22-22-22"/></symbol>
+<symbol id="i-cf" viewBox="0 0 48 48"><rect width="48" height="48" rx="4" fill="#8C4FFF"/><g fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"><circle cx="24" cy="24" r="13"/><ellipse cx="24" cy="24" rx="6" ry="13"/><path d="M11 24h26M13.5 17h21M13.5 31h21"/></g></symbol>
+<symbol id="i-cognito" viewBox="0 0 48 48"><rect width="48" height="48" rx="4" fill="#DD344C"/><g fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="19" cy="17" r="6"/><path d="M8 37c0-6.5 4.9-10.5 11-10.5 2.3 0 4.4.6 6.1 1.6"/><circle cx="33" cy="30" r="4"/><path d="M33 34v7M33 38h3M33 41h2.5"/></g></symbol>
+<symbol id="i-pod" viewBox="0 0 48 48"><rect width="48" height="48" rx="4" fill="#326CE5"/><g fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"><path d="M24 10l12 6v14l-12 6-12-6V16z"/><path d="M12 16l12 6 12-6M24 22v14"/></g></symbol>
+<symbol id="i-rds" viewBox="0 0 48 48"><rect width="48" height="48" rx="4" fill="#C925D1"/><g fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"><ellipse cx="24" cy="13" rx="11" ry="4"/><path d="M13 13v22c0 2.2 4.9 4 11 4s11-1.8 11-4V13M13 20.5c0 2.2 4.9 4 11 4s11-1.8 11-4M13 28c0 2.2 4.9 4 11 4s11-1.8 11-4"/></g></symbol>
+<symbol id="i-users" viewBox="0 0 48 48"><path fill="#242f3e" fill-rule="evenodd" d="M28.639 9.286c0-2.915 2.413-5.286 5.38-5.286s5.378 2.371 5.378 5.286-2.412 5.286-5.378 5.286-5.38-2.371-5.38-5.286m11.524 7.048a11.7 11.7 0 0 0-2.035-1.001c1.97-1.31 3.269-3.531 3.269-6.047 0-4.017-3.31-7.286-7.378-7.286-4.069 0-7.38 3.269-7.38 7.286 0 2.51 1.293 4.728 3.256 6.039a11.9 11.9 0 0 0-3.546 2.1l1.303 1.518A9.77 9.77 0 0 1 34 16.572c1.802 0 3.569.505 5.109 1.461 2.74 1.702 4.538 4.692 4.844 7.967H34v2h11a1 1 0 0 0 1-1c0-4.343-2.236-8.43-5.837-10.666M8.639 9.286C8.639 6.371 11.052 4 14.019 4s5.378 2.371 5.378 5.286-2.412 5.286-5.378 5.286-5.38-2.371-5.38-5.286M14 26H4.046C4.53 20.717 8.81 16.572 14 16.572c1.802 0 3.569.505 5.109 1.461.432.269.849.575 1.24.91l1.303-1.517a11.71 11.71 0 0 0-3.524-2.093c1.97-1.31 3.269-3.531 3.269-6.047 0-4.017-3.31-7.286-7.378-7.286-4.069 0-7.38 3.269-7.38 7.286 0 2.515 1.298 4.737 3.268 6.046C5.302 17.071 2 21.638 2 27a1 1 0 0 0 1 1h11zm.046 18c.484-5.283 4.764-9.428 9.954-9.428 1.802 0 3.569.505 5.109 1.461 2.74 1.702 4.538 4.692 4.844 7.967zm4.593-16.714c0-2.915 2.413-5.286 5.38-5.286s5.378 2.371 5.378 5.286-2.412 5.286-5.378 5.286-5.38-2.371-5.38-5.286m11.524 7.048a11.7 11.7 0 0 0-2.035-1.001c1.97-1.31 3.269-3.531 3.269-6.047 0-4.017-3.31-7.286-7.378-7.286-4.069 0-7.38 3.269-7.38 7.286 0 2.515 1.298 4.737 3.268 6.046C15.302 35.071 12 39.638 12 45a1 1 0 0 0 1 1h22a1 1 0 0 0 1-1c0-4.343-2.236-8.43-5.837-10.666"/></symbol>
+</defs>
+<rect x="0" y="0" width="1500" height="1090" rx="4" fill="#fff"/>
+<rect x="20" y="504" width="1460" height="226" rx="6" fill="#eaf4e4"/>
+<rect x="20" y="280" width="1460" height="216" rx="6" fill="#f7ebfa"/>
+<rect x="20" y="200" width="1460" height="72" rx="6" fill="#f4f5f7"/>
+<text x="750.0" y="50" font-size="28" font-weight="700" fill="#222" text-anchor="middle">Phase 12: Customer login with Amazon Cognito</text>
+<text x="750.0" y="77" font-size="14" font-weight="400" fill="#222" text-anchor="middle">Cognito keeps the accounts and passwords · Your backend only checks the token</text>
+<use href="#i-users" x="106.0" y="100" width="48" height="48"/>
+<text x="130" y="164" font-size="13" font-weight="600" fill="#222" text-anchor="middle">Browser</text>
+<text x="130" y="179" font-size="12" font-weight="400" fill="#444" text-anchor="middle">your React pages</text>
+<path d="M130 192 V735" stroke="#b8bec7" stroke-width="1.4" stroke-dasharray="3 4" fill="none"/>
+<use href="#i-cf" x="376.0" y="100" width="48" height="48"/>
+<text x="400" y="164" font-size="13" font-weight="600" fill="#222" text-anchor="middle">CloudFront</text>
+<text x="400" y="179" font-size="12" font-weight="400" fill="#444" text-anchor="middle">HTTPS address</text>
+<path d="M400 192 V735" stroke="#b8bec7" stroke-width="1.4" stroke-dasharray="3 4" fill="none"/>
+<use href="#i-cognito" x="646.0" y="100" width="48" height="48"/>
+<text x="670" y="164" font-size="13" font-weight="600" fill="#222" text-anchor="middle">Cognito</text>
+<text x="670" y="179" font-size="12" font-weight="400" fill="#444" text-anchor="middle">user pool</text>
+<path d="M670 192 V735" stroke="#b8bec7" stroke-width="1.4" stroke-dasharray="3 4" fill="none"/>
+<use href="#i-alb" x="916.0" y="100" width="48" height="48"/>
+<text x="940" y="164" font-size="13" font-weight="600" fill="#222" text-anchor="middle">ALB</text>
+<text x="940" y="179" font-size="12" font-weight="400" fill="#444" text-anchor="middle">/api → backend</text>
+<path d="M940 192 V735" stroke="#b8bec7" stroke-width="1.4" stroke-dasharray="3 4" fill="none"/>
+<use href="#i-pod" x="1156.0" y="100" width="48" height="48"/>
+<text x="1180" y="164" font-size="13" font-weight="600" fill="#222" text-anchor="middle">Backend</text>
+<text x="1180" y="179" font-size="12" font-weight="400" fill="#444" text-anchor="middle">checks the token</text>
+<path d="M1180 192 V735" stroke="#b8bec7" stroke-width="1.4" stroke-dasharray="3 4" fill="none"/>
+<use href="#i-rds" x="1366.0" y="100" width="48" height="48"/>
+<text x="1390" y="164" font-size="13" font-weight="600" fill="#222" text-anchor="middle">PostgreSQL</text>
+<text x="1390" y="179" font-size="12" font-weight="400" fill="#444" text-anchor="middle">orders</text>
+<path d="M1390 192 V735" stroke="#b8bec7" stroke-width="1.4" stroke-dasharray="3 4" fill="none"/>
+<text x="1466" y="218" font-size="11.5" font-weight="700" fill="#6b7280" text-anchor="end">LOOK AROUND · no login</text>
+<text x="1466" y="298" font-size="11.5" font-weight="700" fill="#7b2fbe" text-anchor="end">LOG IN · once</text>
+<text x="1466" y="522" font-size="11.5" font-weight="700" fill="#1f8a4c" text-anchor="end">ORDER · with the token</text>
+<path d="M130 240 H1175" class="flow" marker-end="url(#a)"/>
+<rect x="594.9" y="220" width="120.19999999999999" height="15" rx="2" fill="#fff"/>
+<text x="655.0" y="232" font-size="12.5" font-weight="600" fill="#222" text-anchor="middle">GET /api/products</text>
+<text x="655" y="260" font-size="12" font-weight="400" fill="#444" text-anchor="middle">CloudFront and the ALB only pass it on. Products stay open to everybody.</text>
+<path d="M130 320 H665" class="flow" marker-end="url(#a)"/>
+<rect x="293.7" y="300" width="212.6" height="15" rx="2" fill="#fff"/>
+<text x="400.0" y="312" font-size="12.5" font-weight="600" fill="#222" text-anchor="middle">&quot;Log in&quot; opens the Cognito page</text>
+<circle cx="130" cy="320" r="12" fill="#2f6fe0"/>
+<text x="130" y="324.5" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">1</text>
+<path d="M130 364 H665" class="flow" marker-end="url(#a)"/>
+<rect x="343.2" y="344" width="113.6" height="15" rx="2" fill="#fff"/>
+<text x="400.0" y="356" font-size="12.5" font-weight="600" fill="#222" text-anchor="middle">email + password</text>
+<circle cx="130" cy="364" r="12" fill="#2f6fe0"/>
+<text x="130" y="368.5" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">2</text>
+<path d="M670 408 H135" class="flow" marker-end="url(#a)"/>
+<rect x="273.9" y="388" width="252.2" height="15" rx="2" fill="#fff"/>
+<text x="400.0" y="400" font-size="12.5" font-weight="600" fill="#222" text-anchor="middle">back to the shop with a one-time code</text>
+<circle cx="670" cy="408" r="12" fill="#2f6fe0"/>
+<text x="670" y="412.5" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">3</text>
+<path d="M130 452 H665" class="flow" marker-end="url(#a)"/>
+<rect x="339.9" y="432" width="120.19999999999999" height="15" rx="2" fill="#fff"/>
+<text x="400.0" y="444" font-size="12.5" font-weight="600" fill="#222" text-anchor="middle">exchange the code</text>
+<circle cx="130" cy="452" r="12" fill="#2f6fe0"/>
+<text x="130" y="456.5" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">4</text>
+<path d="M670 484 H135" class="gn" marker-end="url(#f)"/>
+<rect x="270.6" y="464" width="258.79999999999995" height="15" rx="2" fill="#fff"/>
+<text x="400.0" y="476" font-size="12.5" font-weight="600" fill="#222" text-anchor="middle">token (a signed ID card, valid 1 hour)</text>
+<circle cx="670" cy="484" r="12" fill="#1f8a4c"/>
+<text x="670" y="488.5" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">5</text>
+<path d="M130 548 H395" class="flow" marker-end="url(#a)"/>
+<rect x="181.8" y="528" width="166.39999999999998" height="15" rx="2" fill="#fff"/>
+<text x="265.0" y="540" font-size="12.5" font-weight="600" fill="#222" text-anchor="middle">POST /api/orders + token</text>
+<circle cx="130" cy="548" r="12" fill="#2f6fe0"/>
+<text x="130" y="552.5" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">6</text>
+<path d="M400 548 H935" class="flow" marker-end="url(#a)"/>
+<rect x="590.1" y="528" width="159.79999999999998" height="15" rx="2" fill="#fff"/>
+<text x="670.0" y="540" font-size="12.5" font-weight="600" fill="#222" text-anchor="middle">same request, over HTTP</text>
+<path d="M940 548 H1175" class="flow" marker-end="url(#a)"/>
+<rect x="1003.2" y="528" width="113.6" height="15" rx="2" fill="#fff"/>
+<text x="1060.0" y="540" font-size="12.5" font-weight="600" fill="#222" text-anchor="middle">to a backend pod</text>
+<path d="M1180 596 H675" class="api" marker-end="url(#c)"/>
+<rect x="831.9" y="576" width="186.2" height="15" rx="2" fill="#fff"/>
+<text x="925.0" y="588" font-size="12.5" font-weight="600" fill="#222" text-anchor="middle">public keys, kept in memory</text>
+<circle cx="1180" cy="596" r="12" fill="#2f6fe0"/>
+<text x="1180" y="600.5" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">7</text>
+<rect x="1070" y="614" width="220" height="36" rx="4" fill="#fff" stroke="#1f8a4c" stroke-width="1.4"/>
+<text x="1180" y="637" font-size="13" font-weight="700" fill="#1f8a4c" text-anchor="middle">✓ real?  ✓ not expired?</text>
+<path d="M1180 680 H1385" class="flow" marker-end="url(#a)"/>
+<rect x="1224.9" y="660" width="120.19999999999999" height="15" rx="2" fill="#fff"/>
+<text x="1285.0" y="672" font-size="12.5" font-weight="600" fill="#222" text-anchor="middle">save with user ID</text>
+<circle cx="1180" cy="680" r="12" fill="#2f6fe0"/>
+<text x="1180" y="684.5" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">8</text>
+<path d="M1180 718 H135" class="gn" marker-end="url(#f)"/>
+<rect x="424.0" y="698" width="272.0" height="15" rx="2" fill="#fff"/>
+<text x="560" y="710" font-size="12.5" font-weight="600" fill="#222" text-anchor="middle">201 Created, or 401 without a good token</text>
+<circle cx="1180" cy="718" r="12" fill="#1f8a4c"/>
+<text x="1180" y="722.5" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">9</text>
+<rect x="30" y="755" width="350" height="315" rx="6" fill="#fff" stroke="#9db7e8" stroke-width="1.5"/>
+<rect x="30" y="755" width="350" height="38" rx="6" fill="#e6eefb" stroke="#9db7e8" stroke-width="1.5"/>
+<text x="205.0" y="780" font-size="16" font-weight="700" fill="#2f6fe0" text-anchor="middle">Why CloudFront?</text>
+<text x="46" y="817" font-size="13" font-weight="400" fill="#222" text-anchor="start">Cognito only sends people back to an</text>
+<text x="46" y="842" font-size="13" font-weight="400" fill="#222" text-anchor="start">HTTPS address. (http://localhost is</text>
+<text x="46" y="867" font-size="13" font-weight="400" fill="#222" text-anchor="start">allowed, for tests.)</text>
+<text x="46" y="892" font-size="13" font-weight="400" fill="#222" text-anchor="start"></text>
+<text x="46" y="917" font-size="13" font-weight="400" fill="#222" text-anchor="start">Your ALB has HTTP only, and HTTPS there</text>
+<text x="46" y="942" font-size="13" font-weight="400" fill="#222" text-anchor="start">needs your own domain.</text>
+<text x="46" y="967" font-size="13" font-weight="400" fill="#222" text-anchor="start"></text>
+<text x="46" y="992" font-size="13" font-weight="400" fill="#222" text-anchor="start">CloudFront gives you a free address with</text>
+<text x="46" y="1017" font-size="13" font-weight="400" fill="#222" text-anchor="start">HTTPS: https://xxxx.cloudfront.net</text>
+<rect x="395" y="755" width="710" height="315" rx="6" fill="#fff" stroke="#b8d9a0" stroke-width="1.5"/>
+<rect x="395" y="755" width="710" height="38" rx="6" fill="#eef6e7" stroke="#b8d9a0" stroke-width="1.5"/>
+<text x="750" y="780" font-size="16" font-weight="700" fill="#1f8a4c" text-anchor="middle">What changes in the shop</text>
+<text x="411" y="821" font-size="13" font-weight="700" fill="#222" text-anchor="start">Terraform</text>
+<text x="500" y="821" font-size="13" font-weight="400" fill="#222" text-anchor="start">cognito.tf (user pool, app client, login page), cloudfront.tf</text>
+<text x="411" y="853" font-size="13" font-weight="700" fill="#222" text-anchor="start">Database</text>
+<text x="500" y="853" font-size="13" font-weight="400" fill="#222" text-anchor="start">migration 002: orders gets a user_id column</text>
+<text x="411" y="885" font-size="13" font-weight="700" fill="#222" text-anchor="start">Backend</text>
+<text x="500" y="885" font-size="13" font-weight="400" fill="#222" text-anchor="start">middleware/auth.ts checks the token</text>
+<text x="411" y="917" font-size="13" font-weight="700" fill="#222" text-anchor="start"></text>
+<text x="500" y="917" font-size="13" font-weight="400" fill="#222" text-anchor="start">POST /api/orders and GET /api/orders/:id need a login</text>
+<text x="411" y="949" font-size="13" font-weight="700" fill="#222" text-anchor="start"></text>
+<text x="500" y="949" font-size="13" font-weight="400" fill="#222" text-anchor="start">new: GET /api/orders = &quot;my orders&quot;</text>
+<text x="411" y="981" font-size="13" font-weight="700" fill="#222" text-anchor="start">Frontend</text>
+<text x="500" y="981" font-size="13" font-weight="400" fill="#222" text-anchor="start">Log in / Log out button, new page &quot;My orders&quot;</text>
+<text x="411" y="1013" font-size="13" font-weight="700" fill="#222" text-anchor="start">Laptop</text>
+<text x="500" y="1013" font-size="13" font-weight="400" fill="#222" text-anchor="start">docker compose still works without AWS, with a test user</text>
+<text x="411" y="1045" font-size="13" font-weight="700" fill="#222" text-anchor="start">Tests</text>
+<text x="500" y="1045" font-size="13" font-weight="400" fill="#222" text-anchor="start">no token → 401 · someone else&#x27;s order → 404</text>
+<rect x="1120" y="755" width="350" height="315" rx="6" fill="#fff" stroke="#cbb3ee" stroke-width="1.5"/>
+<rect x="1120" y="755" width="350" height="38" rx="6" fill="#f1eafc" stroke="#cbb3ee" stroke-width="1.5"/>
+<text x="1295.0" y="780" font-size="16" font-weight="700" fill="#7b2fbe" text-anchor="middle">Remember</text>
+<text x="1136" y="817" font-size="13" font-weight="400" fill="#222" text-anchor="start">✓ Authentication: who are you?</text>
+<text x="1136" y="842" font-size="13" font-weight="400" fill="#222" text-anchor="start">  Cognito answers this.</text>
+<text x="1136" y="867" font-size="13" font-weight="400" fill="#222" text-anchor="start">✓ Authorization: may you see this</text>
+<text x="1136" y="892" font-size="13" font-weight="400" fill="#222" text-anchor="start">  order? Your backend answers this.</text>
+<text x="1136" y="917" font-size="13" font-weight="400" fill="#222" text-anchor="start">✓ The backend never sees a password.</text>
+<text x="1136" y="942" font-size="13" font-weight="400" fill="#222" text-anchor="start">✓ A token cannot be changed: the</text>
+<text x="1136" y="967" font-size="13" font-weight="400" fill="#222" text-anchor="start">  signature would be wrong.</text>
+<text x="1136" y="992" font-size="13" font-weight="400" fill="#222" text-anchor="start">✓ CloudFront → ALB is still HTTP. Fine</text>
+<text x="1136" y="1017" font-size="13" font-weight="400" fill="#222" text-anchor="start">  for a lab. A real shop needs HTTPS</text>
+<text x="1136" y="1042" font-size="13" font-weight="400" fill="#222" text-anchor="start">  there too.</text>
+</svg>
