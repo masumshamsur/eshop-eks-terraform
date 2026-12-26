@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1210" viewBox="0 0 1500 1210" font-family="Helvetica, Arial, sans-serif">
-<title>eShop: 3-Tier Application on Amazon EKS</title>
+<title>eShop v2: GitOps, customer login and remote state</title>
 <defs>
     <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#222"/></marker>
     <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f6fe0"/></marker>
@@ -40,22 +40,26 @@
 <symbol id="i-sns" viewBox="0 0 48 48"><rect width="48" height="48" rx="4" fill="#E7157B"/><g fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"><path d="M17 17a10 10 0 0 0 0 14M31 17a10 10 0 0 1 0 14M12.5 12.5a16 16 0 0 0 0 23M35.5 12.5a16 16 0 0 1 0 23"/></g><circle cx="24" cy="24" r="3.5" fill="#fff"/></symbol>
 <symbol id="i-users" viewBox="0 0 48 48"><path fill="#242f3e" fill-rule="evenodd" d="M28.639 9.286c0-2.915 2.413-5.286 5.38-5.286s5.378 2.371 5.378 5.286-2.412 5.286-5.378 5.286-5.38-2.371-5.38-5.286m11.524 7.048a11.7 11.7 0 0 0-2.035-1.001c1.97-1.31 3.269-3.531 3.269-6.047 0-4.017-3.31-7.286-7.378-7.286-4.069 0-7.38 3.269-7.38 7.286 0 2.51 1.293 4.728 3.256 6.039a11.9 11.9 0 0 0-3.546 2.1l1.303 1.518A9.77 9.77 0 0 1 34 16.572c1.802 0 3.569.505 5.109 1.461 2.74 1.702 4.538 4.692 4.844 7.967H34v2h11a1 1 0 0 0 1-1c0-4.343-2.236-8.43-5.837-10.666M8.639 9.286C8.639 6.371 11.052 4 14.019 4s5.378 2.371 5.378 5.286-2.412 5.286-5.378 5.286-5.38-2.371-5.38-5.286M14 26H4.046C4.53 20.717 8.81 16.572 14 16.572c1.802 0 3.569.505 5.109 1.461.432.269.849.575 1.24.91l1.303-1.517a11.71 11.71 0 0 0-3.524-2.093c1.97-1.31 3.269-3.531 3.269-6.047 0-4.017-3.31-7.286-7.378-7.286-4.069 0-7.38 3.269-7.38 7.286 0 2.515 1.298 4.737 3.268 6.046C5.302 17.071 2 21.638 2 27a1 1 0 0 0 1 1h11zm.046 18c.484-5.283 4.764-9.428 9.954-9.428 1.802 0 3.569.505 5.109 1.461 2.74 1.702 4.538 4.692 4.844 7.967zm4.593-16.714c0-2.915 2.413-5.286 5.38-5.286s5.378 2.371 5.378 5.286-2.412 5.286-5.378 5.286-5.38-2.371-5.38-5.286m11.524 7.048a11.7 11.7 0 0 0-2.035-1.001c1.97-1.31 3.269-3.531 3.269-6.047 0-4.017-3.31-7.286-7.378-7.286-4.069 0-7.38 3.269-7.38 7.286 0 2.515 1.298 4.737 3.268 6.046C15.302 35.071 12 39.638 12 45a1 1 0 0 0 1 1h22a1 1 0 0 0 1-1c0-4.343-2.236-8.43-5.837-10.666"/></symbol>
 <symbol id="i-vpc" viewBox="0 0 40 40"><g fill="none" fill-rule="evenodd"><path fill="#8c4fff" d="M0 0h40v40H0z"/><path fill="#fff" d="m30.97 21.03-2.943-1.264v10.49c2.545-.353 2.932-2.969 2.948-3.088zm-3.943 9.24V19.76l-3.035 1.272v6.201c.013.054.445 2.767 3.035 3.036m.306-11.723a.5.5 0 0 1 .39.001l3.945 1.692a.5.5 0 0 1 .303.46v6.533c-.183 1.447-1.357 4.063-4.527 4.063-3.075 0-4.254-2.612-4.448-3.994l-.004-6.603c0-.2.12-.383.306-.46zm5.65.637-5.461-2.406-5.53 2.327v7.128c-.001.042-.054 2.868 1.657 4.623.917.941 2.194 1.42 3.795 1.42 1.602 0 2.887-.48 3.819-1.423 1.735-1.758 1.72-4.585 1.72-4.613zM31.98 31.55c-1.127 1.144-2.654 1.725-4.536 1.725-1.884 0-3.404-.58-4.517-1.727-2.005-2.063-1.94-5.197-1.935-5.329v-7.446a.5.5 0 0 1 .305-.46l6.035-2.54a.5.5 0 0 1 .396.003l5.956 2.625c.182.08.299.26.299.457v7.375c.002.125.027 3.255-2.003 5.317m-20.988-7.314h8v1h-8c-2.811 0-4.811-2.016-4.98-5.016A4 4 0 0 1 6 19.841c0-2.509 1.318-4.223 3.817-4.979a8 8 0 0 1-.032-.647c0-2.916 1.577-5.445 4.017-6.445 3.298-1.348 7.042-.894 9.106 1.104a8.2 8.2 0 0 1 1.76 2.485c.609-.45 1.4-.66 2.349-.614 1.78.09 3.149 1.713 3.433 4.007 1.498.124 2.485.883 3.01 2.308l-.937.346c-.428-1.157-1.208-1.673-2.531-1.673a.5.5 0 0 1-.5-.47c-.138-2.338-1.406-3.463-2.526-3.519-.945-.053-1.645.22-2.08.791a.5.5 0 0 1-.472.193.5.5 0 0 1-.395-.323 7.4 7.4 0 0 0-1.807-2.814c-1.788-1.73-5.09-2.099-8.031-.895-2.063.845-3.396 3.011-3.396 5.52 0 .272.035.695.066.958a.5.5 0 0 1-.376.544C8.169 16.29 7 17.678 7 19.841c0 .101-.001.201.009.302.14 2.495 1.703 4.093 3.983 4.093"/></g></symbol>
+<symbol id="i-cf" viewBox="0 0 48 48"><rect width="48" height="48" rx="4" fill="#8C4FFF"/><g fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"><circle cx="24" cy="24" r="13"/><ellipse cx="24" cy="24" rx="6" ry="13"/><path d="M11 24h26M13.5 17h21M13.5 31h21"/></g></symbol>
+<symbol id="i-cognito" viewBox="0 0 48 48"><rect width="48" height="48" rx="4" fill="#DD344C"/><g fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="19" cy="17" r="6"/><path d="M8 37c0-6.5 4.9-10.5 11-10.5 2.3 0 4.4.6 6.1 1.6"/><circle cx="33" cy="30" r="4"/><path d="M33 34v7M33 38h3M33 41h2.5"/></g></symbol>
+<symbol id="i-s3" viewBox="0 0 48 48"><rect width="48" height="48" rx="4" fill="#7AA116"/><g fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"><ellipse cx="24" cy="14" rx="12" ry="4"/><path d="M12 14l3 21c0 2 4 3.5 9 3.5s9-1.5 9-3.5l3-21"/></g></symbol>
 </defs>
 <rect x="0" y="0" width="1500" height="1210" rx="4" fill="#fff"/>
-<text x="750.0" y="50" font-size="28" font-weight="700" fill="#222" text-anchor="middle">eShop: 3-Tier Application on Amazon EKS</text>
-<text x="750.0" y="77" font-size="14" font-weight="400" fill="#222" text-anchor="middle">React frontend · Node.js backend · PostgreSQL · built with Terraform · us-east-1</text>
+<text x="750.0" y="50" font-size="28" font-weight="700" fill="#222" text-anchor="middle">eShop v2: GitOps, customer login and remote state</text>
+<text x="750.0" y="77" font-size="14" font-weight="400" fill="#222" text-anchor="middle">React · Node.js · PostgreSQL · built with Terraform · Everything marked NEW is added to the first version</text>
 <rect x="30" y="305" width="230" height="540" rx="6" fill="#fff" stroke="#9db7e8" stroke-width="1.5"/>
 <rect x="30" y="305" width="230" height="40" rx="6" fill="#e6eefb" stroke="#9db7e8" stroke-width="1.5"/>
 <text x="145" y="331" font-size="16" font-weight="700" fill="#2f6fe0" text-anchor="middle">CI/CD</text>
 <use href="#i-github" x="60.0" y="365" width="40" height="40"/>
 <text x="110" y="381" font-size="14" font-weight="700" fill="#222" text-anchor="start">GitHub</text>
 <text x="110" y="398" font-size="12" font-weight="400" fill="#444" text-anchor="start">eshop-eks-terraform</text>
-<path d="M100 413 V451" class="flow" marker-end="url(#a)"/>
-<text x="110" y="437" font-size="12" font-weight="400" fill="#444" text-anchor="start">git push</text>
+<path d="M100 413 V451" class="flow" marker-end="url(#a)"/><path d="M178 455 V408" class="cicd" marker-end="url(#b)"/><text x="186" y="437" font-size="12" font-weight="400" fill="#2f6fe0" text-anchor="start">② new tag</text>
+
+<text x="110" y="437" font-size="12" font-weight="400" fill="#444" text-anchor="start">push</text>
 <rect x="55" y="455" width="180" height="130" rx="4" fill="#f4f5f7" stroke="#dcdfe4" stroke-width="1"/>
 <use href="#i-ghactions" x="115.0" y="475" width="60" height="60"/>
 <text x="145" y="551" font-size="13" font-weight="600" fill="#222" text-anchor="middle">GitHub Actions</text>
-<text x="145" y="566" font-size="12" font-weight="400" fill="#444" text-anchor="middle">test · docker build</text>
+<text x="145" y="566" font-size="12" font-weight="400" fill="#444" text-anchor="middle">test · build · push</text>
 <path d="M100 585 V655" class="flow" marker-end="url(#a)"/>
 <text x="110" y="617" font-size="12" font-weight="400" fill="#444" text-anchor="start">OIDC login</text>
 <text x="110" y="632" font-size="12" font-weight="400" fill="#444" text-anchor="start">(no stored keys)</text>
@@ -63,20 +67,19 @@
 <text x="100" y="723" font-size="13" font-weight="600" fill="#222" text-anchor="middle">IAM deploy role</text>
 <text x="48" y="770" font-size="13" font-weight="700" fill="#222" text-anchor="start">On every push to main</text>
 <text x="48" y="790" font-size="12" font-weight="400" fill="#444" text-anchor="start">① push 2 images to ECR</text>
-<text x="48" y="807" font-size="12" font-weight="400" fill="#444" text-anchor="start">② kubectl set image</text>
-<text x="48" y="824" font-size="12" font-weight="400" fill="#444" text-anchor="start">③ wait, or roll back</text>
-<path d="M235 485 H272 V130 H1420 V344 H1338" class="cicd" marker-end="url(#b)"/>
-<text x="1410" y="124" font-size="12" font-weight="400" fill="#2f6fe0" text-anchor="end">① docker push (tag = commit SHA)</text>
-<path d="M235 535 H298 V185 H846" class="cicd" marker-end="url(#b)"/>
-<text x="680" y="179" font-size="12" font-weight="400" fill="#2f6fe0" text-anchor="middle">② kubectl set image + rollout status</text>
+<text x="48" y="807" font-size="12" font-weight="400" fill="#444" text-anchor="start">② write the new tag in Git</text>
+<text x="48" y="824" font-size="12" font-weight="400" fill="#444" text-anchor="start">③ Argo CD sees it and updates</text>
+<path d="M235 485 H272 V108 H1440 V344 H1338" class="cicd" marker-end="url(#b)"/>
+<text x="1430" y="102" font-size="12" font-weight="400" fill="#2f6fe0" text-anchor="end">① docker push (tag = commit SHA)</text>
+
 <rect x="285" y="150" width="1185" height="790" rx="4" fill="none" stroke="#232f3e" stroke-width="1.5"/>
 <use href="#i-awscloud" x="285.0" y="150" width="40" height="40"/>
 <text x="335" y="174" font-size="14" font-weight="700" fill="#222" text-anchor="start">AWS Cloud · us-east-1</text>
 <use href="#i-users" x="121.0" y="190" width="48" height="48"/>
 <text x="145" y="254" font-size="13" font-weight="600" fill="#222" text-anchor="middle">Users</text>
 <text x="145" y="269" font-size="12" font-weight="400" fill="#444" text-anchor="middle">browser</text>
-<path d="M171 214 H264 A8 8 0 0 1 280 214 H290 A8 8 0 0 1 306 214 H760 V272" class="flow" marker-end="url(#a)"/>
-<text x="680" y="208" font-size="12" font-weight="400" fill="#444" text-anchor="middle">HTTP :80 to the ALB address</text>
+<path d="M171 214 H264 A8 8 0 0 1 280 214 H512" class="flow" marker-end="url(#a)"/>
+<text x="680" y="208" font-size="12" font-weight="400" fill="#444" text-anchor="middle">HTTP :80</text>
 <rect x="850" y="163" width="300" height="100" rx="4" fill="#fdf1e6" stroke="#ed7100" stroke-width="1.6"/>
 <use href="#i-eks" x="856.0" y="171" width="28" height="28"/>
 <text x="892" y="184" font-size="14" font-weight="700" fill="#c25700" text-anchor="start">EKS control plane</text>
@@ -137,11 +140,11 @@
 <rect x="428" y="536" width="294" height="138" rx="3" fill="#ffffff" stroke="#9aa0a6" stroke-width="1.3" stroke-dasharray="4 3"/>
 <use href="#i-ec2" x="434.0" y="541" width="14" height="14"/>
 <text x="453" y="552" font-size="11" font-weight="700" fill="#222" text-anchor="start">Worker node A</text>
-<text x="714" y="552" font-size="10" font-weight="400" fill="#666" text-anchor="end">t3.medium</text>
+<text x="714" y="552" font-size="10" font-weight="400" fill="#666" text-anchor="end">c7i-flex.large</text>
 <rect x="798" y="536" width="294" height="138" rx="3" fill="#ffffff" stroke="#9aa0a6" stroke-width="1.3" stroke-dasharray="4 3"/>
 <use href="#i-ec2" x="804.0" y="541" width="14" height="14"/>
 <text x="823" y="552" font-size="11" font-weight="700" fill="#222" text-anchor="start">Worker node B</text>
-<text x="1084" y="552" font-size="10" font-weight="400" fill="#666" text-anchor="end">t3.medium</text>
+<text x="1084" y="552" font-size="10" font-weight="400" fill="#666" text-anchor="end">c7i-flex.large</text>
 <path d="M760 419 V566" class="flow"/>
 <path d="M760 566 H500 V582" class="flow" marker-end="url(#a)"/>
 <use href="#i-pod" x="478.0" y="586" width="44" height="44"/>
@@ -151,20 +154,20 @@
 <use href="#i-pod" x="598.0" y="586" width="44" height="44"/>
 <text x="620" y="646" font-size="13" font-weight="600" fill="#222" text-anchor="middle">backend pod</text>
 <text x="620" y="661" font-size="12" font-weight="400" fill="#444" text-anchor="middle">:3000</text>
-<path d="M760 566 H880 V582" class="flow" marker-end="url(#a)"/>
-<use href="#i-pod" x="858.0" y="586" width="44" height="44"/>
-<text x="880" y="646" font-size="13" font-weight="600" fill="#222" text-anchor="middle">frontend pod</text>
-<text x="880" y="661" font-size="12" font-weight="400" fill="#444" text-anchor="middle">:8080</text>
-<path d="M760 566 H1010 V582" class="flow" marker-end="url(#a)"/>
-<use href="#i-pod" x="988.0" y="586" width="44" height="44"/>
-<text x="1010" y="646" font-size="13" font-weight="600" fill="#222" text-anchor="middle">backend pod</text>
-<text x="1010" y="661" font-size="12" font-weight="400" fill="#444" text-anchor="middle">:3000</text>
+<path d="M760 566 H850 V582" class="flow" marker-end="url(#a)"/>
+<use href="#i-pod" x="828.0" y="586" width="44" height="44"/>
+<text x="850" y="646" font-size="13" font-weight="600" fill="#222" text-anchor="middle">frontend pod</text>
+<text x="850" y="661" font-size="12" font-weight="400" fill="#444" text-anchor="middle">:8080</text>
+<path d="M760 566 H1040 V582" class="flow" marker-end="url(#a)"/>
+<use href="#i-pod" x="1018.0" y="586" width="44" height="44"/>
+<text x="1040" y="646" font-size="13" font-weight="600" fill="#222" text-anchor="middle">backend pod</text>
+<text x="1040" y="661" font-size="12" font-weight="400" fill="#444" text-anchor="middle">:3000</text>
 <text x="768" y="474" font-size="12" font-weight="400" fill="#444" text-anchor="start">straight to pod IPs</text>
 <path d="M690 536 V395 H648" class="api" marker-end="url(#c)"/>
 <text x="684" y="474" font-size="12" font-weight="400" fill="#6b7280" text-anchor="end">outbound</text>
-<text x="815" y="692" font-size="11" font-weight="400" fill="#c25700" text-anchor="middle">also pods: Load Balancer Controller, External Secrets, CloudWatch</text>
+<text x="815" y="697" font-size="11" font-weight="400" fill="#c25700" text-anchor="middle">also pods: Load Balancer Controller, External Secrets, CloudWatch</text>
 <path d="M620 664 V787" class="flow" marker-end="url(#a)"/>
-<path d="M1010 664 V722 H620" class="flow"/>
+<path d="M1040 664 V722 H620" class="flow"/>
 <text x="815" y="718" font-size="12" font-weight="400" fill="#444" text-anchor="middle">PostgreSQL :5432, encrypted</text>
 <use href="#i-rds" x="596.0" y="791" width="48" height="48"/>
 <text x="620" y="855" font-size="13" font-weight="600" fill="#222" text-anchor="middle">RDS PostgreSQL</text>
@@ -205,23 +208,23 @@
 <rect x="30" y="960" width="345" height="230" rx="6" fill="#fff" stroke="#9db7e8" stroke-width="1.5"/>
 <rect x="30" y="960" width="345" height="38" rx="6" fill="#e6eefb" stroke="#9db7e8" stroke-width="1.5"/>
 <text x="202.5" y="985" font-size="16" font-weight="700" fill="#2f6fe0" text-anchor="middle">Every request (1–4)</text>
-<text x="46" y="1022" font-size="13" font-weight="400" fill="#222" text-anchor="start">1. The browser opens the ALB address</text>
-<text x="46" y="1045" font-size="13" font-weight="400" fill="#222" text-anchor="start">2. The ALB compares the path with its rules</text>
+<text x="46" y="1022" font-size="13" font-weight="400" fill="#222" text-anchor="start">1. The browser opens the CloudFront address</text>
+<text x="46" y="1045" font-size="13" font-weight="400" fill="#222" text-anchor="start">2. CloudFront sends it on to the ALB</text>
 <text x="46" y="1068" font-size="13" font-weight="400" fill="#222" text-anchor="start">3. /api/* → backend pod, else → frontend pod</text>
-<text x="46" y="1091" font-size="13" font-weight="400" fill="#222" text-anchor="start">4. The backend reads and writes PostgreSQL</text>
+<text x="46" y="1091" font-size="13" font-weight="400" fill="#222" text-anchor="start">4. The backend checks the login token first</text>
 <text x="46" y="1114" font-size="13" font-weight="400" fill="#222" text-anchor="start"></text>
-<text x="46" y="1137" font-size="13" font-weight="400" fill="#222" text-anchor="start">The Load Balancer Controller is not in this</text>
-<text x="46" y="1160" font-size="13" font-weight="400" fill="#222" text-anchor="start">path. It only builds and updates the ALB.</text>
+<text x="46" y="1137" font-size="13" font-weight="400" fill="#222" text-anchor="start">Products are open to everybody. Orders need</text>
+<text x="46" y="1160" font-size="13" font-weight="400" fill="#222" text-anchor="start">a login, and you see only your own orders.</text>
 <rect x="390" y="960" width="345" height="230" rx="6" fill="#fff" stroke="#f2c299" stroke-width="1.5"/>
 <rect x="390" y="960" width="345" height="38" rx="6" fill="#fdf1e6" stroke="#f2c299" stroke-width="1.5"/>
 <text x="562.5" y="985" font-size="16" font-weight="700" fill="#c25700" text-anchor="middle">Setup, once (A–D)</text>
-<text x="406" y="1022" font-size="13" font-weight="400" fill="#222" text-anchor="start">A. terraform apply: network, EKS, RDS, ECR</text>
-<text x="406" y="1045" font-size="13" font-weight="400" fill="#222" text-anchor="start">B. helm install: the two controllers</text>
-<text x="406" y="1068" font-size="13" font-weight="400" fill="#222" text-anchor="start">C. kubectl apply: Deployments, Services</text>
-<text x="406" y="1091" font-size="13" font-weight="400" fill="#222" text-anchor="start">D. kubectl apply: Ingress → ALB appears</text>
+<text x="406" y="1022" font-size="13" font-weight="400" fill="#222" text-anchor="start">A. S3 bucket for the state, then terraform apply</text>
+<text x="406" y="1045" font-size="13" font-weight="400" fill="#222" text-anchor="start">B. helm install: two controllers and Argo CD</text>
+<text x="406" y="1068" font-size="13" font-weight="400" fill="#222" text-anchor="start">C. kubectl apply: one Argo CD Application</text>
+<text x="406" y="1091" font-size="13" font-weight="400" fill="#222" text-anchor="start">D. ALB address → CloudFront and Cognito</text>
 <text x="406" y="1114" font-size="13" font-weight="400" fill="#222" text-anchor="start"></text>
-<text x="406" y="1137" font-size="13" font-weight="400" fill="#222" text-anchor="start">Later releases: GitHub Actions only changes</text>
-<text x="406" y="1160" font-size="13" font-weight="400" fill="#222" text-anchor="start">the image of the Deployments.</text>
+<text x="406" y="1137" font-size="13" font-weight="400" fill="#222" text-anchor="start">Later releases: Git holds the wanted version,</text>
+<text x="406" y="1160" font-size="13" font-weight="400" fill="#222" text-anchor="start">and Argo CD makes the cluster match it.</text>
 <rect x="750" y="960" width="345" height="230" rx="6" fill="#fff" stroke="#b8d9a0" stroke-width="1.5"/>
 <rect x="750" y="960" width="345" height="38" rx="6" fill="#eef6e7" stroke="#b8d9a0" stroke-width="1.5"/>
 <text x="922.5" y="985" font-size="16" font-weight="700" fill="#3b7a17" text-anchor="middle">Security</text>
@@ -229,15 +232,15 @@
 <text x="766" y="1045" font-size="13" font-weight="400" fill="#222" text-anchor="start">• Port 5432 is open for the EKS nodes only</text>
 <text x="766" y="1068" font-size="13" font-weight="400" fill="#222" text-anchor="start">• DB subnets have no route to the internet</text>
 <text x="766" y="1091" font-size="13" font-weight="400" fill="#222" text-anchor="start">• RDS makes the password; it is in no file</text>
-<text x="766" y="1114" font-size="13" font-weight="400" fill="#222" text-anchor="start">• Pods and GitHub use short-lived IAM roles</text>
-<text x="766" y="1137" font-size="13" font-weight="400" fill="#222" text-anchor="start">• Containers do not run as root</text>
+<text x="766" y="1114" font-size="13" font-weight="400" fill="#222" text-anchor="start">• GitHub has no access to the cluster any more</text>
+<text x="766" y="1137" font-size="13" font-weight="400" fill="#222" text-anchor="start">• Cognito stores the customer passwords, not you</text>
 <rect x="1110" y="960" width="360" height="230" rx="6" fill="#fff" stroke="#d0d4da" stroke-width="1.5"/>
 <rect x="1110" y="960" width="360" height="38" rx="6" fill="#f4f5f7" stroke="#d0d4da" stroke-width="1.5"/>
 <text x="1290.0" y="985" font-size="16" font-weight="700" fill="#222" text-anchor="middle">Legend</text>
 <path d="M1130 1018 H1186" class="flow" marker-end="url(#a)"/>
 <text x="1204" y="1022" font-size="13" font-weight="400" fill="#222" text-anchor="start">User traffic</text>
 <path d="M1130 1040 H1186" class="cicd" marker-end="url(#b)"/>
-<text x="1204" y="1044" font-size="13" font-weight="400" fill="#222" text-anchor="start">CI/CD</text>
+<text x="1204" y="1044" font-size="13" font-weight="400" fill="#222" text-anchor="start">CI/CD and GitOps</text>
 <path d="M1130 1062 H1186" class="api" marker-end="url(#c)"/>
 <text x="1204" y="1066" font-size="13" font-weight="400" fill="#222" text-anchor="start">AWS API call / outbound via NAT</text>
 <path d="M1130 1084 H1186" class="or" marker-end="url(#e)"/>
@@ -248,4 +251,33 @@
 <text x="1204" y="1139" font-size="13" font-weight="400" fill="#222" text-anchor="start">EKS worker nodes and their pods</text>
 <rect x="1130" y="1150" width="56" height="16" rx="3" fill="none" stroke="#9aa0a6" stroke-width="1.3" stroke-dasharray="4 3"/>
 <text x="1204" y="1163" font-size="13" font-weight="400" fill="#222" text-anchor="start">One worker node (EC2)</text>
+<path d="M566 214 H760 V272" class="flow" marker-end="url(#a)"/>
+<use href="#i-cf" x="516" y="190" width="48" height="48"/>
+<text x="540" y="254" font-size="13" font-weight="600" fill="#222" text-anchor="middle">CloudFront</text>
+<text x="540" y="269" font-size="12" font-weight="400" fill="#444" text-anchor="middle">gives a free HTTPS address</text>
+<rect x="570" y="186" width="34" height="15" rx="7" fill="#1f8a4c"/><text x="587" y="197" font-size="9" font-weight="700" fill="#fff" text-anchor="middle">NEW</text>
+<text x="400" y="208" font-size="12" font-weight="400" fill="#444" text-anchor="middle">HTTPS :443</text>
+<use href="#i-cognito" x="1286" y="176" width="48" height="48"/>
+<text x="1310" y="240" font-size="13" font-weight="600" fill="#222" text-anchor="middle">Amazon Cognito</text>
+<text x="1310" y="255" font-size="12" font-weight="400" fill="#444" text-anchor="middle">customer accounts</text>
+<rect x="1340" y="172" width="34" height="15" rx="7" fill="#1f8a4c"/><text x="1357" y="183" font-size="9" font-weight="700" fill="#fff" text-anchor="middle">NEW</text>
+<path d="M145 186 V134 H1232 V192 H1282" class="flow" marker-end="url(#a)"/>
+<text x="700" y="128" font-size="12" font-weight="400" fill="#444" text-anchor="middle">sign up / log in on the Cognito page → the browser gets a token</text>
+<path d="M1200 288 V216 H1282" class="api" marker-end="url(#c)"/>
+<text x="1206" y="279" font-size="11" font-weight="400" fill="#222" text-anchor="start">public keys, to check the tokens</text>
+<use href="#i-pod" x="923" y="586" width="44" height="44"/>
+<text x="945" y="646" font-size="13" font-weight="700" fill="#1f8a4c" text-anchor="middle">Argo CD</text>
+<rect x="928" y="650" width="34" height="15" rx="7" fill="#1f8a4c"/><text x="945" y="661" font-size="9" font-weight="700" fill="#fff" text-anchor="middle">NEW</text>
+<path d="M945 668 V682 H298 V385 H230" class="cicd" marker-end="url(#b)"/>
+<text x="318" y="655" font-size="11" font-weight="400" fill="#2f6fe0" text-anchor="start">reads Git every</text>
+<text x="318" y="670" font-size="11" font-weight="400" fill="#2f6fe0" text-anchor="start">few minutes</text>
+<rect x="30" y="862" width="230" height="78" rx="6" fill="#f4f5f7" stroke="#dcdfe4"/><text x="145" y="888" font-size="13" font-weight="700" fill="#222" text-anchor="middle">Your laptop</text>
+<text x="145" y="906" font-size="12" font-weight="400" fill="#444" text-anchor="middle">terraform apply</text>
+<text x="145" y="923" font-size="11" font-weight="400" fill="#666" text-anchor="middle">no state file here any more</text>
+<path d="M260 900 H298 V930 H1420 V804" class="s3gw" marker-end="url(#f)"/>
+<text x="850" y="917" font-size="11" font-weight="700" fill="#1f8a4c" text-anchor="middle">state + lock</text>
+<use href="#i-s3" x="1396" y="716" width="48" height="48"/>
+<text x="1420" y="780" font-size="13" font-weight="600" fill="#222" text-anchor="middle">S3 bucket</text>
+<text x="1420" y="795" font-size="12" font-weight="400" fill="#444" text-anchor="middle">Terraform state</text>
+<rect x="1380" y="700" width="34" height="15" rx="7" fill="#1f8a4c"/><text x="1397" y="711" font-size="9" font-weight="700" fill="#fff" text-anchor="middle">NEW</text>
 </svg>

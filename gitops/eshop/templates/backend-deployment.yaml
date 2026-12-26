@@ -17,6 +17,10 @@ spec:
     metadata:
       labels:
         app: eshop-backend
+      annotations:
+        # A fingerprint of the ConfigMap. Pods read their settings only when they start, so
+        # new settings change this line, and that starts new pods.
+        checksum/config: {{ include (print $.Template.BasePath "/configmap.yaml") . | sha256sum }}
     spec:
       automountServiceAccountToken: false # the app never talks to the Kubernetes API
       securityContext:
@@ -34,7 +38,7 @@ spec:
               app: eshop-backend
       containers:
         - name: backend
-          image: ECR_REGISTRY/eshop-backend:IMAGE_TAG
+          image: {{ required "registry is empty: use scripts/render-k8s.sh" .Values.registry }}/eshop-backend:{{ .Values.image.tag }}
           imagePullPolicy: IfNotPresent # safe, because a tag never changes
           ports:
             - name: http

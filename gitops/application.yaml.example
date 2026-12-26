@@ -1,0 +1,39 @@
+# Tells Argo CD what to install: "follow this folder of this Git repository".
+# scripts/render-k8s.sh fills in the CAPITAL words and writes rendered/application.yaml.
+# That copy is not in Git, because it contains your account number.
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: eshop
+  namespace: argocd
+  finalizers:
+    # Delete this Application = delete everything it made, including the load balancer.
+    - resources-finalizer.argocd.argoproj.io
+spec:
+  project: default
+
+  source: # WHAT: the chart in Git
+    repoURL: https://github.com/GITHUB_REPO.git
+    targetRevision: main
+    path: gitops/eshop
+    helm:
+      # Your account's values. The image tag is NOT here: that one comes from Git.
+      valuesObject:
+        registry: "ECR_REGISTRY"
+        region: "AWS_REGION"
+        db:
+          host: "DB_HOST"
+          secretArn: "DB_SECRET_ARN"
+        cognito:
+          userPoolId: "COGNITO_USER_POOL_ID"
+          clientId: "COGNITO_CLIENT_ID"
+          domain: "COGNITO_DOMAIN"
+
+  destination: # WHERE: this cluster
+    server: https://kubernetes.default.svc
+    namespace: eshop
+
+  syncPolicy:
+    automated:
+      prune: true # removed from Git = removed from the cluster
+      selfHeal: true # changed by hand in the cluster = changed back to what Git says

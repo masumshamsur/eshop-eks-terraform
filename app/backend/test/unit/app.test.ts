@@ -2,6 +2,8 @@ import request from 'supertest';
 import { describe, expect, it } from 'vitest';
 import { createApp } from '../../src/app.js';
 
+process.env.DEMO_LOGIN = 'true';
+
 // These requests never reach the database.
 const app = createApp();
 
@@ -19,7 +21,7 @@ describe('API without a database', () => {
   });
 
   it('answers 400 with details for an invalid order', async () => {
-    const res = await request(app).post('/api/orders').send({ items: [] });
+    const res = await request(app).post('/api/orders').auth('demo-anna', { type: 'bearer' }).send({ items: [] });
     expect(res.status).toBe(400);
     expect(res.body.details.length).toBeGreaterThan(0);
   });
@@ -31,6 +33,6 @@ describe('API without a database', () => {
 
   it('answers 400 for ids that are not valid', async () => {
     expect((await request(app).get('/api/products/abc')).status).toBe(400);
-    expect((await request(app).get('/api/orders/123')).status).toBe(400);
+    expect((await request(app).get('/api/orders/123').auth('demo-anna', { type: 'bearer' })).status).toBe(400);
   });
 });

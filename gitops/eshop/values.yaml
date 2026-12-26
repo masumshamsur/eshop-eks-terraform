@@ -1,0 +1,21 @@
+# The values in the templates come from here.
+
+# The version that runs in the cluster. The deploy workflow writes a new tag here after
+# every release, and Argo CD follows. To go back: git revert that commit.
+image:
+  tag: "v1"
+
+# The rest is different in every AWS account, and this repository is public. So these stay
+# empty here. scripts/render-k8s.sh takes them from Terraform.
+registry: "" # address of your ECR
+region: us-east-1
+
+db:
+  host: ""
+  secretArn: ""
+
+# Phase 12. Empty = customers can look around, but not log in or order.
+cognito:
+  userPoolId: ""
+  clientId: ""
+  domain: ""

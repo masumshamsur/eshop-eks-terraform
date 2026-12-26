@@ -54,6 +54,8 @@ fields @timestamp, log_processed.msg, log_processed.orderId, log_processed.total
 | sort @timestamp desc
 ```
 
+No results yet? You can place orders from [Phase 12](12-login.md). Until then, search for `log_processed.msg = "request completed"`.
+
 **Straight from Kubernetes,** without CloudWatch:
 
 ```bash
@@ -74,4 +76,4 @@ Events tell you what Kubernetes did: scheduled, pulled, started, killed. They di
 ## 💰 Cost
 Container Insights bills for the metrics and logs it collects, on top of the other costs. It is small for this lab, but check *Cost Explorer* after a day, and set `enable_monitoring = false` when you don't need it.
 
-**Next:** [Phase 12: Test and tear down](12-test-and-teardown.md)
+**Next:** [Phase 12: Customer login](12-login.md)

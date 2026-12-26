@@ -38,7 +38,7 @@ Kubernetes waits longer after every crash. The reason is in the logs (`--previou
 
 | You see | Fix |
 |---|---|
-| `Missing environment variable: DB_HOST` | Apply `configmap.yaml`. Did you use the files in `rendered/`? |
+| `Missing environment variable: DB_HOST` | Apply `configmap.yaml` from `rendered/eshop/templates/` |
 | `could not prepare the database` + `ETIMEDOUT` | Network: see *Database* below |
 | `password authentication failed` | The password just changed. It repairs itself within about 5 minutes. If not: `kubectl -n eshop get externalsecret` |
 | `exec format error` | Image built for ARM. Use `./scripts/push-images.sh` with a new tag |
@@ -49,7 +49,7 @@ Kubernetes waits longer after every crash. The reason is in the logs (`--previou
 | Reason | Check |
 |---|---|
 | The tag does not exist | `aws ecr describe-images --repository-name eshop-backend` |
-| The address still says `ECR_REGISTRY` | You applied `kubernetes/` and not `kubernetes/rendered/` |
+| The tag in `gitops/eshop/values.yaml` is from an older build | Set it back to `v1`, commit and push |
 | No internet for the node | Does the route table of the private app subnets point to the NAT Gateway? |
 
 ### `Pending`: no node has room
@@ -138,7 +138,9 @@ kubectl -n eshop exec deploy/eshop-backend -- node -e "require('net').connect(54
 
 | You see | Fix |
 |---|---|
-| `Error acquiring the state lock` | Another `terraform` is still running. Wait for it |
+| `Error acquiring the state lock` | Another `terraform` is still running. Wait for it. Did one crash? `terraform force-unlock <ID>`, with the ID from the message |
+| `Backend initialization required` | Run `terraform init`. After a change in `backend.tf`: `terraform init -reconfigure` |
+| `NoSuchBucket` | Create the state bucket first: [Phase 1](01-network.md) |
 | No IAM OIDC provider found for GitHub | Set `create_github_oidc_provider = true` |
 | `EntityAlreadyExists` for the OIDC provider | Set `create_github_oidc_provider = false` |
 | `destroy` hangs on a subnet or the VPC | The ALB is still there. Delete it in the EC2 console, together with its target groups and the security groups that start with `k8s-`. Then run `destroy` again |
@@ -147,11 +149,33 @@ kubectl -n eshop exec deploy/eshop-backend -- node -e "require('net').connect(54
 
 | You see | Fix |
 |---|---|
-| The deploy job is skipped | The variable `EKS_CLUSTER` is not set, or you are not on `main` |
+| The deployment is skipped | The variable `DEPLOY_ENABLED` is not `true`, or you are not on `main` |
 | `Not authorized to perform sts:AssumeRoleWithWebIdentity` | `github_repo` must be exactly `owner/name`. Upper and lower case count |
-| `Unauthorized` from kubectl | The access entry is missing: `terraform apply` |
-| `Forbidden` from kubectl | Apply `rbac-deployer.yaml` |
-| timeout from kubectl | `allowed_api_cidrs` must allow GitHub: `["0.0.0.0/0"]` |
+| Your `git push` is refused (*fetch first*) | GitHub added a release commit. Run `git pull --rebase`, then push again |
+| *Write the new tag in Git* fails with 403 or *protected branch* | A rule on `main` forbids direct pushes |
+
+## Argo CD
+
+| You see | Fix |
+|---|---|
+| `OutOfSync` for a long time | Open the app in Argo CD, or `kubectl -n argocd describe application eshop`. The message is at the bottom |
+| `Synced`, but still the old version | Did the workflow write the tag? `git pull`, then look in `gitops/eshop/values.yaml` |
+| `registry is empty: use scripts/render-k8s.sh` | The Application has no values. Run the script again and apply `rendered/application.yaml` |
+| Your change with `kubectl` disappears | Correct: Argo CD follows Git. Change Git |
+| `Degraded` | A pod has a problem. See *Pods* above |
+| The Application does not go away | Something in it can't be deleted, usually the Ingress. Is the Load Balancer Controller still running? |
+
+## Login
+
+| You see | Fix |
+|---|---|
+| *Login is not set up yet* | Phase 12, step 2: the backend does not know the Cognito values |
+| *Open the shop at its https:// address* | Use the address from `terraform -chdir=terraform output shop_url` |
+| Cognito says `redirect_mismatch` | You opened the shop at another address than the one in Cognito. Use `shop_url` |
+| *Please log in again* directly after the login | The backend has old values. Run the script again and apply `rendered/application.yaml` |
+| No email with the code | Look in the spam folder. Cognito's own sender allows about 50 emails per day |
+| CloudFront: *Your account must be verified* | AWS does this with some new accounts. Open a support case (*Account and billing*, free) |
+| CloudFront error 502 or 504 | `alb_dns_name` is wrong or from an older build |
 
 ## Docker on your laptop
 

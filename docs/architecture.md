@@ -6,9 +6,13 @@ The big picture is [main-architecture.svg](diagrams/main-architecture.svg). Belo
 
 ```mermaid
 flowchart LR
-  user([Browser]) -->|HTTP| alb
+  user([Browser]) -->|HTTPS| cf[CloudFront]
+  cf -->|HTTP| alb
+  user -->|log in| cog[Cognito]
   gh[GitHub Actions] -->|push images| ecr[(ECR)]
-  gh -->|kubectl set image| cp
+  gh -->|new image tag| git[(Git)]
+  argo -->|reads| git
+  argo -->|updates| cp
   subgraph aws[AWS us-east-1]
     cp[EKS control plane<br/>run by AWS]
     ecr
@@ -19,6 +23,7 @@ flowchart LR
       subgraph app[private app subnets]
         fe[Frontend pods]
         be[Backend pods]
+        argo[Argo CD]
       end
       rds[(RDS PostgreSQL<br/>private db subnets)]
     end
@@ -75,11 +80,15 @@ flowchart TB
       lbc[AWS Load Balancer Controller x2]
       core[CoreDNS, VPC CNI, kube-proxy, Pod Identity agent]
     end
+    subgraph ns4[namespace argocd]
+      argo[Argo CD]
+    end
     subgraph ns3[namespace external-secrets]
       eso[External Secrets Operator]
     end
   end
   api -.->|starts pods| nodes
+  argo -->|makes it match Git| api
   lbc -->|IAM role| elb[AWS load balancer API]
   eso -->|IAM role| sm[Secrets Manager]
 ```
@@ -89,23 +98,27 @@ flowchart TB
 ```mermaid
 sequenceDiagram
   participant B as Browser
-  participant A as ALB
+  participant C as Cognito
+  participant A as CloudFront + ALB
   participant F as Frontend pod
   participant K as Backend pod
   participant D as RDS PostgreSQL
   B->>A: GET /
   A->>F: rule /* (straight to the pod IP)
   F-->>B: HTML, CSS, JavaScript
-  B->>A: POST /api/orders (ids and quantities, no prices)
+  B->>C: log in
+  C-->>B: token
+  B->>A: POST /api/orders + token (ids and quantities, no prices)
   A->>K: rule /api*
+  K->>K: is the token real?
   K->>D: BEGIN, read prices, save order, lower stock, COMMIT
   D-->>K: saved
   K-->>B: 201 with the order and the real total
 ```
 
-The answers also go back through the ALB. The Load Balancer Controller is not in this picture, because no traffic goes through it.
+The answers also go back through the ALB and CloudFront. The Load Balancer Controller is not in this picture, because no traffic goes through it.
 
-## 5. CI/CD
+## 5. CI/CD and GitOps
 
 ```mermaid
 flowchart LR
@@ -113,8 +126,9 @@ flowchart LR
   ci --> oidc[Log in to AWS<br/>with OIDC]
   oidc --> build[Build 2 images,<br/>tag = commit]
   build --> ecr[(Push to ECR)]
-  ecr --> set[kubectl set image]
-  set --> ok{Pods ready<br/>in 5 minutes?}
-  ok -->|yes| done[Done]
-  ok -->|no| undo[rollout undo,<br/>job fails]
+  ecr --> git[New tag in Git<br/>values.yaml]
+  git -.->|Argo CD reads it| argo[Argo CD updates<br/>the Deployments]
+  argo --> ok{Pods ready?}
+  ok -->|yes| done[Synced, Healthy]
+  ok -->|no| old[Old pods keep running,<br/>you: git revert]
 ```

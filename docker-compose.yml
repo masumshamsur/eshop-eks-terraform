@@ -27,6 +27,7 @@ services:
       DB_NAME: eshop
       DB_USER: eshop
       DB_PASSWORD: local-only
+      DEMO_LOGIN: "true" # a pretend login without passwords; the backend refuses it on Kubernetes
     ports:
       - "127.0.0.1:3000:3000"
     depends_on:

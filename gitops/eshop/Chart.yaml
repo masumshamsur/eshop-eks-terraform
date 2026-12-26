@@ -1,0 +1,5 @@
+# The app as a small Helm chart. Argo CD turns it into Kubernetes YAML and applies it.
+apiVersion: v2
+name: eshop
+description: The eShop frontend, backend and Ingress
+version: 2.0.0

@@ -36,8 +36,20 @@ Two ideas to look for in `orderService.ts`:
 | GET | `/api/health/ready` | Can it reach the database? |
 | GET | `/api/products` | All products |
 | GET | `/api/products/:id` | One product |
-| POST | `/api/orders` | Place an order |
-| GET | `/api/orders/:id` | Read an order |
+| GET | `/api/config` | How does the login work here? |
+| POST | `/api/orders` | 🔒 Place an order |
+| GET | `/api/orders` | 🔒 My orders |
+| GET | `/api/orders/:id` | 🔒 Read one of my orders |
+
+🔒 = only with a login. The check is in [`middleware/auth.ts`](../app/backend/src/middleware/auth.ts), and it works in three ways:
+
+| Where | Login | How the backend knows |
+|---|---|---|
+| Your laptop | a pretend login, without passwords | `DEMO_LOGIN=true` in `docker-compose.yml` |
+| AWS, before Phase 12 | none. You can look around, but not order | nothing is set |
+| AWS, from Phase 12 | Amazon Cognito | the three `COGNITO_` settings |
+
+The backend refuses to start with the pretend login on Kubernetes. One wrong setting can't open the real shop.
 
 ## 🛠 Build
 
@@ -70,7 +82,7 @@ npm run lint && npm test && npm run build
 ```
 
 ## ✅ Verify
-14 backend tests and 4 frontend tests pass. The integration tests need a database: you run them in [Phase 4](04-docker-compose.md).
+26 backend tests and 10 frontend tests pass. The integration tests need a database: you run them in [Phase 4](04-docker-compose.md).
 
 ## 🧠 Check yourself
 1. What happens when someone changes the price in the browser and places an order? Find the test for it.

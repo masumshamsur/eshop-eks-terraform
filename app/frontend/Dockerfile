@@ -19,5 +19,5 @@ COPY --from=build /app/dist /usr/share/nginx/html
 
 USER 101:101
 EXPOSE 8080
-# For Docker only. Kubernetes uses the probes in kubernetes/frontend-deployment.yaml instead.
+# For Docker only. Kubernetes uses the probes in gitops/eshop/templates/frontend-deployment.yaml instead.
 HEALTHCHECK --interval=10s --timeout=3s CMD wget -qO- http://127.0.0.1:8080/healthz || exit 1

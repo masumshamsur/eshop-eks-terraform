@@ -2,13 +2,20 @@
 
 [![CI](https://github.com/masumshamsur/eshop-eks-terraform/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/masumshamsur/eshop-eks-terraform/actions/workflows/ci.yml)
 
-**A small online shop: React frontend, Node.js API and PostgreSQL. It runs as Kubernetes pods on Amazon EKS, the infrastructure is written in Terraform, and GitHub Actions deploys it.**
+**A small online shop: React frontend, Node.js API and PostgreSQL. It runs as Kubernetes pods on Amazon EKS, the infrastructure is written in Terraform, GitHub Actions builds every release, and Argo CD deploys it.**
 
 ![The eShop home page](docs/images/shop-home.png)
 
 I built this project to learn how the pieces of a cloud platform fit together. I deployed it to AWS, tested it, and deleted it again to save cost, so there is no live link. You can run the [whole shop on your laptop](#run-it-on-your-laptop) with one command.
 
+| Version | What |
+|---|---|
+| [**v1.0**](https://github.com/masumshamsur/eshop-eks-terraform/tree/v1.0) | Terraform, EKS, Helm, RDS, GitHub Actions with OIDC, CloudWatch. Deployed and tested on AWS |
+| **Version 2** (this code) | adds GitOps with Argo CD, customer login with Amazon Cognito, HTTPS with CloudFront, and Terraform state in S3. Tested locally, not yet deployed to AWS |
+
 ## Results
+
+Measured with version 1 on AWS:
 
 | What | Result |
 |---|---|
@@ -26,6 +33,8 @@ I built this project to learn how the pieces of a cloud platform fit together. I
 [More diagrams](docs/diagrams/README.md): network, IAM roles, security groups, secrets, CI/CD, and what each `terraform apply` creates.
 
 ## Screenshots
+
+From version 1.
 
 **Automatic deployment:** the checks run first, then GitHub Actions updates the pods on EKS.
 
@@ -54,20 +63,21 @@ I built this project to learn how the pieces of a cloud platform fit together. I
 | Tier | What | Runs on | Who can reach it |
 |---|---|---|---|
 | **1. Frontend** | React, served by NGINX | 2 pods | the internet, through the ALB |
-| **2. Backend** | Node.js + Express API | 3 pods | the internet, through the ALB, only `/api` |
+| **2. Backend** | Node.js + Express API | 3 pods | the internet, through the ALB, only `/api`. Orders need a login |
 | **3. Database** | PostgreSQL | Amazon RDS, private subnets | only the EKS nodes |
 
-One Application Load Balancer stands in front: `/api/*` goes to the backend, everything else to the frontend.
+CloudFront gives the shop its HTTPS address. Behind it stands one Application Load Balancer: `/api/*` goes to the backend, everything else to the frontend.
 
 ## Technology
 
 | Area | Used here |
 |---|---|
 | Infrastructure | Terraform, VPC, EKS 1.36, managed node group (2 × t3.medium), RDS, ECR |
-| Kubernetes | Deployments, Services, Ingress, probes, RBAC, Helm |
-| In the cluster | AWS Load Balancer Controller, External Secrets Operator |
+| Kubernetes | Deployments, Services, Ingress, probes, Helm |
+| In the cluster | Argo CD, AWS Load Balancer Controller, External Secrets Operator |
 | App | React 19, Vite, TypeScript, Express 5, PostgreSQL 17 |
-| Delivery | Docker, GitHub Actions with OIDC (no stored AWS keys) |
+| Login | Amazon Cognito (OAuth 2.0 with PKCE), CloudFront for HTTPS |
+| Delivery | Docker, GitHub Actions with OIDC (no stored AWS keys), GitOps with Argo CD |
 | Monitoring | CloudWatch Container Insights, logs, alarms, dashboard |
 
 ## Folders
@@ -78,8 +88,8 @@ eshop-eks-terraform/
 │   ├── frontend/        React app + NGINX + Dockerfile
 │   └── backend/         Express API, migrations, seed data, tests + Dockerfile
 ├── terraform/           AWS infrastructure, one file per topic
-├── kubernetes/          Deployments, Services, Ingress, ...
-├── helm/                Settings for the two controllers
+├── gitops/              Deployments, Services, Ingress, ... as a Helm chart. Argo CD follows it
+├── helm/                Settings for the two controllers and Argo CD
 ├── scripts/             push-images, render-k8s, smoke-test
 ├── .github/workflows/   ci.yml (checks), deploy.yml (release)
 ├── docs/                Step-by-step guide, diagrams, troubleshooting
@@ -107,7 +117,7 @@ docker compose down
 
 > ⚠️ This creates resources that cost about **$7 per day**. Do the [guide](docs/README.md) the first time: it explains every step.
 
-**1. Infrastructure** ([phases 1, 2, 5, 6](docs/01-network.md)), about 25 minutes:
+**1. Infrastructure** ([phases 1, 2, 5, 6](docs/01-network.md)), about 25 minutes. **First create the state bucket:** [Phase 1, step 2](docs/01-network.md#2-a-safe-place-for-the-state).
 
 ```bash
 cd terraform && cp terraform.tfvars.example terraform.tfvars && terraform init
@@ -152,7 +162,7 @@ helm upgrade --install aws-load-balancer-controller eks/aws-load-balancer-contro
 ```
 
 ```bash
-kubectl apply -f kubernetes/rendered/namespace.yaml && kubectl apply -f kubernetes/rendered/
+kubectl apply -f rendered/eshop/templates/namespace.yaml && kubectl apply -f rendered/eshop/templates/
 ```
 
 ```bash
@@ -161,14 +171,14 @@ kubectl -n eshop get ingress eshop-ingress
 
 Open the ADDRESS with `http://` in front. The load balancer needs a few minutes.
 
-**5. Automatic deployments and monitoring:** [phase 10](docs/10-cicd.md) and [phase 11](docs/11-monitoring.md).
+**5. Argo CD, monitoring and login:** [phase 10](docs/10-cicd.md), [phase 11](docs/11-monitoring.md) and [phase 12](docs/12-login.md).
 
 ## Cleanup
 
-**Delete the Ingress first.** The load balancer was made by Kubernetes, so Terraform cannot delete it. [Why, and how to check](docs/12-test-and-teardown.md#4-tear-down).
+**Delete the Argo CD Application first.** The load balancer was made by Kubernetes, so Terraform cannot delete it. [Why, and how to check](docs/13-test-and-teardown.md#4-tear-down). (Did you stop before Phase 10? Then delete the Ingress: `kubectl -n eshop delete ingress eshop-ingress`.)
 
 ```bash
-kubectl -n eshop delete ingress eshop-ingress
+kubectl -n argocd delete application eshop
 ```
 
 Wait until this prints nothing:
@@ -177,7 +187,7 @@ Wait until this prints nothing:
 aws elbv2 describe-load-balancers --query "LoadBalancers[?LoadBalancerName=='eshop-alb'].LoadBalancerName" --output text
 ```
 
-Then (this also deletes the database and all orders):
+Then (this also deletes the database, all orders and all customer accounts):
 
 ```bash
 terraform -chdir=terraform destroy
@@ -203,10 +213,12 @@ Stopped for today? Tear it down and build it again tomorrow.
 - Nodes and database are in private subnets. The database accepts connections only from the EKS nodes, and they are encrypted.
 - No passwords in code, YAML, Terraform state or GitHub. RDS creates the password and Secrets Manager stores it.
 - Every job has its own small IAM role, with short-lived keys: nodes, load balancer controller, secrets operator, GitHub.
+- GitHub can push images, but it has no access to the cluster.
+- Cognito keeps the customer passwords. The backend checks every token, and customers see only their own orders.
 - Containers do not run as root and cannot write to their own disk. Images are scanned in ECR.
 - The backend checks all input and looks up all prices itself.
 
-**Kept simple on purpose.** Change these before real use: HTTP only, no customer login, one NAT Gateway, one database without standby, the app uses the main database user, and the Kubernetes API can be reached from any IP (it still needs an AWS login).
+**Kept simple on purpose.** Change these before real use: HTTP between CloudFront and the load balancer, one NAT Gateway, one database without standby, the app uses the main database user, and the Kubernetes API can be reached from any IP (it still needs an AWS login).
 
 ## What I learned
 
@@ -217,8 +229,5 @@ Stopped for today? Tear it down and build it again tomorrow.
 - **Logging in and being allowed are two steps.** The EKS access entry lets the GitHub role into the cluster, and Kubernetes RBAC decides what it may do there.
 
 ## Ideas for later
-- Terraform state in S3 with locking (the code is ready in `terraform/bootstrap`)
-- HTTPS with your own domain (ACM + Route 53)
+- Your own domain, with HTTPS on the load balancer too (ACM + Route 53)
 - Autoscaling of pods (HorizontalPodAutoscaler) and nodes (Karpenter)
-- GitOps with Argo CD
-- Customer login with Amazon Cognito

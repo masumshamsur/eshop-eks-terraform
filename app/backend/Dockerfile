@@ -18,7 +18,7 @@ FROM node:24-alpine
 RUN apk upgrade --no-cache
 WORKDIR /app
 ENV NODE_ENV=production
-# Amazon's certificates, to check that we really talk to RDS (DB_CA_PATH in kubernetes/configmap.yaml)
+# Amazon's certificates, to check that we really talk to RDS (DB_CA_PATH in gitops/eshop/templates/configmap.yaml)
 ADD --chmod=644 https://truststore.pki.rds.amazonaws.com/global/global-bundle.pem ./rds-ca.pem
 COPY --from=build /app/node_modules ./node_modules
 COPY --from=build /app/dist ./dist
@@ -29,7 +29,7 @@ COPY seeds ./seeds
 # The "node" user, not root. Written as a number so Kubernetes can check it (runAsNonRoot).
 USER 1000:1000
 EXPOSE 3000
-# For Docker only. Kubernetes uses the probes in kubernetes/backend-deployment.yaml instead.
+# For Docker only. Kubernetes uses the probes in gitops/eshop/templates/backend-deployment.yaml instead.
 HEALTHCHECK --interval=10s --timeout=3s --start-period=20s \
   CMD wget -qO- http://127.0.0.1:3000/api/health/ready || exit 1
 CMD ["node", "dist/server.js"]

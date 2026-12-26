@@ -1,0 +1,32 @@
+# Settings for the chart argo/argo-cd, version 10.20.14 (Argo CD 3.6).
+# A small installation: one pod of each part, and the parts we don't use are off.
+
+dex: # login with GitHub, Google, ...
+  enabled: false
+notifications: # messages to Slack or email
+  enabled: false
+applicationSet: # many similar apps from one template
+  replicas: 0
+
+# The web page is not on the internet. You reach it through a tunnel (kubectl port-forward).
+server:
+  service:
+    type: ClusterIP
+  resources:
+    requests: { cpu: 50m, memory: 128Mi }
+    limits: { memory: 256Mi }
+
+controller: # compares Git with the cluster, and repairs the difference
+  resources:
+    requests: { cpu: 100m, memory: 256Mi }
+    limits: { memory: 768Mi }
+
+repoServer: # downloads the Git repository and turns the chart into YAML
+  resources:
+    requests: { cpu: 50m, memory: 128Mi }
+    limits: { memory: 384Mi }
+
+redis: # a cache
+  resources:
+    requests: { cpu: 25m, memory: 32Mi }
+    limits: { memory: 128Mi }

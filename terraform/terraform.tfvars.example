@@ -8,7 +8,7 @@ kubernetes_version = "1.36"
 
 # Who can reach the Kubernetes API. Safest: only your own IP (find it: curl -s https://checkip.amazonaws.com)
 #   allowed_api_cidrs = ["YOUR_PUBLIC_IP/32"]
-# Phase 10 (GitHub Actions) needs 0.0.0.0/0, because GitHub's runners use changing IPs.
+# GitHub Actions does not need it: Argo CD works from inside the cluster.
 allowed_api_cidrs = ["0.0.0.0/0"]
 
 # Worker nodes. An AWS account on the Free plan refuses t3.medium (the default).
@@ -21,6 +21,9 @@ db_multi_az        = false # true  = standby database
 # Phase 10: your GitHub repository
 # github_repo                 = "your-user/eshop-eks-terraform"
 # create_github_oidc_provider = false # true if your account has no GitHub OIDC provider yet
+
+# Phase 12: login. The address of your load balancer, from: kubectl -n eshop get ingress
+# alb_dns_name = "eshop-alb-1234567890.us-east-1.elb.amazonaws.com"
 
 # Phase 11: monitoring
 # enable_monitoring = true

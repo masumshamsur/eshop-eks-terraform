@@ -125,7 +125,10 @@
 <text x="847" y="477" font-size="12" font-weight="400" fill="#222" text-anchor="start">5. Validate Terraform</text>
 <text x="1050" y="477" font-size="10.5" font-weight="700" fill="#7b2fbe" text-anchor="end" font-family="Menlo, Consolas, monospace" xml:space="preserve">validate</text>
 <rect x="839" y="493" width="219" height="25" rx="3" fill="#f7f8fa" stroke="#d5dae1" stroke-width="1"/>
-<text x="847" y="510" font-size="12" font-weight="400" fill="#222" text-anchor="start">6. Validate Kubernetes files</text>
+<text x="847" y="510" font-size="12" font-weight="400" fill="#222" text-anchor="start">6. Check the Helm chart</text>
+<text x="1050" y="510" font-size="10.5" font-weight="700" fill="#7b2fbe" text-anchor="end" font-family="Menlo, Consolas, monospace" xml:space="preserve">lint</text>
+<rect x="839" y="526" width="219" height="25" rx="3" fill="#f7f8fa" stroke="#d5dae1" stroke-width="1"/>
+<text x="847" y="543" font-size="12" font-weight="400" fill="#222" text-anchor="start">7. Validate Kubernetes files</text>
 <rect x="321" y="570" width="219" height="54" rx="4" fill="#f8f0fb" stroke="#c925d1" stroke-width="1.2" stroke-dasharray="4 3"/>
 <use href="#i-rds" x="330.0" y="581" width="30" height="30"/>
 <text x="369" y="593" font-size="12" font-weight="700" fill="#222" text-anchor="start">a real PostgreSQL</text>
@@ -139,9 +142,9 @@
 <text x="689.5" y="536" font-size="10.5" font-weight="700" fill="#444" text-anchor="middle" font-family="Menlo, Consolas, monospace" xml:space="preserve">eshop-backend:ci</text>
 <text x="689.5" y="590" font-size="11.5" font-weight="400" fill="#444" text-anchor="middle">The images are only a test.</text>
 <text x="689.5" y="606" font-size="11.5" font-weight="400" fill="#444" text-anchor="middle">They are not pushed to ECR.</text>
-<text x="948.5" y="560" font-size="11.5" font-weight="400" fill="#444" text-anchor="middle">Reads the files only.</text>
-<text x="948.5" y="576" font-size="11.5" font-weight="400" fill="#444" text-anchor="middle">No AWS login, no cluster,</text>
-<text x="948.5" y="592" font-size="11.5" font-weight="400" fill="#444" text-anchor="middle">nothing is created.</text>
+<text x="948.5" y="576" font-size="11.5" font-weight="400" fill="#444" text-anchor="middle">Reads the files only.</text>
+<text x="948.5" y="591" font-size="11.5" font-weight="400" fill="#444" text-anchor="middle">No AWS login, no cluster,</text>
+<text x="948.5" y="606" font-size="11.5" font-weight="400" fill="#444" text-anchor="middle">nothing is created.</text>
 <text x="171.5" y="560" font-size="11.5" font-weight="400" fill="#444" text-anchor="middle">No database needed.</text>
 <path d="M171.5 636 V648" class="flow"/>
 <path d="M430.5 636 V648" class="flow"/>
@@ -191,11 +194,11 @@
 <circle cx="1134" cy="493" r="12" fill="#2f6fe0"/>
 <text x="1134" y="497.5" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">A</text>
 <text x="1158" y="494" font-size="13" font-weight="700" fill="#222" text-anchor="start">Does the website work?</text>
-<text x="1158" y="511" font-size="12" font-weight="400" fill="#333" text-anchor="start">Clean code, 4 tests, and it can be built.</text>
+<text x="1158" y="511" font-size="12" font-weight="400" fill="#333" text-anchor="start">Clean code, 10 tests, and it can be built.</text>
 <circle cx="1134" cy="555" r="12" fill="#2f6fe0"/>
 <text x="1134" y="559.5" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">B</text>
 <text x="1158" y="556" font-size="13" font-weight="700" fill="#222" text-anchor="start">Does the API work?</text>
-<text x="1158" y="573" font-size="12" font-weight="400" fill="#333" text-anchor="start">14 unit tests, then 5 integration tests</text>
+<text x="1158" y="573" font-size="12" font-weight="400" fill="#333" text-anchor="start">26 unit tests, then 7 integration tests</text>
 <text x="1158" y="588" font-size="12" font-weight="400" fill="#333" text-anchor="start">with a real database.</text>
 <circle cx="1134" cy="617" r="12" fill="#2f6fe0"/>
 <text x="1134" y="621.5" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">C</text>
@@ -205,7 +208,7 @@
 <text x="1134" y="683.5" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">D</text>
 <text x="1158" y="680" font-size="13" font-weight="700" fill="#222" text-anchor="start">Are the other files correct?</text>
 <text x="1158" y="697" font-size="12" font-weight="400" fill="#333" text-anchor="start">Terraform code and the Kubernetes</text>
-<text x="1158" y="712" font-size="12" font-weight="400" fill="#333" text-anchor="start">YAML files, without using AWS.</text>
+<text x="1158" y="712" font-size="12" font-weight="400" fill="#333" text-anchor="start">chart, without using AWS.</text>
 <rect x="30" y="745" width="400" height="340" rx="6" fill="#0f2138"/>
 <text x="48" y="771" font-size="13" font-weight="700" fill="#fff" text-anchor="start">.github/workflows/ci.yml</text>
 <text x="48" y="797" font-size="12.5" font-weight="400" fill="#8fd19e" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve"># WHEN it runs</text>

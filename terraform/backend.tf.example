@@ -1,8 +1,7 @@
-# OPTIONAL: keep the Terraform state in S3 instead of on your laptop.
+# Keeps the Terraform state in S3 instead of on your laptop. Steps: docs/01-network.md
 #
-#   1. cd bootstrap && terraform init && terraform apply     (creates the bucket)
-#   2. cp backend.tf.example backend.tf                      (then put your bucket name in it)
-#   3. terraform init -migrate-state                         (moves the state you already have)
+# Your copy is called backend.tf and is in .gitignore, because the bucket name contains
+# your account number.
 #
 # Why: the state survives a broken laptop, and locking stops two people (or two terminals)
 # from running "terraform apply" at the same time.

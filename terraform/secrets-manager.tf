@@ -3,7 +3,7 @@
 #   RDS --creates--> secret in AWS Secrets Manager
 #                       |  External Secrets Operator reads it, with the IAM role below
 #                       v
-#                    Kubernetes Secret "eshop-db"   (kubernetes/external-secret.yaml)
+#                    Kubernetes Secret "eshop-db"   (gitops/eshop/templates/external-secret.yaml)
 #                       |  the backend Deployment turns it into environment variables
 #                       v
 #                    DB_USER / DB_PASSWORD inside the pod
