@@ -114,6 +114,7 @@ resource "aws_cloudwatch_metric_alarm" "alb_5xx" {
 
 # ---------- Dashboard: one row per tier ----------
 # SEARCH(...) finds the ALB metrics by name, so the dashboard keeps working when the ALB is re-created.
+# No quotes around the ALB name: quotes mean "exactly this", but the full name is app/eshop-alb/<id>.
 resource "aws_cloudwatch_dashboard" "this" {
   count          = local.monitoring
   dashboard_name = local.name
@@ -128,7 +129,7 @@ resource "aws_cloudwatch_dashboard" "this" {
           period = 60
           metrics = [
             for m in ["RequestCount", "HTTPCode_Target_4XX_Count", "HTTPCode_Target_5XX_Count", "HTTPCode_ELB_5XX_Count"] :
-            [{ expression = "SEARCH('{AWS/ApplicationELB,LoadBalancer} MetricName=\"${m}\" \"${local.name}-alb\"', 'Sum', 60)", label = m }]
+            [{ expression = "SEARCH('{AWS/ApplicationELB,LoadBalancer} MetricName=\"${m}\" LoadBalancer=${local.name}-alb', 'Sum', 60)", label = m }]
           ]
         }
       },
@@ -139,7 +140,7 @@ resource "aws_cloudwatch_dashboard" "this" {
           region = var.region
           period = 60
           metrics = [
-            [{ expression = "SEARCH('{AWS/ApplicationELB,LoadBalancer} MetricName=\"TargetResponseTime\" \"${local.name}-alb\"', 'p95', 60)", label = "p95" }]
+            [{ expression = "SEARCH('{AWS/ApplicationELB,LoadBalancer} MetricName=\"TargetResponseTime\" LoadBalancer=${local.name}-alb', 'p95', 60)", label = "p95" }]
           ]
         }
       },
