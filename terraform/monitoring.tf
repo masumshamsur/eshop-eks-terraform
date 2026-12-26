@@ -150,12 +150,13 @@ resource "aws_cloudwatch_dashboard" "this" {
           region = var.region
           stat   = "Average"
           period = 60
-          metrics = flatten([
+          # concat, not flatten: flatten would also unpack the inner lists, and CloudWatch refuses that.
+          metrics = concat([
             for app in ["eshop-frontend", "eshop-backend"] : [
               ["ContainerInsights", "pod_cpu_utilization_over_pod_limit", "ClusterName", var.cluster_name, "Namespace", local.app_namespace, "PodName", app, { label = "${app} CPU" }],
               ["ContainerInsights", "pod_memory_utilization_over_pod_limit", "ClusterName", var.cluster_name, "Namespace", local.app_namespace, "PodName", app, { label = "${app} memory" }],
             ]
-          ])
+          ]...)
         }
       },
       {

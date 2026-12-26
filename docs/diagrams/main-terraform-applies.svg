@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="950" viewBox="0 0 1500 950" font-family="Helvetica, Arial, sans-serif">
-<title>Five applies, one project: what each one needs</title>
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1250" viewBox="0 0 1500 1250" font-family="Helvetica, Arial, sans-serif">
+<title>Six applies, one project: what each one needs</title>
 <defs>
     <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#222"/></marker>
     <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f6fe0"/></marker>
@@ -22,9 +22,9 @@
     .or{stroke:#c25700;stroke-width:1.8;fill:none;stroke-dasharray:6 4}.sl{stroke:#6b7280;stroke-width:1.7;fill:none}.gn{stroke:#1f8a4c;stroke-width:2.4;fill:none}</style>
 
 </defs>
-<rect x="0" y="0" width="1500" height="950" rx="4" fill="#fff"/>
-<text x="750.0" y="50" font-size="28" font-weight="700" fill="#222" text-anchor="middle">Five applies, one project: what each one needs</text>
-<text x="750.0" y="77" font-size="14" font-weight="400" fill="#222" text-anchor="middle">23 + 17 + 4 + 7 + 3 = 54 resources · Orange arrows show what one apply takes from an earlier one</text>
+<rect x="0" y="0" width="1500" height="1250" rx="4" fill="#fff"/>
+<text x="750.0" y="50" font-size="28" font-weight="700" fill="#222" text-anchor="middle">Six applies, one project: what each one needs</text>
+<text x="750.0" y="77" font-size="14" font-weight="400" fill="#222" text-anchor="middle">23 + 17 + 4 + 7 + 3 + 13 = 67 resources · Orange arrows show what one apply takes from an earlier one</text>
 <rect x="50" y="140" width="390" height="300" rx="8" fill="#edf3fc" stroke="#2f6fe0" stroke-width="1.6"/>
 <rect x="50" y="140" width="390" height="44" rx="8" fill="#2f6fe0"/>
 <text x="66" y="168" font-size="16" font-weight="700" fill="#fff" text-anchor="start">Phase 1: network</text>
@@ -88,8 +88,28 @@
 <path d="M1330 370 V556" class="or" marker-end="url(#e)"/>
 <text x="1344" y="455" font-size="12.5" font-weight="400" fill="#c25700" text-anchor="start">the image</text>
 <text x="1344" y="473" font-size="12.5" font-weight="400" fill="#c25700" text-anchor="start">repositories</text>
-<rect x="50" y="825" width="1400" height="90" rx="6" fill="#e6eefb" stroke="#9db7e8" stroke-width="1.5"/>
-<text x="70" y="852" font-size="15" font-weight="700" fill="#2f6fe0" text-anchor="start">Destroy goes backwards</text>
-<text x="70" y="876" font-size="13" font-weight="400" fill="#222" text-anchor="start">terraform destroy follows the same arrows in reverse. Nothing is deleted while something else still needs it, so the VPC goes last.</text>
-<text x="70" y="898" font-size="13" font-weight="400" fill="#222" text-anchor="start">The numbers in brackets are how many -target options you used. Phases 6 and 10 need none, because the rest already exists.</text>
+<rect x="645" y="870" width="390" height="230" rx="8" fill="#edf3fc" stroke="#2f6fe0" stroke-width="1.6"/>
+<rect x="645" y="870" width="390" height="44" rx="8" fill="#2f6fe0"/>
+<text x="661" y="898" font-size="16" font-weight="700" fill="#fff" text-anchor="start">Phase 11: monitoring</text>
+<text x="1019" y="898" font-size="14" font-weight="700" fill="#fff" text-anchor="end">13 resources</text>
+<text x="661" y="942" font-size="13" font-weight="400" fill="#222" text-anchor="start">1 agent add-on + 4 log groups</text>
+<text x="661" y="964" font-size="13" font-weight="400" fill="#222" text-anchor="start">1 IAM role + 1 policy link</text>
+<text x="661" y="986" font-size="13" font-weight="400" fill="#222" text-anchor="start">3 alarms (nodes, server errors)</text>
+<text x="661" y="1008" font-size="13" font-weight="400" fill="#222" text-anchor="start">1 alert channel + 1 email</text>
+<text x="661" y="1030" font-size="13" font-weight="400" fill="#222" text-anchor="start">1 dashboard</text>
+<text x="661" y="1086" font-size="11" font-weight="400" fill="#555" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">terraform -chdir=terraform apply</text>
+<path d="M840 790 V866" class="or" marker-end="url(#e)"/>
+<text x="856" y="834" font-size="12.5" font-weight="400" fill="#c25700" text-anchor="start">the database: for the dashboard</text>
+<path d="M645 400 H590 V930 H641" class="or" marker-end="url(#e)"/>
+<text x="580" y="850" font-size="12.5" font-weight="400" fill="#c25700" text-anchor="end">the add-ons</text>
+<rect x="50" y="960" width="390" height="100" rx="8" fill="#fff" stroke="#6b7280" stroke-width="1.2" stroke-dasharray="4 3"/>
+<text x="66" y="987" font-size="14" font-weight="700" fill="#222" text-anchor="start">Phase 9: load balancer</text>
+<text x="66" y="1010" font-size="12.5" font-weight="400" fill="#444" text-anchor="start">Not made by Terraform. The controller builds it</text>
+<text x="66" y="1029" font-size="12.5" font-weight="400" fill="#444" text-anchor="start">when you apply the Ingress. Terraform only looks</text>
+<text x="66" y="1048" font-size="12.5" font-weight="400" fill="#444" text-anchor="start">it up, for the error alarm.</text>
+<path d="M440 1010 H641" class="or" marker-end="url(#e)"/>
+<rect x="50" y="1130" width="1400" height="90" rx="6" fill="#e6eefb" stroke="#9db7e8" stroke-width="1.5"/>
+<text x="70" y="1157" font-size="15" font-weight="700" fill="#2f6fe0" text-anchor="start">Destroy goes backwards</text>
+<text x="70" y="1181" font-size="13" font-weight="400" fill="#222" text-anchor="start">terraform destroy follows the same arrows in reverse. Nothing is deleted while something else still needs it, so the VPC goes last.</text>
+<text x="70" y="1203" font-size="13" font-weight="400" fill="#222" text-anchor="start">The numbers in brackets are how many -target options you used. Phases 6, 10 and 11 need none, because the rest already exists.</text>
 </svg>

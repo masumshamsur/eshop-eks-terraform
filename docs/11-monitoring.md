@@ -26,6 +26,8 @@ alert_email       = "you@example.com"
 terraform -chdir=terraform apply
 ```
 
+![Phase 11 apply: 13 resources and what each one needs](diagrams/phase-11-terraform-apply.svg)
+
 **About 13 to add.** You get an email from AWS: click the link to confirm it, or you get no alarms.
 
 Make some traffic:
