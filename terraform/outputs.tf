@@ -42,6 +42,6 @@ output "db_secret_arn" {
 }
 
 output "github_deploy_role_arn" {
-  description = "GitHub repository variable AWS_ROLE_ARN (Phase 10)"
+  description = "GitHub repository secret AWS_ROLE_ARN (Phase 10)"
   value       = one(aws_iam_role.github_deploy[*].arn)
 }

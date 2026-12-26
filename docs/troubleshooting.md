@@ -147,7 +147,7 @@ kubectl -n eshop exec deploy/eshop-backend -- node -e "require('net').connect(54
 
 | You see | Fix |
 |---|---|
-| The deploy job is skipped | The variable `AWS_ROLE_ARN` is not set, or you are not on `main` |
+| The deploy job is skipped | The variable `EKS_CLUSTER` is not set, or you are not on `main` |
 | `Not authorized to perform sts:AssumeRoleWithWebIdentity` | `github_repo` must be exactly `owner/name`. Upper and lower case count |
 | `Unauthorized` from kubectl | The access entry is missing: `terraform apply` |
 | `Forbidden` from kubectl | Apply `rbac-deployer.yaml` |

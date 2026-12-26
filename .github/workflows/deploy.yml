@@ -1,10 +1,10 @@
 # Puts a new version of the app on EKS. It never runs Terraform: infrastructure changes are
 # made by a person who has read the plan.
 #
-# Set these repository variables first (docs/10-cicd.md). They are not secrets:
-#   AWS_ROLE_ARN   terraform output github_deploy_role_arn
-#   AWS_REGION     us-east-1
-#   EKS_CLUSTER    eshop-eks
+# Set these first (docs/10-cicd.md):
+#   secret     AWS_ROLE_ARN   terraform output github_deploy_role_arn
+#   variable   AWS_REGION     us-east-1
+#   variable   EKS_CLUSTER    eshop-eks
 name: Deploy
 
 on:
@@ -29,8 +29,8 @@ jobs:
   deploy:
     name: Deploy to EKS
     needs: checks
-    # Skipped until AWS_ROLE_ARN is set. Only main: AWS refuses other branches anyway.
-    if: vars.AWS_ROLE_ARN != '' && github.ref == 'refs/heads/main'
+    # Skipped until EKS_CLUSTER is set. Only main: AWS refuses other branches anyway.
+    if: vars.EKS_CLUSTER != '' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -46,8 +46,9 @@ jobs:
       - name: Log in to AWS (OIDC, no stored keys)
         uses: aws-actions/configure-aws-credentials@v6
         with:
-          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
           aws-region: ${{ vars.AWS_REGION }}
+          mask-aws-account-id: true
 
       - name: Log in to ECR
         id: ecr
@@ -93,6 +94,6 @@ jobs:
             echo "### Deployment: ${{ job.status }}"
             echo "Image tag: \`$TAG\`"
             echo '```'
-            kubectl -n eshop get deployments -o wide || true
+            kubectl -n eshop get deployments || true
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"

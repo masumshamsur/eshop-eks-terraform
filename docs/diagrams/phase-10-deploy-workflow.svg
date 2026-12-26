@@ -48,7 +48,7 @@
 <text x="569" y="264" font-size="12" font-weight="400" fill="#444" text-anchor="end">Nothing is deployed.</text>
 <path d="M182 273 V312" class="flow" marker-end="url(#a)"/>
 <text x="200" y="291" font-size="12" font-weight="700" fill="#1f8a4c" text-anchor="start">✓ all green</text>
-<text x="200" y="306" font-size="11.5" font-weight="400" fill="#444" text-anchor="start">and: branch is main, AWS_ROLE_ARN is set</text>
+<text x="200" y="306" font-size="11.5" font-weight="400" fill="#444" text-anchor="start">and: branch is main, EKS_CLUSTER is set</text>
 <rect x="50" y="316" width="535" height="394" rx="6" fill="#fff" stroke="#2f6fe0" stroke-width="1.6"/>
 <rect x="50" y="316" width="535" height="42" rx="6" fill="#e6eefb" stroke="#2f6fe0" stroke-width="1.6"/>
 <text x="66" y="342" font-size="14" font-weight="700" fill="#2f6fe0" text-anchor="start">Job 2: Deploy to EKS</text>
@@ -211,7 +211,7 @@
 <text x="466" y="969" font-size="13" font-weight="400" fill="#222" text-anchor="start">✓ Terraform is not here: a person</text>
 <text x="466" y="996" font-size="13" font-weight="400" fill="#222" text-anchor="start">  reads that plan first.</text>
 <text x="466" y="1023" font-size="13" font-weight="400" fill="#222" text-anchor="start">✓ Before Phase 10, job 2 is skipped,</text>
-<text x="466" y="1050" font-size="13" font-weight="400" fill="#222" text-anchor="start">  because AWS_ROLE_ARN is not set.</text>
+<text x="466" y="1050" font-size="13" font-weight="400" fill="#222" text-anchor="start">  because EKS_CLUSTER is not set.</text>
 <rect x="780" y="798" width="690" height="287" rx="6" fill="#fff" stroke="#9db7e8" stroke-width="1.5"/>
 <rect x="780" y="798" width="690" height="38" rx="6" fill="#e6eefb" stroke="#9db7e8" stroke-width="1.5"/>
 <text x="1125" y="823" font-size="16" font-weight="700" fill="#2f6fe0" text-anchor="middle">The words in the file</text>
@@ -225,7 +225,7 @@
 <path d="M796 917 H1454" class="api"/>
 <text x="796" y="941" font-size="13" font-weight="700" fill="#222" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">if</text>
 <text x="910" y="941" font-size="13" font-weight="700" fill="#222" text-anchor="start">Only under this condition</text>
-<text x="1180" y="941" font-size="12.5" font-weight="400" fill="#444" text-anchor="start">main, and the role is set</text>
+<text x="1180" y="941" font-size="12.5" font-weight="400" fill="#444" text-anchor="start">main, and EKS_CLUSTER is set</text>
 <path d="M796 956 H1454" class="api"/>
 <text x="796" y="980" font-size="13" font-weight="700" fill="#222" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">concurrency</text>
 <text x="910" y="980" font-size="13" font-weight="700" fill="#222" text-anchor="start">One deployment at a time</text>
@@ -237,5 +237,5 @@
 <path d="M796 1034 H1454" class="api"/>
 <text x="796" y="1058" font-size="13" font-weight="700" fill="#222" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">vars</text>
 <text x="910" y="1058" font-size="13" font-weight="700" fill="#222" text-anchor="start">Settings saved in GitHub</text>
-<text x="1180" y="1058" font-size="12.5" font-weight="400" fill="#444" text-anchor="start">role, region, cluster: not secrets</text>
+<text x="1180" y="1058" font-size="12.5" font-weight="400" fill="#444" text-anchor="start">region and cluster name</text>
 </svg>

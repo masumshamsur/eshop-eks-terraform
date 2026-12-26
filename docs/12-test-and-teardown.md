@@ -54,6 +54,12 @@ kubectl -n eshop rollout undo deployment/eshop-backend
 
 **The order matters.** The ALB was made by the controller, not by Terraform. If you delete the cluster first, nobody is left to delete the ALB. It keeps billing, and it blocks the deletion of the VPC.
 
+**First,** switch off automatic deployments, so a later push does not look for a cluster that is gone:
+
+```bash
+gh variable delete EKS_CLUSTER
+```
+
 **Step 1.** Delete the Ingress. The controller then deletes the ALB:
 
 ```bash

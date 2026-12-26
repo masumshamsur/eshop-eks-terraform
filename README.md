@@ -1,12 +1,45 @@
 # eShop: 3-Tier Application on Amazon EKS with Terraform
 
+[![CI](https://github.com/masumshamsur/eshop-eks-terraform/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/masumshamsur/eshop-eks-terraform/actions/workflows/ci.yml)
+
 **A small online shop: React frontend, Node.js API and PostgreSQL. It runs as Kubernetes pods on Amazon EKS, the infrastructure is written in Terraform, and GitHub Actions deploys it.**
 
-This is a learning project. Every file is short and commented, and a [step-by-step guide](docs/README.md) takes you from an empty AWS account to a running shop, and back.
+![The eShop home page](docs/images/shop-home.png)
+
+I built this project to learn how the pieces of a cloud platform fit together. I deployed it to AWS, tested it, and deleted it again to save cost, so there is no live link. You can run the [whole shop on your laptop](#run-it-on-your-laptop) with one command.
+
+## Results
+
+| What | Result |
+|---|---|
+| **Infrastructure as code** | 67 AWS resources created, and removed again, with Terraform |
+| **Automatic deployment** | under 3 minutes from `git push` to the new version on EKS, all checks included |
+| **Self-healing** | I deleted a running backend pod under traffic: every request in the test still returned `200` |
+| **Safe releases** | I released a broken image: the old pods kept running, and one command rolled it back |
+| **Image security** | known problems found by the ECR scan: 55 before, 0 after updating the base images |
+| **No stored AWS keys** | GitHub logs in with short-lived OIDC credentials |
+
+## Architecture
 
 ![Architecture](docs/diagrams/main-architecture.svg)
 
-## Start here
+[More diagrams](docs/diagrams/README.md): network, IAM roles, security groups, secrets, CI/CD, and what each `terraform apply` creates.
+
+## Screenshots
+
+**Automatic deployment:** the checks run first, then GitHub Actions updates the pods on EKS.
+
+![GitHub Actions deployment](docs/images/github-deploy.png)
+
+**Monitoring:** requests, response time, pods and nodes in CloudWatch.
+
+![CloudWatch dashboard](docs/images/cloudwatch-dashboard.png)
+
+**An order,** saved in PostgreSQL. The backend calculates the total, never the browser.
+
+![Order confirmation](docs/images/shop-order.png)
+
+## Find your way
 
 | I want to... | Go to |
 |---|---|
@@ -177,9 +210,14 @@ Stopped for today? Tear it down and build it again tomorrow.
 
 ## What I learned
 
-_Fill this in as you build: what surprised you, what broke, and how you fixed it._
+- **Check the account limits first.** My worker nodes failed to start, because the AWS Free plan does not allow `t3.medium`. The error message named the reason, and one variable fixed it.
+- **A working image is not always a safe image.** The first ECR scan found 6 critical problems in the frontend image. They came from the base image, not from my code, so I updated NGINX and Alpine and pushed a new tag.
+- **A successful `terraform apply` is not the end.** Two dashboard panels stayed empty, because the search asked for the exact load balancer name. I only noticed by looking at the dashboard.
+- **The order of deleting matters.** The load balancer is created by Kubernetes, not by Terraform. The Ingress must go first, while the controller is still there to clean up.
+- **Logging in and being allowed are two steps.** The EKS access entry lets the GitHub role into the cluster, and Kubernetes RBAC decides what it may do there.
 
 ## Ideas for later
+- Terraform state in S3 with locking (the code is ready in `terraform/bootstrap`)
 - HTTPS with your own domain (ACM + Route 53)
 - Autoscaling of pods (HorizontalPodAutoscaler) and nodes (Karpenter)
 - GitOps with Argo CD

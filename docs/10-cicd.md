@@ -47,7 +47,7 @@ git commit -m "eShop on EKS"
 gh repo create eshop-eks-terraform --private --source=. --push
 ```
 
-The first run does only the checks. The deploy job is skipped, because `AWS_ROLE_ARN` is not set yet.
+The first run does only the checks. The deploy job is skipped, because `EKS_CLUSTER` is not set yet.
 
 ### 2. Create the deploy role
 In `terraform/terraform.tfvars`, set your repository:
@@ -77,9 +77,10 @@ kubectl apply -f kubernetes/rendered/rbac-deployer.yaml
 ```
 
 ### 4. Tell GitHub where to deploy
+The role is not a password, but it contains your AWS account number. As a secret, GitHub hides it in the logs. Set `EKS_CLUSTER` last: it switches the deploy job on.
 
 ```bash
-gh variable set AWS_ROLE_ARN --body "$(terraform -chdir=terraform output -raw github_deploy_role_arn)"
+gh secret set AWS_ROLE_ARN --body "$(terraform -chdir=terraform output -raw github_deploy_role_arn)"
 ```
 
 ```bash
