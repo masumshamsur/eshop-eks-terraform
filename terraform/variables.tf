@@ -72,7 +72,7 @@ variable "kubernetes_version" {
 variable "allowed_api_cidrs" {
   description = "IP ranges that may reach the Kubernetes API. You still need an AWS login to do anything with it."
   type        = list(string)
-  default     = ["0.0.0.0/0"] # lab default; GitHub Actions needs this in Phase 10
+  default     = ["0.0.0.0/0"] # lab default; your own IP is safer, see terraform.tfvars.example
 }
 
 variable "node_instance_type" {
@@ -136,6 +136,19 @@ variable "create_github_oidc_provider" {
   description = "An AWS account can have only ONE GitHub OIDC provider. false = reuse the existing one, true = create it."
   type        = bool
   default     = false
+}
+
+# ---------- Customer login (Phase 12) ----------
+
+variable "alb_dns_name" {
+  description = "Address of the load balancer, without http://. Empty = no CloudFront and no Cognito."
+  type        = string
+  default     = ""
+
+  validation {
+    condition     = var.alb_dns_name == "" || endswith(var.alb_dns_name, ".elb.amazonaws.com")
+    error_message = "Use only the address, like eshop-alb-123456.us-east-1.elb.amazonaws.com, without http:// or a slash."
+  }
 }
 
 # ---------- Monitoring (Phase 11) ----------

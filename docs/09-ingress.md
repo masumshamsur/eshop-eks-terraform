@@ -6,12 +6,12 @@ The shop is online. One Application Load Balancer (ALB) sends `/api` to the back
 ![Ingress cheatsheet](diagrams/phase-09-ingress-cheatsheet.svg)
 
 ## 📂 Read first
-- [`kubernetes/ingress.yaml`](../kubernetes/ingress.yaml)
+- [`ingress.yaml`](../gitops/eshop/templates/ingress.yaml)
 
 ## 🛠 Build
 
 ```bash
-kubectl apply -f kubernetes/rendered/ingress.yaml
+kubectl apply -f rendered/eshop/templates/ingress.yaml
 ```
 
 Watch until an ADDRESS appears (about 1 minute), then press `Ctrl+C`:
@@ -42,7 +42,7 @@ export SHOP="http://$(kubectl -n eshop get ingress eshop-ingress -o jsonpath='{.
 echo "$SHOP"
 ```
 
-Open that address in your browser and place an order. 🎉
+Open that address in your browser. 🎉 You can look around and fill the cart. Ordering needs a login, and that comes in [Phase 12](12-login.md).
 
 **See what the controller built.** You never wrote an ALB in Terraform, but here it is: EC2 console → *Load Balancers* → `eshop-alb` → *Listeners and rules*. Then *Target Groups*: the targets are the **IP addresses of your pods**. Compare them with:
 
@@ -57,7 +57,7 @@ kubectl -n eshop scale deployment eshop-frontend --replicas=3
 ```
 
 ## HTTPS, later
-The lab uses HTTP, so don't type real personal data into the form. When you own a domain: request a certificate in ACM, use the four commented lines in `ingress.yaml`, and point your domain to the ALB (a Route 53 *alias* record). HTTP then redirects to HTTPS.
+The load balancer has only HTTP. In [Phase 12](12-login.md), CloudFront gives the shop an HTTPS address. When you own a domain, you can also have HTTPS on the load balancer: request a certificate in ACM, use the four commented lines in `ingress.yaml`, and point your domain to the ALB (a Route 53 *alias* record). HTTP then redirects to HTTPS.
 
 ## 🧠 Check yourself
 1. Follow a request for `/api/products` from the browser to the database. Name every stop.

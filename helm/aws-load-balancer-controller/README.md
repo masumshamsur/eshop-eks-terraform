@@ -1,6 +1,6 @@
 # AWS Load Balancer Controller
 
-Builds an Application Load Balancer from `kubernetes/ingress.yaml`. Explained in [phase 8](../../docs/08-load-balancer-controller.md).
+Builds an Application Load Balancer from `gitops/eshop/templates/ingress.yaml`. Explained in [phase 8](../../docs/08-load-balancer-controller.md).
 
 **Install** (from the project folder):
 

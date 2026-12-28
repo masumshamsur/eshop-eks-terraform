@@ -33,7 +33,7 @@ spec:
               app: eshop-frontend
       containers:
         - name: frontend
-          image: ECR_REGISTRY/eshop-frontend:IMAGE_TAG
+          image: {{ .Values.registry }}/eshop-frontend:{{ .Values.image.tag }}
           imagePullPolicy: IfNotPresent
           ports:
             - name: http

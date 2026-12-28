@@ -1,16 +1,19 @@
-# Phase 10: CI/CD with GitHub Actions
+# Phase 10: CI/CD with GitHub Actions and Argo CD
 
 ## 🎯 Goal
-You push code to `main`. GitHub tests it, builds two images, and updates the shop without downtime. No AWS keys are stored in GitHub.
+You push code to `main`. GitHub tests it, builds two images, and writes the new version in Git. **Argo CD**, inside your cluster, sees the new version and updates the shop without downtime. No AWS keys are stored in GitHub, and GitHub has no access to the cluster.
 
-| Workflow | When | What |
+| Who | When | What |
 |---|---|---|
 | [`ci.yml`](../.github/workflows/ci.yml) | every pull request, and `main` | lint, tests, image builds, Terraform and Kubernetes checks |
-| [`deploy.yml`](../.github/workflows/deploy.yml) | `main`, when `app/` changed | the same checks, then push to ECR and `kubectl set image` |
+| [`deploy.yml`](../.github/workflows/deploy.yml) | `main`, when `app/` changed | the same checks, push to ECR, write the new tag in [`values.yaml`](../gitops/eshop/values.yaml) |
+| **Argo CD** | every 2 to 3 minutes | compares Git with the cluster, and makes the cluster match |
+
+![GitOps with Argo CD](diagrams/phase-10-gitops-argocd.svg)
+
+**GitOps in one sentence:** Git says what must run, and a program in the cluster makes it so.
 
 ![CI workflow: the jobs and steps in ci.yml](diagrams/phase-10-ci-workflow.svg)
-
-![Deploy workflow: the jobs and steps in deploy.yml](diagrams/phase-10-deploy-workflow.svg)
 
 **Terraform is not in the pipeline, on purpose.** A mistake in the app costs a rollback. A mistake in the infrastructure can delete a database. A person should read that plan.
 
@@ -21,35 +24,32 @@ GitHub: "This job runs in repo X, branch main" (signed token)
 AWS:    checks the token against the trust policy, gives keys that expire after an hour
 ```
 
-Then there are **two** permissions:
-1. **IAM** ([`github-actions.tf`](../terraform/github-actions.tf)): push images, find the cluster.
-2. **Kubernetes RBAC** ([`rbac-deployer.yaml`](../kubernetes/rbac-deployer.yaml)): change Deployments in `eshop`. It cannot read Secrets.
+The role ([`github-actions.tf`](../terraform/github-actions.tf)) may do one thing: push images to your two repositories.
 
 ## 🛠 Build
 
-### 1. Put the project on GitHub
+### 1. Your code must be on `main`
+Argo CD follows `main`, and AWS accepts only workflows from `main`. Did you work on another branch? Open a pull request, wait for the green checks, and merge it on GitHub:
 
 ```bash
-git init -b main
+gh pr create --base main --fill
 ```
 
 ```bash
-git add . && git status
+git switch main && git pull
 ```
 
-**Look at the list.** There must be no `terraform.tfvars`, no `.tfstate`, no `node_modules` and no `kubernetes/rendered`. Then:
+The deployment is skipped for now, because `DEPLOY_ENABLED` is not set yet.
+
+**Check the tag.** It must be a tag that exists in ECR now. After a new build that is `v1`, from Phase 5:
 
 ```bash
-git commit -m "eShop on EKS"
+grep 'tag:' gitops/eshop/values.yaml
 ```
 
-```bash
-gh repo create eshop-eks-terraform --private --source=. --push
-```
+Something else? Change it back to `v1`, commit and push.
 
-The first run does only the checks. The deploy job is skipped, because `EKS_CLUSTER` is not set yet.
-
-### 2. Create the deploy role
+### 2. Create the GitHub role
 In `terraform/terraform.tfvars`, set your repository:
 
 ```hcl
@@ -66,18 +66,60 @@ aws iam list-open-id-connect-providers --output text | grep token.actions.github
 terraform -chdir=terraform apply
 ```
 
-**3 to add** (or 4, with the provider).
+**2 to add** (or 3, with the provider).
 
-![Phase 10 apply: 3 resources and what each one needs](diagrams/phase-10-terraform-apply.svg)
+![Phase 10 apply: 2 resources and what each one needs](diagrams/phase-10-terraform-apply.svg)
 
-### 3. Give the role its Kubernetes rights
+### 3. Install Argo CD
 
 ```bash
-kubectl apply -f kubernetes/rendered/rbac-deployer.yaml
+helm repo add argo https://argoproj.github.io/argo-helm
 ```
 
-### 4. Tell GitHub where to deploy
-The role is not a password, but it contains your AWS account number. As a secret, GitHub hides it in the logs. Set `EKS_CLUSTER` last: it switches the deploy job on.
+```bash
+helm upgrade --install argocd argo/argo-cd --version 10.20.14 --namespace argocd --create-namespace --values helm/argocd/values.yaml --wait
+```
+
+### 4. Tell Argo CD what to follow
+The **Application** says which repository and folder. The script makes it, with the values of your account:
+
+```bash
+./scripts/render-k8s.sh
+```
+
+Read `rendered/application.yaml`, then:
+
+```bash
+kubectl apply -f rendered/application.yaml
+```
+
+Argo CD finds the Deployments you made by hand in Phase 7, and takes them over. Nothing restarts.
+
+```bash
+kubectl -n argocd get application eshop
+```
+
+`Synced` = the cluster matches Git. `Healthy` = everything works.
+
+> **From now on, don't use `kubectl apply` for the app.** Argo CD changes it back. Change Git instead.
+
+### 5. Look at it
+The page of Argo CD is not on the internet. Open a tunnel, and leave it running:
+
+```bash
+kubectl -n argocd port-forward svc/argocd-server 8081:443
+```
+
+Get the password in a second terminal:
+
+```bash
+kubectl -n argocd get secret argocd-initial-admin-secret -o jsonpath='{.data.password}' | base64 -d; echo
+```
+
+Open **https://localhost:8081**, user `admin`. The browser warns you, because Argo CD made its own certificate. For your own tunnel that is fine. Click on `eshop` to see everything it manages.
+
+### 6. Switch on automatic releases
+The role is not a password, but it contains your AWS account number. As a secret, GitHub hides it in the logs. Set `DEPLOY_ENABLED` last: it is the switch.
 
 ```bash
 gh secret set AWS_ROLE_ARN --body "$(terraform -chdir=terraform output -raw github_deploy_role_arn)"
@@ -88,10 +130,10 @@ gh variable set AWS_REGION --body us-east-1
 ```
 
 ```bash
-gh variable set EKS_CLUSTER --body eshop-eks
+gh variable set DEPLOY_ENABLED --body true
 ```
 
-### 5. Deploy
+### 7. Release something
 Change the headline in `app/frontend/src/pages/HomePage.tsx`, then:
 
 ```bash
@@ -102,25 +144,48 @@ git commit -am "New headline" && git push
 gh run watch
 ```
 
+GitHub has now added a commit with the new tag. Get it, or your next push is refused:
+
+```bash
+git pull
+```
+
 ## ✅ Verify
+- Watch Argo CD update the pods (`Ctrl+C` to stop):
+
+```bash
+kubectl -n eshop get pods -w
+```
+
 - Reload the shop: the new headline is there.
-- The image tag is now a commit:
+- Git and the cluster say the same tag:
 
 ```bash
-kubectl -n eshop get deployments -o wide
+grep 'tag:' gitops/eshop/values.yaml && kubectl -n eshop get deployments -o wide
 ```
 
-- The deploy role may not read secrets. The answer must be `no`:
+**Try this:** change something by hand, and watch Argo CD undo it within seconds.
 
 ```bash
-kubectl -n eshop auth can-i get secrets --as=test --as-group=eshop-deployers
+kubectl -n eshop scale deployment eshop-frontend --replicas=4
 ```
 
-> **From now on the pipeline decides the image.** If you change the YAML and apply it yourself, first run `./scripts/render-k8s.sh <commit>` with the tag that is running now. `v1` would bring back the old version.
+```bash
+kubectl -n eshop get deployment eshop-frontend
+```
+
+## Good to know
+- **A green run does not mean "live".** It means: tested, in ECR, and in Git. Argo CD shows when it is live.
+- **Going back** is a Git command: `git revert <the release commit>` and push.
+- **Branch protection:** if you forbid direct pushes to `main`, the workflow can't write the tag. Then let it open a pull request instead.
 
 ## 🧠 Check yourself
 1. What could a thief do with an AWS key stored in GitHub? Why is OIDC better?
-2. Why is the image tag the commit, and not `latest`?
-3. The new pods never become ready. What do your customers see? What does the pipeline do?
+2. Push or pull: how did the new version get into the cluster? Why is that safer?
+3. Why must the image be in ECR before the tag is in Git?
+4. The new pods never become ready. What do your customers see? What do you do?
+
+## 💰 Cost
+Nothing extra. Argo CD runs on the nodes you already pay for.
 
 **Next:** [Phase 11: Monitoring](11-monitoring.md)

@@ -2,7 +2,7 @@
 locals {
   name = "eshop" # prefix for AWS resource names
 
-  # The Kubernetes namespace of the app. Must match kubernetes/namespace.yaml.
+  # The Kubernetes namespace of the app. Must match gitops/eshop/templates/namespace.yaml.
   app_namespace = "eshop"
 
   tags = {

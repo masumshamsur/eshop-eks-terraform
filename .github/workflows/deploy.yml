@@ -1,10 +1,14 @@
-# Puts a new version of the app on EKS. It never runs Terraform: infrastructure changes are
-# made by a person who has read the plan.
+# Releases a new version of the app. GitHub never talks to the cluster:
+#   1. push the images to ECR
+#   2. write the new image tag in gitops/eshop/values.yaml
+# Argo CD sees the new tag in Git and updates the cluster.
+#
+# It never runs Terraform: infrastructure changes are made by a person who has read the plan.
 #
 # Set these first (docs/10-cicd.md):
-#   secret     AWS_ROLE_ARN   terraform output github_deploy_role_arn
-#   variable   AWS_REGION     us-east-1
-#   variable   EKS_CLUSTER    eshop-eks
+#   secret     AWS_ROLE_ARN     terraform output github_deploy_role_arn
+#   variable   AWS_REGION       us-east-1
+#   variable   DEPLOY_ENABLED   true
 name: Deploy
 
 on:
@@ -26,19 +30,17 @@ jobs:
     name: Checks
     uses: ./.github/workflows/ci.yml
 
-  deploy:
-    name: Deploy to EKS
+  images:
+    name: Push images to ECR
     needs: checks
-    # Skipped until EKS_CLUSTER is set. Only main: AWS refuses other branches anyway.
-    if: vars.EKS_CLUSTER != '' && github.ref == 'refs/heads/main'
+    # Skipped until DEPLOY_ENABLED is set. Only main: AWS refuses other branches anyway.
+    if: vars.DEPLOY_ENABLED == 'true' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
       contents: read
       id-token: write # lets this job ask GitHub for an OIDC token
     env:
       TAG: ${{ github.sha }} # one commit = one image
-      EKS_CLUSTER: ${{ vars.EKS_CLUSTER }}
-      AWS_REGION: ${{ vars.AWS_REGION }}
     steps:
       - name: Get the code
         uses: actions/checkout@v7
@@ -68,32 +70,40 @@ jobs:
             docker push "$REGISTRY/eshop-$APP:$TAG"
           done
 
-      - name: Connect kubectl to EKS
-        run: aws eks update-kubeconfig --name "$EKS_CLUSTER" --region "$AWS_REGION"
+  release:
+    name: Write the new tag in Git
+    needs: images # the images must exist before Argo CD hears about them
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # this job may commit, but it has no access to AWS
+    env:
+      TAG: ${{ github.sha }}
+    steps:
+      - name: Get the newest code from main
+        uses: actions/checkout@v7
+        with:
+          ref: main
 
-      - name: Update the Deployments and wait
-        env:
-          REGISTRY: ${{ steps.ecr.outputs.registry }}
+      - name: Write the image tag
         run: |
-          # Backend first, so a new frontend never talks to an old API.
-          for APP in backend frontend; do
-            kubectl -n eshop set image "deployment/eshop-$APP" "$APP=$REGISTRY/eshop-$APP:$TAG"
-            if ! kubectl -n eshop rollout status "deployment/eshop-$APP" --timeout=5m; then
-              echo "::error::eshop-$APP did not become ready. Going back to the previous version."
-              kubectl -n eshop get pods -l "app=eshop-$APP" -o wide
-              kubectl -n eshop get events --sort-by=.lastTimestamp | tail -n 15
-              kubectl -n eshop rollout undo "deployment/eshop-$APP"
-              exit 1
-            fi
-          done
+          sed -i "s/^  tag: .*/  tag: \"$TAG\"/" gitops/eshop/values.yaml
+          grep "^  tag: \"$TAG\"$" gitops/eshop/values.yaml
+
+      - name: Commit and push
+        run: |
+          if git diff --quiet; then
+            echo "The tag is already in Git"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Release $TAG"
+          git push
 
       - name: Report the result
-        if: always()
         run: |
           {
-            echo "### Deployment: ${{ job.status }}"
+            echo "### New version is in Git"
             echo "Image tag: \`$TAG\`"
-            echo '```'
-            kubectl -n eshop get deployments || true
-            echo '```'
+            echo "Argo CD updates the cluster within about 3 minutes."
           } >> "$GITHUB_STEP_SUMMARY"

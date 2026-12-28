@@ -1,6 +1,8 @@
-# Phase 10. Lets GitHub Actions deploy WITHOUT any stored AWS keys (OIDC):
+# Phase 10. Lets GitHub Actions push images WITHOUT any stored AWS keys (OIDC):
 # GitHub signs a short-lived token for each workflow run, AWS checks it against the trust
 # policy below and gives back temporary credentials.
+#
+# GitHub has no access to the cluster. Argo CD, inside the cluster, does the deployment.
 #
 # Nothing in this file is created until you set github_repo in terraform.tfvars.
 locals {
@@ -60,7 +62,7 @@ resource "aws_iam_role" "github_deploy" {
   assume_role_policy = data.aws_iam_policy_document.github_trust[0].json
 }
 
-# WHAT (in AWS): push images to our two repositories, and look up the cluster address.
+# WHAT: push images to our two repositories. Nothing else.
 data "aws_iam_policy_document" "github_deploy" {
   count = local.cicd_enabled ? 1 : 0
 
@@ -83,12 +85,6 @@ data "aws_iam_policy_document" "github_deploy" {
     ]
     resources = [for repo in aws_ecr_repository.this : repo.arn]
   }
-
-  statement {
-    sid       = "FindTheCluster"
-    actions   = ["eks:DescribeCluster"]
-    resources = [aws_eks_cluster.this.arn]
-  }
 }
 
 resource "aws_iam_role_policy" "github_deploy" {
@@ -96,14 +92,4 @@ resource "aws_iam_role_policy" "github_deploy" {
   name   = "deploy"
   role   = aws_iam_role.github_deploy[0].id
   policy = data.aws_iam_policy_document.github_deploy[0].json
-}
-
-# WHAT (in Kubernetes): the role joins the Kubernetes group "eshop-deployers".
-# kubernetes/rbac-deployer.yaml says what that group may do: update Deployments in the
-# eshop namespace, and nothing else.
-resource "aws_eks_access_entry" "github_deploy" {
-  count             = local.cicd_enabled ? 1 : 0
-  cluster_name      = aws_eks_cluster.this.name
-  principal_arn     = aws_iam_role.github_deploy[0].arn
-  kubernetes_groups = ["eshop-deployers"]
 }

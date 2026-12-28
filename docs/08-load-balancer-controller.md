@@ -9,6 +9,9 @@ The AWS Load Balancer Controller runs in the cluster. It waits for an Ingress, a
 
 Two things must match: the **ServiceAccount name** in `values.yaml` and in `iam.tf`. That is how the pods get their IAM role.
 
+> [!NOTE]
+> The **Load Balancer Controller pod** needs AWS keys to create the load balancer. It gets temporary ones for its own IAM role, `eshop-eks-lb-controller`, from the **Pod Identity Agent** ([Phase 2](02-eks-cluster.md)). No keys are stored in the cluster.
+
 ## 🛠 Build
 
 ```bash

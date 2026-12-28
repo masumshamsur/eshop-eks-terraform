@@ -21,7 +21,7 @@ The complete shop runs on your laptop in 3 containers, built from the **same Doc
 docker compose up --build
 ```
 
-Open **http://localhost:8080**. Add products to the cart, change a quantity, and place an order. Nothing is charged.
+Open **http://localhost:8080**. Add products to the cart and change a quantity. The checkout asks you to log in: click **Log in as demo customer**. Place an order, then find it under **My orders**. Nothing is charged.
 
 ## ✅ Verify
 
@@ -34,7 +34,7 @@ In a second terminal:
 Look at your order in the database:
 
 ```bash
-docker compose exec db psql -U eshop -c 'SELECT id, customer_name, total_cents FROM orders'
+docker compose exec db psql -U eshop -c 'SELECT id, user_id, customer_name, total_cents FROM orders'
 ```
 
 Run the integration tests against this database:

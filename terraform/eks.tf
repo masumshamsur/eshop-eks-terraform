@@ -47,7 +47,7 @@ resource "aws_eks_addon" "this" {
     "vpc-cni",                # gives every pod a real VPC IP address
     "kube-proxy",             # makes Kubernetes Services work on each node
     "coredns",                # DNS names inside the cluster
-    "eks-pod-identity-agent", # hands pods the temporary keys of their IAM role
+    "eks-pod-identity-agent", # temporary AWS keys for the controller, secrets operator and CloudWatch pods
   ])
 
   cluster_name                = aws_eks_cluster.this.name

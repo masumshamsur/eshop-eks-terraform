@@ -1,5 +1,7 @@
-# OPTIONAL. Creates the S3 bucket for remote Terraform state. Run it once.
-# See ../backend.tf.example for the steps.
+# Phase 1, first step: creates the S3 bucket for the Terraform state. Run it once.
+#
+# Why a folder of its own? Terraform can't keep its state in a bucket that does not exist yet.
+# So this small part keeps its own state on your laptop, and everything else uses the bucket.
 terraform {
   required_version = ">= 1.10"
   required_providers {
@@ -18,6 +20,11 @@ data "aws_caller_identity" "current" {}
 
 resource "aws_s3_bucket" "tfstate" {
   bucket = "eshop-tfstate-${data.aws_caller_identity.current.account_id}"
+
+  # The bucket must outlive everything else: "terraform destroy" refuses to delete it.
+  lifecycle {
+    prevent_destroy = true
+  }
 }
 
 # Keeps old versions of the state, so a bad change can be undone.

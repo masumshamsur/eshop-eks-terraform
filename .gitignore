@@ -15,8 +15,9 @@ coverage/
 # Local settings and secrets
 .env
 
-# Made by scripts/render-k8s.sh: your account's values
+# Made by scripts/render-k8s.sh: your account's values (the first one is from version 1)
 kubernetes/rendered/
+rendered/
 
 .DS_Store
 

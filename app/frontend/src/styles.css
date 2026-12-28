@@ -67,8 +67,17 @@ header a {
   letter-spacing: -0.03em;
   color: var(--green);
 }
-.cart-link {
+nav {
+  display: flex;
+  align-items: center;
+  gap: 20px;
   font-weight: 600;
+}
+nav button {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-weight: inherit;
 }
 .count {
   display: inline-block;

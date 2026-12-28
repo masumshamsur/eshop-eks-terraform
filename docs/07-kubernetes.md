@@ -4,12 +4,14 @@
 3 backend pods and 2 frontend pods run on your nodes, and the backend is connected to RDS. Nobody can reach them from outside yet. That is Phase 9.
 
 ## 📂 Read first
-In [`kubernetes/`](../kubernetes), in this order:
+In [`gitops/eshop/templates/`](../gitops/eshop/templates), in this order:
 1. `namespace.yaml`, `configmap.yaml`
 2. `external-secret.yaml`: where the password comes from
 3. **`backend-deployment.yaml`**: the important one, read every comment
 4. `backend-service.yaml`
 5. the two `frontend-…` files: the same ideas again
+
+**What is `{{ .Values.db.host }}`?** These files are a small **Helm chart**: YAML with gaps. Helm fills the gaps with the values from [`values.yaml`](../gitops/eshop/values.yaml). In Phase 10, Argo CD uses the same chart.
 
 **The three probes**
 
@@ -22,26 +24,26 @@ In [`kubernetes/`](../kubernetes), in this order:
 ## 🛠 Build
 
 ### 1. Fill in your values
-The YAML files contain words like `ECR_REGISTRY` and `DB_HOST_VALUE`. This script copies the files and replaces those words with the outputs of your Terraform:
+This script asks Terraform for the addresses of your account, and lets Helm fill the gaps:
 
 ```bash
 ./scripts/render-k8s.sh v1
 ```
 
-Compare one file, to see that nothing magic happened:
+The result is plain YAML in `rendered/`. Compare one file, to see that nothing magic happened:
 
 ```bash
-diff kubernetes/configmap.yaml kubernetes/rendered/configmap.yaml
+diff gitops/eshop/templates/configmap.yaml rendered/eshop/templates/configmap.yaml
 ```
 
 ### 2. Apply, one step at a time
 
 ```bash
-kubectl apply -f kubernetes/rendered/namespace.yaml
+kubectl apply -f rendered/eshop/templates/namespace.yaml
 ```
 
 ```bash
-kubectl apply -f kubernetes/rendered/configmap.yaml -f kubernetes/rendered/external-secret.yaml
+kubectl apply -f rendered/eshop/templates/configmap.yaml -f rendered/eshop/templates/external-secret.yaml
 ```
 
 Wait until the password has arrived (`SecretSynced`):
@@ -51,11 +53,11 @@ kubectl -n eshop get externalsecret
 ```
 
 ```bash
-kubectl apply -f kubernetes/rendered/backend-deployment.yaml -f kubernetes/rendered/backend-service.yaml
+kubectl apply -f rendered/eshop/templates/backend-deployment.yaml -f rendered/eshop/templates/backend-service.yaml
 ```
 
 ```bash
-kubectl apply -f kubernetes/rendered/frontend-deployment.yaml -f kubernetes/rendered/frontend-service.yaml
+kubectl apply -f rendered/eshop/templates/frontend-deployment.yaml -f rendered/eshop/templates/frontend-service.yaml
 ```
 
 ```bash
@@ -103,7 +105,8 @@ kubectl -n eshop get pods
 ## 🧠 Check yourself
 1. A Deployment, a pod and a Service: how do they find each other? (Hint: `app: eshop-backend`)
 2. What is the difference between `requests` and `limits`?
-3. What do `maxSurge: 1` and `maxUnavailable: 0` do during an update?
+3. You change the ConfigMap. Why do new pods start? (Hint: `checksum/config`)
+4. What do `maxSurge: 1` and `maxUnavailable: 0` do during an update?
 
 ## 💰 Cost
 Nothing extra. The pods use the nodes you already pay for.

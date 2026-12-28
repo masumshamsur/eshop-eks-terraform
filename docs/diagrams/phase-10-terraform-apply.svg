@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="860" viewBox="0 0 1500 860" font-family="Helvetica, Arial, sans-serif">
-<title>Phase 10 apply: the GitHub deploy role, 3 resources</title>
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="760" viewBox="0 0 1500 760" font-family="Helvetica, Arial, sans-serif">
+<title>Phase 10 apply: the GitHub role, 2 resources</title>
 <defs>
     <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#222"/></marker>
     <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f6fe0"/></marker>
@@ -22,97 +22,70 @@
     .or{stroke:#c25700;stroke-width:1.8;fill:none;stroke-dasharray:6 4}.sl{stroke:#6b7280;stroke-width:1.7;fill:none}.gn{stroke:#1f8a4c;stroke-width:2.4;fill:none}</style>
 
 </defs>
-<rect x="0" y="0" width="1500" height="860" rx="4" fill="#fff"/>
-<text x="750.0" y="50" font-size="28" font-weight="700" fill="#222" text-anchor="middle">Phase 10 apply: the GitHub deploy role, 3 resources</text>
-<text x="750.0" y="77" font-size="14" font-weight="400" fill="#222" text-anchor="middle">Arrows show what must exist first · Gray boxes were already there · The green box is your next step, with kubectl</text>
+<rect x="0" y="0" width="1500" height="760" rx="4" fill="#fff"/>
+<text x="750.0" y="50" font-size="28" font-weight="700" fill="#222" text-anchor="middle">Phase 10 apply: the GitHub role, 2 resources</text>
+<text x="750.0" y="77" font-size="14" font-weight="400" fill="#222" text-anchor="middle">Arrows show what must exist first · Gray boxes were already there</text>
 <rect x="50" y="126" width="230" height="28" rx="14" fill="#0f2138"/>
 <text x="165.0" y="145" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">already there</text>
 <rect x="440" y="126" width="230" height="28" rx="14" fill="#0f2138"/>
 <text x="555.0" y="145" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">1. first</text>
 <rect x="830" y="126" width="230" height="28" rx="14" fill="#0f2138"/>
-<text x="945.0" y="145" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">2. then</text>
-<rect x="1220" y="126" width="230" height="28" rx="14" fill="#0f2138"/>
-<text x="1335.0" y="145" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">3. last: kubectl apply</text>
+<text x="945.0" y="145" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">2. last</text>
 <path d="M280 208.0 C358.0 208.0 358.0 208.0 436 208.0" class="or" marker-end="url(#e)"/>
-<path d="M670 198.0 C748.0 198.0 748.0 251.2 826 251.2" class="sl" marker-end="url(#c)"/>
-<path d="M670 220.0 C748.0 220.0 748.0 416.79999999999995 826 416.79999999999995" class="sl" marker-end="url(#c)"/>
-<path d="M280 332.2 C509.32 332.2 596.6800000000001 267.2 826 267.2" class="or" marker-end="url(#e)"/>
-<path d="M280 446.4 C509.32 446.4 596.6800000000001 283.2 826 283.2" class="or" marker-end="url(#e)"/>
-<path d="M280 466.4 C509.32 466.4 596.6800000000001 440.79999999999995 826 440.79999999999995" class="or" marker-end="url(#e)"/>
+<path d="M670 208.0 C748.0 208.0 748.0 268.0 826 268.0" class="sl" marker-end="url(#c)"/>
+<path d="M280 343.0 C509.32 343.0 596.6800000000001 288.0 826 288.0" class="or" marker-end="url(#e)"/>
 <rect x="50" y="172" width="230" height="72" rx="6" fill="#f3f4f6" stroke="#6b7280" stroke-width="1.5" stroke-dasharray="5 4"/>
 <text x="62" y="195" font-size="14" font-weight="700" fill="#222" text-anchor="start">GitHub login</text>
 <rect x="214" y="180" width="58" height="18" rx="9" fill="#c25700"/>
 <text x="243" y="193" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">account</text>
 <text x="62" y="215" font-size="10" font-weight="400" fill="#333" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">aws_iam_openid_connect_provider</text>
 <text x="62" y="233" font-size="11.5" font-weight="400" fill="#555" text-anchor="start">AWS trusts tokens from GitHub</text>
-<rect x="50" y="296.2" width="230" height="72" rx="6" fill="#f3f4f6" stroke="#6b7280" stroke-width="1.5" stroke-dasharray="5 4"/>
-<text x="62" y="319.2" font-size="14" font-weight="700" fill="#222" text-anchor="start">Image repositories</text>
-<rect x="214" y="304.2" width="58" height="18" rx="9" fill="#c25700"/>
-<text x="243" y="317.2" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">Phase 5</text>
-<text x="62" y="339.2" font-size="10" font-weight="400" fill="#333" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">aws_ecr_repository</text>
-<text x="62" y="357.2" font-size="11.5" font-weight="400" fill="#555" text-anchor="start">.this · backend and frontend</text>
-<rect x="50" y="420.4" width="230" height="72" rx="6" fill="#f3f4f6" stroke="#6b7280" stroke-width="1.5" stroke-dasharray="5 4"/>
-<text x="62" y="443.4" font-size="14" font-weight="700" fill="#222" text-anchor="start">EKS cluster</text>
-<rect x="214" y="428.4" width="58" height="18" rx="9" fill="#c25700"/>
-<text x="243" y="441.4" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">Phase 2</text>
-<text x="62" y="463.4" font-size="10" font-weight="400" fill="#333" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">aws_eks_cluster</text>
-<text x="62" y="481.4" font-size="11.5" font-weight="400" fill="#555" text-anchor="start">.this</text>
+<rect x="50" y="307.0" width="230" height="72" rx="6" fill="#f3f4f6" stroke="#6b7280" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="62" y="330.0" font-size="14" font-weight="700" fill="#222" text-anchor="start">Image repositories</text>
+<rect x="214" y="315.0" width="58" height="18" rx="9" fill="#c25700"/>
+<text x="243" y="328.0" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">Phase 5</text>
+<text x="62" y="350.0" font-size="10" font-weight="400" fill="#333" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">aws_ecr_repository</text>
+<text x="62" y="368.0" font-size="11.5" font-weight="400" fill="#555" text-anchor="start">.this · backend and frontend</text>
 <rect x="440" y="172" width="230" height="72" rx="6" fill="#edf3fc" stroke="#2f6fe0" stroke-width="1.5"/>
 <text x="452" y="195" font-size="14" font-weight="700" fill="#222" text-anchor="start">Deploy role</text>
 <text x="452" y="215" font-size="10" font-weight="400" fill="#333" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">aws_iam_role</text>
 <text x="452" y="233" font-size="11.5" font-weight="400" fill="#555" text-anchor="start">.github_deploy · only your main branch</text>
-<rect x="830" y="227.2" width="230" height="72" rx="6" fill="#edf3fc" stroke="#2f6fe0" stroke-width="1.5"/>
-<text x="842" y="250.2" font-size="14" font-weight="700" fill="#222" text-anchor="start">Permission on role</text>
-<text x="842" y="270.2" font-size="10" font-weight="400" fill="#333" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">aws_iam_role_policy</text>
-<text x="842" y="288.2" font-size="11.5" font-weight="400" fill="#555" text-anchor="start">.github_deploy · what it may do</text>
-<rect x="830" y="392.79999999999995" width="230" height="72" rx="6" fill="#edf3fc" stroke="#2f6fe0" stroke-width="1.5"/>
-<text x="842" y="415.79999999999995" font-size="14" font-weight="700" fill="#222" text-anchor="start">Cluster access</text>
-<text x="842" y="435.79999999999995" font-size="10" font-weight="400" fill="#333" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">aws_eks_access_entry</text>
-<text x="842" y="453.79999999999995" font-size="11.5" font-weight="400" fill="#555" text-anchor="start">.github_deploy · group eshop-deployers</text>
-<rect x="1220" y="296.2" width="230" height="214" rx="6" fill="#eef6e7" stroke="#1f8a4c" stroke-width="1.6"/>
-<text x="1232" y="320.2" font-size="14" font-weight="700" fill="#1f8a4c" text-anchor="start">Rights in the cluster</text>
-<text x="1232" y="340.2" font-size="10" font-weight="400" fill="#333" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">kubernetes/rendered/</text>
-<text x="1232" y="354.2" font-size="10" font-weight="700" fill="#333" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">rbac-deployer.yaml</text>
-<path d="M1232 366.2 H1438" class="api"/>
-<text x="1232" y="386.2" font-size="12.5" font-weight="700" fill="#222" text-anchor="start">Role &quot;deployer&quot;</text>
-<text x="1232" y="403.2" font-size="11.5" font-weight="400" fill="#444" text-anchor="start">may update Deployments and</text>
-<text x="1232" y="418.2" font-size="11.5" font-weight="400" fill="#444" text-anchor="start">look at pods, only in eshop</text>
-<text x="1232" y="446.2" font-size="12.5" font-weight="700" fill="#222" text-anchor="start">RoleBinding &quot;deployer&quot;</text>
-<text x="1232" y="463.2" font-size="11.5" font-weight="400" fill="#444" text-anchor="start">gives that Role to the group</text>
-<text x="1232" y="478.2" font-size="11" font-weight="700" fill="#333" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">eshop-deployers</text>
-<text x="1232" y="499.2" font-size="11" font-weight="700" fill="#1f8a4c" text-anchor="start">Not made by Terraform</text>
-<path d="M1060 428.79999999999995 H1216" class="gn" marker-end="url(#f)"/>
-<text x="1140" y="404.79999999999995" font-size="11.5" font-weight="400" fill="#1f8a4c" text-anchor="middle">same group:</text>
-<text x="1140" y="418.79999999999995" font-size="10.5" font-weight="700" fill="#1f8a4c" text-anchor="middle" font-family="Menlo, Consolas, monospace" xml:space="preserve">eshop-deployers</text>
-<rect x="50" y="585" width="430" height="250" rx="6" fill="#0f2138"/>
-<text x="68" y="612" font-size="14" font-weight="700" fill="#fff" text-anchor="start">The command</text>
-<text x="68" y="639" font-size="11.5" font-weight="400" fill="#d8e3f0" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">terraform -chdir=terraform apply</text>
-<text x="68" y="658" font-size="11.5" font-weight="400" fill="#d8e3f0" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve"></text>
-<text x="68" y="677" font-size="11.5" font-weight="400" fill="#d8e3f0" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">Then, for the green box:</text>
-<text x="68" y="696" font-size="11.5" font-weight="400" fill="#d8e3f0" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">kubectl apply -f \</text>
-<text x="68" y="715" font-size="11.5" font-weight="400" fill="#d8e3f0" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">  kubernetes/rendered/rbac-deployer.yaml</text>
-<path d="M68 778 H108" stroke="#c3ccd8" stroke-width="2"/>
-<text x="118" y="783" font-size="11.5" font-weight="400" fill="#d8e3f0" text-anchor="start">made in this apply, and needed by the next box</text>
-<path d="M68 802 H108" stroke="#ffb070" stroke-width="2" stroke-dasharray="6 4"/>
-<text x="118" y="807" font-size="11.5" font-weight="400" fill="#d8e3f0" text-anchor="start">comes from an earlier apply (gray box)</text>
-<rect x="500" y="585" width="475" height="250" rx="6" fill="#fff" stroke="#9db7e8" stroke-width="1.5"/>
-<rect x="500" y="585" width="475" height="38" rx="6" fill="#e6eefb" stroke="#9db7e8" stroke-width="1.5"/>
-<text x="737.5" y="610" font-size="16" font-weight="700" fill="#2f6fe0" text-anchor="middle">Why this order?</text>
-<text x="516" y="647" font-size="13" font-weight="400" fill="#222" text-anchor="start">✓ The role comes first. The other two need it.</text>
-<text x="516" y="671" font-size="13" font-weight="400" fill="#222" text-anchor="start">✓ The permission names your repositories and</text>
-<text x="516" y="695" font-size="13" font-weight="400" fill="#222" text-anchor="start">  the cluster, so those must exist already.</text>
-<text x="516" y="719" font-size="13" font-weight="400" fill="#222" text-anchor="start">✓ Cluster access opens the door: the role may</text>
-<text x="516" y="743" font-size="13" font-weight="400" fill="#222" text-anchor="start">  log in, as a member of eshop-deployers.</text>
-<text x="516" y="767" font-size="13" font-weight="400" fill="#222" text-anchor="start">✓ The YAML file says what that group may do.</text>
-<text x="516" y="791" font-size="13" font-weight="400" fill="#222" text-anchor="start">  Without it, the role is in, but may do nothing.</text>
-<rect x="995" y="585" width="455" height="250" rx="6" fill="#fff" stroke="#f0b98a" stroke-width="1.5"/>
-<rect x="995" y="585" width="455" height="38" rx="6" fill="#fdf1e6" stroke="#f0b98a" stroke-width="1.5"/>
-<text x="1222.5" y="610" font-size="16" font-weight="700" fill="#c25700" text-anchor="middle">Links to the other applies</text>
-<text x="1011" y="647" font-size="13" font-weight="400" fill="#222" text-anchor="start">Needs from Phase 2:  the cluster</text>
-<text x="1011" y="671" font-size="13" font-weight="400" fill="#222" text-anchor="start">Needs from Phase 5:  the image repositories</text>
-<text x="1011" y="695" font-size="13" font-weight="400" fill="#222" text-anchor="start">Already in your account:  the GitHub login</text>
-<text x="1011" y="719" font-size="13" font-weight="400" fill="#222" text-anchor="start"></text>
-<text x="1011" y="743" font-size="13" font-weight="400" fill="#222" text-anchor="start">The YAML file needs:  namespace eshop (Phase 7)</text>
-<text x="1011" y="767" font-size="13" font-weight="400" fill="#222" text-anchor="start"></text>
-<text x="1011" y="791" font-size="13" font-weight="400" fill="#222" text-anchor="start">Used later by:  deploy.yml</text>
+<rect x="830" y="242.0" width="230" height="72" rx="6" fill="#edf3fc" stroke="#2f6fe0" stroke-width="1.5"/>
+<text x="842" y="265.0" font-size="14" font-weight="700" fill="#222" text-anchor="start">Permission on role</text>
+<text x="842" y="285.0" font-size="10" font-weight="400" fill="#333" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">aws_iam_role_policy</text>
+<text x="842" y="303.0" font-size="11.5" font-weight="400" fill="#555" text-anchor="start">.github_deploy · may push images</text>
+<rect x="1220" y="172" width="230" height="207" rx="6" fill="#fff" stroke="#6b7280" stroke-width="1.1" stroke-dasharray="4 3"/>
+<text x="1335" y="198" font-size="13" font-weight="700" fill="#222" text-anchor="middle">Not made by Terraform</text>
+<text x="1335" y="226" font-size="12.5" font-weight="400" fill="#444" text-anchor="middle">Argo CD. You install it with</text>
+<text x="1335" y="246" font-size="12.5" font-weight="400" fill="#444" text-anchor="middle">Helm, in the same phase.</text>
+<text x="1335" y="266" font-size="12.5" font-weight="400" fill="#444" text-anchor="middle"></text>
+<text x="1335" y="286" font-size="12.5" font-weight="400" fill="#444" text-anchor="middle">It does the deployment, so</text>
+<text x="1335" y="306" font-size="12.5" font-weight="400" fill="#444" text-anchor="middle">GitHub needs no access</text>
+<text x="1335" y="326" font-size="12.5" font-weight="400" fill="#444" text-anchor="middle">to the cluster.</text>
+<rect x="50" y="480" width="430" height="240" rx="6" fill="#0f2138"/>
+<text x="68" y="507" font-size="14" font-weight="700" fill="#fff" text-anchor="start">The command</text>
+<text x="68" y="534" font-size="11.5" font-weight="400" fill="#d8e3f0" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">terraform -chdir=terraform apply</text>
+<text x="68" y="553" font-size="11.5" font-weight="400" fill="#d8e3f0" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve"></text>
+<text x="68" y="572" font-size="11.5" font-weight="400" fill="#d8e3f0" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">Switched on in terraform.tfvars:</text>
+<text x="68" y="591" font-size="11.5" font-weight="400" fill="#d8e3f0" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">github_repo = &quot;owner/name&quot;</text>
+<path d="M68 663 H108" stroke="#c3ccd8" stroke-width="2"/>
+<text x="118" y="668" font-size="11.5" font-weight="400" fill="#d8e3f0" text-anchor="start">made in this apply, and needed by the next box</text>
+<path d="M68 687 H108" stroke="#ffb070" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="118" y="692" font-size="11.5" font-weight="400" fill="#d8e3f0" text-anchor="start">comes from an earlier apply (gray box)</text>
+<rect x="500" y="480" width="475" height="240" rx="6" fill="#fff" stroke="#9db7e8" stroke-width="1.5"/>
+<rect x="500" y="480" width="475" height="38" rx="6" fill="#e6eefb" stroke="#9db7e8" stroke-width="1.5"/>
+<text x="737.5" y="505" font-size="16" font-weight="700" fill="#2f6fe0" text-anchor="middle">Why this order?</text>
+<text x="516" y="542" font-size="13" font-weight="400" fill="#222" text-anchor="start">✓ The role comes first: the permission is</text>
+<text x="516" y="566" font-size="13" font-weight="400" fill="#222" text-anchor="start">  written on it.</text>
+<text x="516" y="590" font-size="13" font-weight="400" fill="#222" text-anchor="start">✓ The permission names your two repositories,</text>
+<text x="516" y="614" font-size="13" font-weight="400" fill="#222" text-anchor="start">  so those must exist already.</text>
+<text x="516" y="638" font-size="13" font-weight="400" fill="#222" text-anchor="start">✓ There is no arrow to the EKS cluster:</text>
+<text x="516" y="662" font-size="13" font-weight="400" fill="#222" text-anchor="start">  GitHub cannot reach it.</text>
+<rect x="995" y="480" width="455" height="240" rx="6" fill="#fff" stroke="#f0b98a" stroke-width="1.5"/>
+<rect x="995" y="480" width="455" height="38" rx="6" fill="#fdf1e6" stroke="#f0b98a" stroke-width="1.5"/>
+<text x="1222.5" y="505" font-size="16" font-weight="700" fill="#c25700" text-anchor="middle">Links to the other applies</text>
+<text x="1011" y="542" font-size="13" font-weight="400" fill="#222" text-anchor="start">Needs from Phase 5:  the image repositories</text>
+<text x="1011" y="566" font-size="13" font-weight="400" fill="#222" text-anchor="start">Already in your account:  the GitHub login</text>
+<text x="1011" y="590" font-size="13" font-weight="400" fill="#222" text-anchor="start"></text>
+<text x="1011" y="614" font-size="13" font-weight="400" fill="#222" text-anchor="start">Used later by:  deploy.yml, to push images</text>
 </svg>

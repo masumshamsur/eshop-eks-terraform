@@ -7,7 +7,11 @@ metadata:
 data:
   PORT: "3000"
   LOG_LEVEL: info
-  DB_HOST: DB_HOST_VALUE # filled in by scripts/render-k8s.sh
+  DB_HOST: {{ .Values.db.host | quote }}
   DB_PORT: "5432"
   DB_NAME: eshop
   DB_CA_PATH: /app/rds-ca.pem # in the image; turns on encryption to RDS
+  # Customer login (Phase 12). These are public: every browser sees them.
+  COGNITO_USER_POOL_ID: {{ .Values.cognito.userPoolId | quote }}
+  COGNITO_CLIENT_ID: {{ .Values.cognito.clientId | quote }}
+  COGNITO_DOMAIN: {{ .Values.cognito.domain | quote }}

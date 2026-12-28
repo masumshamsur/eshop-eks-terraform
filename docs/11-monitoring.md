@@ -13,6 +13,9 @@ The logs of all containers are in CloudWatch, there is one dashboard for all thr
 | Alarms | node CPU over 80%, node memory over 80%, more than 10 server errors in 5 minutes |
 | Dashboard `eshop` | load balancer, pods, nodes, database, latest errors |
 
+> [!NOTE]
+> The **CloudWatch agent pod** needs AWS keys to send metrics and logs to CloudWatch. It gets temporary ones for its own IAM role, `eshop-eks-cloudwatch-agent`, from the **Pod Identity Agent** ([Phase 2](02-eks-cluster.md)). No keys are stored in the cluster.
+
 ## 🛠 Build
 
 Phase 9 must be done: the alarm for server errors needs the load balancer. In `terraform/terraform.tfvars`:
@@ -54,6 +57,8 @@ fields @timestamp, log_processed.msg, log_processed.orderId, log_processed.total
 | sort @timestamp desc
 ```
 
+No results yet? You can place orders from [Phase 12](12-login.md). Until then, search for `log_processed.msg = "request completed"`.
+
 **Straight from Kubernetes,** without CloudWatch:
 
 ```bash
@@ -74,4 +79,4 @@ Events tell you what Kubernetes did: scheduled, pulled, started, killed. They di
 ## 💰 Cost
 Container Insights bills for the metrics and logs it collects, on top of the other costs. It is small for this lab, but check *Cost Explorer* after a day, and set `enable_monitoring = false` when you don't need it.
 
-**Next:** [Phase 12: Test and tear down](12-test-and-teardown.md)
+**Next:** [Phase 12: Customer login](12-login.md)

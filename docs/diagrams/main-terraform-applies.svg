@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1250" viewBox="0 0 1500 1250" font-family="Helvetica, Arial, sans-serif">
-<title>Six applies, one project: what each one needs</title>
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1265" viewBox="0 0 1500 1265" font-family="Helvetica, Arial, sans-serif">
+<title>Seven applies, one project: what each one needs</title>
 <defs>
     <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#222"/></marker>
     <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f6fe0"/></marker>
@@ -22,9 +22,9 @@
     .or{stroke:#c25700;stroke-width:1.8;fill:none;stroke-dasharray:6 4}.sl{stroke:#6b7280;stroke-width:1.7;fill:none}.gn{stroke:#1f8a4c;stroke-width:2.4;fill:none}</style>
 
 </defs>
-<rect x="0" y="0" width="1500" height="1250" rx="4" fill="#fff"/>
-<text x="750.0" y="50" font-size="28" font-weight="700" fill="#222" text-anchor="middle">Six applies, one project: what each one needs</text>
-<text x="750.0" y="77" font-size="14" font-weight="400" fill="#222" text-anchor="middle">23 + 17 + 4 + 7 + 3 + 13 = 67 resources · Orange arrows show what one apply takes from an earlier one</text>
+<rect x="0" y="0" width="1500" height="1265" rx="4" fill="#fff"/>
+<text x="750.0" y="50" font-size="28" font-weight="700" fill="#222" text-anchor="middle">Seven applies, one project: what each one needs</text>
+<text x="750.0" y="77" font-size="14" font-weight="400" fill="#222" text-anchor="middle">23 + 17 + 4 + 7 + 2 + 13 + 4 = 70 resources, plus 3 for the state bucket · Orange arrows show what one apply takes from an earlier one</text>
 <rect x="50" y="140" width="390" height="300" rx="8" fill="#edf3fc" stroke="#2f6fe0" stroke-width="1.6"/>
 <rect x="50" y="140" width="390" height="44" rx="8" fill="#2f6fe0"/>
 <text x="66" y="168" font-size="16" font-weight="700" fill="#fff" text-anchor="start">Phase 1: network</text>
@@ -78,13 +78,13 @@
 <rect x="1095" y="560" width="355" height="230" rx="8" fill="#edf3fc" stroke="#2f6fe0" stroke-width="1.6"/>
 <rect x="1095" y="560" width="355" height="44" rx="8" fill="#2f6fe0"/>
 <text x="1111" y="588" font-size="16" font-weight="700" fill="#fff" text-anchor="start">Phase 10: GitHub</text>
-<text x="1434" y="588" font-size="14" font-weight="700" fill="#fff" text-anchor="end">3 resources</text>
+<text x="1434" y="588" font-size="14" font-weight="700" fill="#fff" text-anchor="end">2 resources</text>
 <text x="1111" y="632" font-size="13" font-weight="400" fill="#222" text-anchor="start">1 IAM role for GitHub Actions</text>
-<text x="1111" y="654" font-size="13" font-weight="400" fill="#222" text-anchor="start">1 permission</text>
-<text x="1111" y="676" font-size="13" font-weight="400" fill="#222" text-anchor="start">1 cluster access entry</text>
+<text x="1111" y="654" font-size="13" font-weight="400" fill="#222" text-anchor="start">1 permission: push images</text>
+<text x="1111" y="676" font-size="13" font-weight="400" fill="#222" text-anchor="start"></text>
+<text x="1111" y="698" font-size="13" font-weight="400" fill="#222" text-anchor="start">No access to the cluster:</text>
+<text x="1111" y="720" font-size="13" font-weight="400" fill="#222" text-anchor="start">Argo CD deploys from the inside.</text>
 <text x="1111" y="776" font-size="11" font-weight="400" fill="#555" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">terraform -chdir=terraform apply</text>
-<path d="M1035 405 H1190 V556" class="or" marker-end="url(#e)"/>
-<text x="1180" y="480" font-size="12.5" font-weight="400" fill="#c25700" text-anchor="end">the cluster</text>
 <path d="M1330 370 V556" class="or" marker-end="url(#e)"/>
 <text x="1344" y="455" font-size="12.5" font-weight="400" fill="#c25700" text-anchor="start">the image</text>
 <text x="1344" y="473" font-size="12.5" font-weight="400" fill="#c25700" text-anchor="start">repositories</text>
@@ -108,8 +108,19 @@
 <text x="66" y="1029" font-size="12.5" font-weight="400" fill="#444" text-anchor="start">when you apply the Ingress. Terraform only looks</text>
 <text x="66" y="1048" font-size="12.5" font-weight="400" fill="#444" text-anchor="start">it up, for the error alarm.</text>
 <path d="M440 1010 H641" class="or" marker-end="url(#e)"/>
-<rect x="50" y="1130" width="1400" height="90" rx="6" fill="#e6eefb" stroke="#9db7e8" stroke-width="1.5"/>
-<text x="70" y="1157" font-size="15" font-weight="700" fill="#2f6fe0" text-anchor="start">Destroy goes backwards</text>
-<text x="70" y="1181" font-size="13" font-weight="400" fill="#222" text-anchor="start">terraform destroy follows the same arrows in reverse. Nothing is deleted while something else still needs it, so the VPC goes last.</text>
-<text x="70" y="1203" font-size="13" font-weight="400" fill="#222" text-anchor="start">The numbers in brackets are how many -target options you used. Phases 6, 10 and 11 need none, because the rest already exists.</text>
+<rect x="1095" y="870" width="355" height="230" rx="8" fill="#edf3fc" stroke="#2f6fe0" stroke-width="1.6"/>
+<rect x="1095" y="870" width="355" height="44" rx="8" fill="#2f6fe0"/>
+<text x="1111" y="898" font-size="16" font-weight="700" fill="#fff" text-anchor="start">Phase 12: login</text>
+<text x="1434" y="898" font-size="14" font-weight="700" fill="#fff" text-anchor="end">4 resources</text>
+<text x="1111" y="942" font-size="13" font-weight="400" fill="#222" text-anchor="start">1 CloudFront address (HTTPS)</text>
+<text x="1111" y="964" font-size="13" font-weight="400" fill="#222" text-anchor="start">1 Cognito user pool</text>
+<text x="1111" y="986" font-size="13" font-weight="400" fill="#222" text-anchor="start">1 app client</text>
+<text x="1111" y="1008" font-size="13" font-weight="400" fill="#222" text-anchor="start">1 login page address</text>
+<text x="1111" y="1086" font-size="11" font-weight="400" fill="#555" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">terraform -chdir=terraform apply</text>
+<path d="M245 1060 V1122 H1272 V1104" class="or" marker-end="url(#e)"/>
+<text x="750" y="1116" font-size="12.5" font-weight="400" fill="#c25700" text-anchor="middle">the address of the load balancer</text>
+<rect x="50" y="1145" width="1400" height="90" rx="6" fill="#e6eefb" stroke="#9db7e8" stroke-width="1.5"/>
+<text x="70" y="1172" font-size="15" font-weight="700" fill="#2f6fe0" text-anchor="start">Destroy goes backwards</text>
+<text x="70" y="1196" font-size="13" font-weight="400" fill="#222" text-anchor="start">terraform destroy follows the same arrows in reverse. Nothing is deleted while something else still needs it, so the VPC goes last.</text>
+<text x="70" y="1218" font-size="13" font-weight="400" fill="#222" text-anchor="start">The numbers in brackets are how many -target options you used. Phases 6, 10, 11 and 12 need none, because the rest already exists.</text>
 </svg>

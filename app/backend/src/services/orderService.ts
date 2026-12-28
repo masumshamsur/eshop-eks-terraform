@@ -72,7 +72,7 @@ export function buildOrderLines(items: NewOrder['items'], products: ProductRow[]
   return { lines, totalCents };
 }
 
-export async function createOrder(input: NewOrder): Promise<Order> {
+export async function createOrder(userId: string, input: NewOrder): Promise<Order> {
   return withTransaction(async (client) => {
     const ids = input.items.map((item) => item.productId);
 
@@ -86,9 +86,9 @@ export async function createOrder(input: NewOrder): Promise<Order> {
 
     const { customer } = input;
     const { rows } = await client.query<{ id: string; created_at: Date }>(
-      `INSERT INTO orders (customer_name, customer_email, shipping_address, total_cents)
-       VALUES ($1, $2, $3, $4) RETURNING id, created_at`,
-      [customer.name, customer.email, customer.address, totalCents],
+      `INSERT INTO orders (user_id, customer_name, customer_email, shipping_address, total_cents)
+       VALUES ($1, $2, $3, $4, $5) RETURNING id, created_at`,
+      [userId, customer.name, customer.email, customer.address, totalCents],
     );
     const order = rows[0]!;
 
@@ -104,13 +104,28 @@ export async function createOrder(input: NewOrder): Promise<Order> {
   });
 }
 
-// Anyone with the order's link can open it (there is no login in this project), so the
-// email and the address are NOT part of the answer.
-export async function findOrder(id: string): Promise<Order | undefined> {
+export interface OrderSummary {
+  id: string;
+  totalCents: number;
+  createdAt: Date;
+}
+
+// "My orders": the newest 50 of this customer.
+export async function listOrders(userId: string): Promise<OrderSummary[]> {
+  const { rows } = await getPool().query<OrderSummary>(
+    `SELECT id, total_cents AS "totalCents", created_at AS "createdAt"
+     FROM orders WHERE user_id = $1 ORDER BY created_at DESC LIMIT 50`,
+    [userId],
+  );
+  return rows;
+}
+
+// Looks for the order AND its owner, so a customer can only open their own orders.
+export async function findOrder(userId: string, id: string): Promise<Order | undefined> {
   const { rows } = await getPool().query<Omit<Order, 'items'>>(
     `SELECT id, customer_name AS "customerName", total_cents AS "totalCents", created_at AS "createdAt"
-     FROM orders WHERE id = $1`,
-    [id],
+     FROM orders WHERE id = $1 AND user_id = $2`,
+    [id, userId],
   );
   if (!rows[0]) return undefined;
 
