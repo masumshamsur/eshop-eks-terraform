@@ -13,6 +13,9 @@ The logs of all containers are in CloudWatch, there is one dashboard for all thr
 | Alarms | node CPU over 80%, node memory over 80%, more than 10 server errors in 5 minutes |
 | Dashboard `eshop` | load balancer, pods, nodes, database, latest errors |
 
+> [!NOTE]
+> The **CloudWatch agent pod** needs AWS keys to send metrics and logs to CloudWatch. It gets temporary ones for its own IAM role, `eshop-eks-cloudwatch-agent`, from the **Pod Identity Agent** ([Phase 2](02-eks-cluster.md)). No keys are stored in the cluster.
+
 ## 🛠 Build
 
 Phase 9 must be done: the alarm for server errors needs the load balancer. In `terraform/terraform.tfvars`:

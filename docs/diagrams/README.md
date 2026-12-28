@@ -10,6 +10,7 @@ The name starts with the phase the diagram belongs to: `phase-<number>-<topic>`.
 | 1 | [phase-01-terraform-apply](phase-01-terraform-apply.svg) | The 23 network resources and their order | [Phase 1](../01-network.md) |
 | 2 | [phase-02-eks-cluster](phase-02-eks-cluster.svg) | Control plane, nodes, add-ons | [Phase 2](../02-eks-cluster.md) |
 | 2 | [phase-02-iam-roles](phase-02-iam-roles.svg) | Who may do what (`iam.tf`) | [Phase 2](../02-eks-cluster.md) |
+| 2 | [phase-02-pod-identity](phase-02-pod-identity.svg) | How a pod gets the keys of its IAM role | [Phase 2](../02-eks-cluster.md) |
 | 2 | [phase-02-terraform-apply](phase-02-terraform-apply.svg) | The 17 cluster resources and their order | [Phase 2](../02-eks-cluster.md) |
 | 5 | [phase-05-terraform-apply](phase-05-terraform-apply.svg) | The 4 image registry resources and their order | [Phase 5](../05-ecr.md) |
 | 6 | [phase-06-security-groups](phase-06-security-groups.svg) | Who may connect to whom (`security-groups.tf`) | [Phase 6](../06-rds-secrets.md) |

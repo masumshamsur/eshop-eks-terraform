@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="985" viewBox="0 0 1500 985" font-family="Helvetica, Arial, sans-serif">
+<title>Phase 2: The Pod Identity Agent</title>
+<defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#222"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f6fe0"/></marker>
+    <marker id="c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/></marker>
+    <marker id="d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#a21caf"/></marker>
+    <marker id="e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c25700"/></marker>
+    <marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f8a4c"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dd344c"/></marker>
+    <style>
+      .t{font-size:13px;fill:#222}
+      .tb{font-size:14px;font-weight:700;fill:#222}
+      .lbl{font-size:13px;font-weight:600;fill:#222;text-anchor:middle}
+      .sm{font-size:12px;fill:#444}
+      .mono{font-family:Menlo,Consolas,monospace;font-size:12px;fill:#333}
+      .flow{stroke:#222;stroke-width:1.8;fill:none}
+      .cicd{stroke:#2f6fe0;stroke-width:1.8;fill:none;stroke-dasharray:6 4}
+      .api{stroke:#6b7280;stroke-width:1.6;fill:none;stroke-dasharray:4 3}
+      .s3gw{stroke:#1f8a4c;stroke-width:1.8;fill:none;stroke-dasharray:4 3}
+      .repl{stroke:#a21caf;stroke-width:1.8;fill:none;stroke-dasharray:5 3}
+    .or{stroke:#c25700;stroke-width:1.8;fill:none;stroke-dasharray:6 4}.gn{stroke:#1f8a4c;stroke-width:2.4;fill:none}</style>
+<symbol id="i-alb" viewBox="0 0 48 48"><path fill="#8c4fff" fill-rule="evenodd" d="M33.69 34.375h2.345V32H33.69zm-6.939 0h2.375V32h-2.375zm-7.875 0h2.375V32h-2.375zm-6.91 0h2.285V32h-2.285zm6.035-17.5h12V11h-12zM37.035 30h-1.534v-3.375a1 1 0 0 0-1-1h-2.5V22.25a1 1 0 0 0-1-1h-6v-2.375h6a1 1 0 0 0 1-1V10a1 1 0 0 0-1-1h-14a1 1 0 0 0-1 1v7.875a1 1 0 0 0 1 1h6v2.375h-6a1 1 0 0 0-1 1v3.375h-2.5a1 1 0 0 0-1 1V30h-1.536a1 1 0 0 0-1 1v4.375a1 1 0 0 0 1 1h4.286a1 1 0 0 0 1-1V31a1 1 0 0 0-1-1h-.75v-2.375h4.125V30h-.75a1 1 0 0 0-1 1v4.375a1 1 0 0 0 1 1h4.375a1 1 0 0 0 1-1V31a1 1 0 0 0-1-1h-1.625v-3.375a1 1 0 0 0-1-1h-1.625V23.25h12v2.375h-1.625a1 1 0 0 0-1 1V30h-1.625a1 1 0 0 0-1 1v4.375a1 1 0 0 0 1 1h4.375a1 1 0 0 0 1-1V31a1 1 0 0 0-1-1h-.75v-2.375h4.125V30h-.811a1 1 0 0 0-1 1v4.375a1 1 0 0 0 1 1h4.345a1 1 0 0 0 1-1V31a1 1 0 0 0-1-1M24.001 44C12.972 44 4 35.028 4 24S12.972 4 24.001 4c11.028 0 20 8.972 20 20s-8.972 20-20 20m0-42C11.869 2 2 11.869 2 24s9.869 22 22.001 22c12.13 0 22-9.869 22-22s-9.87-22-22-22"/></symbol>
+<symbol id="i-awscloud" viewBox="0 0 40 40"><g fill="none" fill-rule="evenodd"><path fill="#242f3e" d="M0 0h40v40H0z"/><path fill="#fff" d="M32.698 23.9c.361.47-.4 2.4-.74 3.264-.105.262.117.365.35.168 1.512-1.284 1.904-3.975 1.593-4.363-.307-.386-2.95-.717-4.563.432-.249.177-.206.42.07.389.907-.112 2.93-.357 3.29.11m-.842 2.01c.518-.378.074-.941-.454-.72-3.513 1.464-7.327 2.173-10.8 2.173-5.143 0-10.127-1.39-14.156-3.695-.352-.202-.613.155-.319.414 3.733 3.316 8.67 5.309 14.147 5.309 3.91 0 8.451-1.208 11.582-3.481m-2.144-5.215a6.6 6.6 0 0 1-1.459-.161q-.714-.163-1.093-.373-.233-.128-.29-.258a.7.7 0 0 1-.059-.26v-.47q0-.29.216-.292.083.002.173.033.091.034.241.098.48.21 1.044.324.564.113 1.126.113.895 0 1.384-.308a.97.97 0 0 0 .49-.873.88.88 0 0 0-.258-.65q-.256-.258-.952-.484l-1.375-.421q-1.045-.325-1.517-.938a2.17 2.17 0 0 1-.472-1.347q0-.581.258-1.027.255-.445.676-.761.427-.314.99-.478A4.3 4.3 0 0 1 30.025 12q.315 0 .64.04a6.3 6.3 0 0 1 1.15.252q.248.082.4.162a.9.9 0 0 1 .28.227.5.5 0 0 1 .083.308v.436q0 .291-.217.29-.114.002-.364-.111c-.54-.24-1.15-.356-1.82-.356q-.815 0-1.262.258-.448.26-.448.827 0 .388.283.655.281.267 1.044.51l1.342.423q1.028.322 1.466.888.441.568.441 1.295 0 .6-.25 1.078-.248.477-.689.817a3.1 3.1 0 0 1-1.05.518q-.615.179-1.343.178m-12.165-.244q-.248.002-.365-.087-.117-.09-.199-.365l-2.222-7.157a1.8 1.8 0 0 1-.082-.371q0-.227.233-.227h.927q.265 0 .374.09.106.086.19.364l1.59 6.12 1.477-6.12q.066-.278.181-.364.116-.09.38-.09h.765q.263 0 .38.09.116.086.182.364l1.493 6.2 1.64-6.2q.082-.278.19-.364.109-.09.373-.09h.878q.233 0 .233.227a1 1 0 0 1-.016.144 2 2 0 0 1-.068.227l-2.286 7.157q-.083.275-.2.365-.116.088-.364.087h-.813q-.264.001-.38-.094-.116-.099-.182-.373l-1.476-5.96-1.457 5.96q-.067.274-.183.373-.116.095-.38.094zM9.94 19.449q.465 0 .98-.17.513-.17.893-.592.232-.259.324-.591.09-.33.09-.801v-.388a8 8 0 0 0-1.757-.211q-.945 0-1.408.373-.464.37-.465 1.07 0 .645.35.978.347.332.993.332m3.846-1.408q0 .517.107.825.11.31.307.664a.4.4 0 0 1 .066.209q0 .148-.182.276l-.597.39a.5.5 0 0 1-.248.08.4.4 0 0 1-.282-.128 2 2 0 0 1-.339-.43 6 6 0 0 1-.29-.544q-1.112 1.28-2.785 1.28-1.194.001-1.89-.664-.696-.664-.696-1.78 0-1.182.863-1.903.86-.72 2.32-.721.48 0 1.002.073t1.084.203v-.68q.001-1.052-.446-1.482-.446-.428-1.54-.428a4.5 4.5 0 0 0-1.02.12 7.5 7.5 0 0 0-1.02.315 3 3 0 0 1-.33.122.7.7 0 0 1-.15.024q-.199.001-.2-.292v-.452q.001-.228.068-.323.066-.099.265-.195a6 6 0 0 1 1.192-.421 6 6 0 0 1 1.476-.18c1.126 0 1.952.254 2.477.754q.787.753.788 2.275z"/></g></symbol>
+<symbol id="i-eks" viewBox="0 0 48 48"><rect width="48" height="48" rx="4" fill="#ED7100"/><g fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="M24 8l13.9 8v16L24 40l-13.9-8V16z"/><path d="M19.5 16.5v15M19.5 24.5l8.5-8M22.5 21.8l6 9.7"/></g></symbol>
+<symbol id="i-pod" viewBox="0 0 48 48"><rect width="48" height="48" rx="4" fill="#326CE5"/><g fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"><path d="M24 10l12 6v14l-12 6-12-6V16z"/><path d="M12 16l12 6 12-6M24 22v14"/></g></symbol>
+</defs>
+<rect x="0" y="0" width="1500" height="985" rx="4" fill="#fff"/>
+<text x="750.0" y="50" font-size="28" font-weight="700" fill="#222" text-anchor="middle">Phase 2: The Pod Identity Agent</text>
+<text x="750.0" y="77" font-size="14" font-weight="400" fill="#222" text-anchor="middle">It gives a pod (Load Balancer Controller, External Secrets Operator, CloudWatch agent) temporary AWS keys for its own IAM role</text>
+<rect x="30" y="105" width="800" height="450" rx="6" fill="none" stroke="#c25700" stroke-width="1.6"/>
+<use href="#i-eks" x="41.0" y="117" width="30" height="30"/>
+<text x="82" y="137" font-size="15" font-weight="700" fill="#c25700" text-anchor="start">Worker node (every node has its own agent)</text>
+<rect x="55" y="165" width="330" height="365" rx="6" fill="#edf3fc" stroke="#2f6fe0" stroke-width="1.4"/>
+<text x="71" y="190" font-size="14.5" font-weight="700" fill="#2f6fe0" text-anchor="start">A pod that needs AWS</text>
+<text x="71" y="209" font-size="12" font-weight="400" fill="#444" text-anchor="start">for example the Load Balancer Controller</text>
+<use href="#i-pod" x="193.0" y="228" width="54" height="54"/>
+<text x="220" y="303" font-size="12.5" font-weight="700" fill="#222" text-anchor="middle" font-family="Menlo, Consolas, monospace" xml:space="preserve">aws-load-balancer-controller</text>
+<rect x="75" y="325" width="290" height="84" rx="4" fill="#fff" stroke="#9db7e8" stroke-width="1.2"/>
+<text x="90" y="347" font-size="12" font-weight="700" fill="#222" text-anchor="start">EKS puts these in when the pod starts</text>
+<text x="90" y="370" font-size="12.5" font-weight="400" fill="#222" text-anchor="start">• a token: &quot;I am this ServiceAccount&quot;</text>
+<text x="90" y="392" font-size="12.5" font-weight="400" fill="#222" text-anchor="start">• the address of the agent</text>
+<circle cx="75" cy="325" r="12" fill="#2f6fe0"/>
+<text x="75" y="329.5" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">1</text>
+<text x="220" y="440" font-size="12.5" font-weight="400" fill="#222" text-anchor="middle">The AWS SDK in the program</text>
+<text x="220" y="459" font-size="12.5" font-weight="400" fill="#222" text-anchor="middle">finds both by itself.</text>
+<text x="220" y="496" font-size="12.5" font-weight="700" fill="#1f8a4c" text-anchor="middle">No access key in the YAML file.</text>
+<rect x="530" y="165" width="275" height="365" rx="6" fill="#eef6e7" stroke="#1f8a4c" stroke-width="1.8"/>
+<text x="667" y="190" font-size="15" font-weight="700" fill="#1f8a4c" text-anchor="middle">Pod Identity Agent</text>
+<text x="667" y="209" font-size="12" font-weight="400" fill="#444" text-anchor="middle">namespace kube-system</text>
+<use href="#i-pod" x="640.0" y="228" width="54" height="54"/>
+<text x="667" y="303" font-size="12.5" font-weight="700" fill="#222" text-anchor="middle" font-family="Menlo, Consolas, monospace" xml:space="preserve">eks-pod-identity-agent</text>
+<rect x="550" y="325" width="235" height="84" rx="4" fill="#fff" stroke="#b8d9a0" stroke-width="1.2"/>
+<text x="667" y="350" font-size="13" font-weight="700" fill="#222" text-anchor="middle">DaemonSet</text>
+<text x="667" y="371" font-size="12.5" font-weight="400" fill="#222" text-anchor="middle">= exactly one on every node</text>
+<text x="667" y="392" font-size="12.5" font-weight="400" fill="#222" text-anchor="middle">2 nodes → 2 agents</text>
+<text x="667" y="440" font-size="12.5" font-weight="400" fill="#222" text-anchor="middle">Pods ask the agent</text>
+<text x="667" y="459" font-size="12.5" font-weight="400" fill="#222" text-anchor="middle">on their own node.</text>
+<path d="M385 262 H526" class="flow" marker-end="url(#a)"/>
+<text x="455" y="240" font-size="12.5" font-weight="700" fill="#222" text-anchor="middle">token</text>
+<circle cx="455" cy="262" r="12" fill="#2f6fe0"/>
+<text x="455" y="266.5" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">2</text>
+<path d="M530 480 H389" class="gn" marker-end="url(#f)"/>
+<text x="457" y="458" font-size="12.5" font-weight="700" fill="#1f8a4c" text-anchor="middle">temporary keys</text>
+<circle cx="457" cy="480" r="12" fill="#1f8a4c"/>
+<text x="457" y="484.5" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">5</text>
+<rect x="990" y="105" width="480" height="450" rx="4" fill="none" stroke="#232f3e" stroke-width="1.5"/>
+<use href="#i-awscloud" x="990.0" y="105" width="40" height="40"/>
+<text x="1040" y="130" font-size="14.5" font-weight="700" fill="#222" text-anchor="start">AWS, outside your cluster</text>
+<rect x="1015" y="165" width="430" height="205" rx="6" fill="#fdf1e6" stroke="#ed7100" stroke-width="1.4"/>
+<text x="1031" y="190" font-size="15" font-weight="700" fill="#c25700" text-anchor="start">EKS Auth service</text>
+<text x="1031" y="211" font-size="12.5" font-weight="400" fill="#222" text-anchor="start">Which role belongs to this ServiceAccount?</text>
+<rect x="1031" y="225" width="398" height="82" rx="4" fill="#fff" stroke="#f3c08d" stroke-width="1.2"/>
+<text x="1045" y="246" font-size="12" font-weight="700" fill="#222" text-anchor="start">Pod Identity association (made by Terraform)</text>
+<text x="1045" y="268" font-size="12" font-weight="400" fill="#222" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">kube-system / aws-load-balancer-controller</text>
+<text x="1045" y="291" font-size="12" font-weight="700" fill="#222" text-anchor="start" font-family="Menlo, Consolas, monospace" xml:space="preserve">→ role eshop-eks-lb-controller</text>
+<text x="1031" y="333" font-size="12.5" font-weight="400" fill="#222" text-anchor="start">Match? It gives keys of that role, valid for hours.</text>
+<text x="1031" y="354" font-size="12.5" font-weight="700" fill="#c0273d" text-anchor="start">No match? No keys.</text>
+<path d="M805 262 H1011" class="flow" marker-end="url(#a)"/>
+<text x="908" y="240" font-size="12.5" font-weight="700" fill="#222" text-anchor="middle">token</text>
+<circle cx="908" cy="262" r="12" fill="#2f6fe0"/>
+<text x="908" y="266.5" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">3</text>
+<path d="M1015 340 H809" class="gn" marker-end="url(#f)"/>
+<text x="908" y="318" font-size="12.5" font-weight="700" fill="#1f8a4c" text-anchor="middle">temporary keys</text>
+<circle cx="908" cy="340" r="12" fill="#1f8a4c"/>
+<text x="908" y="344.5" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">4</text>
+<rect x="1015" y="430" width="430" height="100" rx="4" fill="#fff" stroke="#232f3e" stroke-width="1.2"/>
+<use href="#i-alb" x="1028.0" y="448" width="56" height="56"/>
+<text x="1100" y="472" font-size="14.5" font-weight="700" fill="#222" text-anchor="start">AWS does the work</text>
+<text x="1100" y="494" font-size="12.5" font-weight="400" fill="#222" text-anchor="start">&quot;Create a load balancer&quot;: the role allows it</text>
+<path d="M220 530 V585 H1230 V534" class="flow" marker-end="url(#a)"/>
+<circle cx="725" cy="585" r="12" fill="#2f6fe0"/>
+<text x="725" y="589.5" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">6</text>
+<text x="745" y="577" font-size="12.5" font-weight="700" fill="#222" text-anchor="start">the pod calls AWS itself, with the keys</text>
+<rect x="30" y="625" width="470" height="335" rx="6" fill="#fff" stroke="#9db7e8" stroke-width="1.5"/>
+<rect x="30" y="625" width="470" height="38" rx="6" fill="#e6eefb" stroke="#9db7e8" stroke-width="1.5"/>
+<text x="265.0" y="650" font-size="16" font-weight="700" fill="#2f6fe0" text-anchor="middle">Four questions</text>
+<text x="50" y="691" font-size="13.5" font-weight="700" fill="#222" text-anchor="start">Is it external software?</text>
+<text x="50" y="711" font-size="12.5" font-weight="400" fill="#333" text-anchor="start">Yes: made by AWS, not part of Kubernetes.</text>
+<text x="50" y="729" font-size="12.5" font-weight="400" fill="#333" text-anchor="start"></text>
+<text x="50" y="759" font-size="13.5" font-weight="700" fill="#222" text-anchor="start">How is it installed?</text>
+<text x="50" y="779" font-size="12.5" font-weight="400" fill="#333" text-anchor="start">As an EKS add-on, by Terraform (eks.tf), in Phase 2.</text>
+<text x="50" y="797" font-size="12.5" font-weight="400" fill="#333" text-anchor="start">You never run helm or kubectl for it.</text>
+<text x="50" y="827" font-size="13.5" font-weight="700" fill="#222" text-anchor="start">Where is it?</text>
+<text x="50" y="847" font-size="12.5" font-weight="400" fill="#333" text-anchor="start">On every worker node, in kube-system.</text>
+<text x="50" y="865" font-size="12.5" font-weight="400" fill="#333" text-anchor="start">The nodes are in your private app subnets.</text>
+<text x="50" y="895" font-size="13.5" font-weight="700" fill="#222" text-anchor="start">What does it do?</text>
+<text x="50" y="915" font-size="12.5" font-weight="400" fill="#333" text-anchor="start">Swaps a token for temporary AWS keys,</text>
+<text x="50" y="933" font-size="12.5" font-weight="400" fill="#333" text-anchor="start">and gets new ones before they expire.</text>
+<rect x="515" y="625" width="500" height="335" rx="6" fill="#fff" stroke="#b8d9a0" stroke-width="1.5"/>
+<rect x="515" y="625" width="500" height="38" rx="6" fill="#eef6e7" stroke="#b8d9a0" stroke-width="1.5"/>
+<text x="765" y="650" font-size="16" font-weight="700" fill="#1f8a4c" text-anchor="middle">Who uses it in eShop?</text>
+<text x="533" y="697" font-size="13.5" font-weight="700" fill="#222" text-anchor="start">Load Balancer Controller</text>
+<text x="533" y="717" font-size="12.5" font-weight="400" fill="#444" text-anchor="start">creates the ALB</text>
+<text x="997" y="697" font-size="12.5" font-weight="700" fill="#1f8a4c" text-anchor="end">Phase 8</text>
+<path d="M533 729 H997" class="api"/>
+<text x="533" y="753" font-size="13.5" font-weight="700" fill="#222" text-anchor="start">External Secrets Operator</text>
+<text x="533" y="773" font-size="12.5" font-weight="400" fill="#444" text-anchor="start">reads the database password</text>
+<text x="997" y="753" font-size="12.5" font-weight="700" fill="#1f8a4c" text-anchor="end">Phase 6</text>
+<path d="M533 785 H997" class="api"/>
+<text x="533" y="809" font-size="13.5" font-weight="700" fill="#222" text-anchor="start">CloudWatch agent</text>
+<text x="533" y="829" font-size="12.5" font-weight="400" fill="#444" text-anchor="start">sends logs and metrics</text>
+<text x="997" y="809" font-size="12.5" font-weight="700" fill="#1f8a4c" text-anchor="end">Phase 11</text>
+<path d="M533 841 H997" class="api"/>
+<text x="533" y="877" font-size="13.5" font-weight="700" fill="#222" text-anchor="start">Frontend and backend do not use it.</text>
+<text x="533" y="898" font-size="12.5" font-weight="400" fill="#444" text-anchor="start">They never call AWS with an IAM role. The backend</text>
+<text x="533" y="917" font-size="12.5" font-weight="400" fill="#444" text-anchor="start">gets its password from a Kubernetes Secret.</text>
+<rect x="1030" y="625" width="440" height="335" rx="6" fill="#fff" stroke="#cbb3ee" stroke-width="1.5"/>
+<rect x="1030" y="625" width="440" height="38" rx="6" fill="#f1eafc" stroke="#cbb3ee" stroke-width="1.5"/>
+<text x="1250.0" y="650" font-size="16" font-weight="700" fill="#7b2fbe" text-anchor="middle">Without the agent</text>
+<text x="1046" y="687" font-size="13" font-weight="400" fill="#222" text-anchor="start">✕ These three pods get no role of their own.</text>
+<text x="1046" y="716" font-size="13" font-weight="400" fill="#222" text-anchor="start">✕ You could put all permissions on the node</text>
+<text x="1046" y="745" font-size="13" font-weight="400" fill="#222" text-anchor="start">  role, but then every pod on it has them.</text>
+<text x="1046" y="774" font-size="13" font-weight="400" fill="#222" text-anchor="start">✕ Or store access keys in the cluster. They</text>
+<text x="1046" y="803" font-size="13" font-weight="400" fill="#222" text-anchor="start">  do not expire, so a thief could keep</text>
+<text x="1046" y="832" font-size="13" font-weight="400" fill="#222" text-anchor="start">  using them.</text>
+<text x="1046" y="861" font-size="13" font-weight="400" fill="#222" text-anchor="start"></text>
+<text x="1046" y="890" font-size="13" font-weight="400" fill="#222" text-anchor="start">Remember: right pod, right role,</text>
+<text x="1046" y="919" font-size="13" font-weight="400" fill="#222" text-anchor="start">only for a short time.</text>
+</svg>

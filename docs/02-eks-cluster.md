@@ -77,7 +77,14 @@ Kubernetes knows you by your AWS name. There is no Kubernetes password: every co
 | `eshop-eks-node` | the nodes | join the cluster, pull images |
 | `eshop-eks-lb-controller` | only the controller's pods (Phase 8) | create load balancers |
 
-The last one uses **EKS Pod Identity**: "pods with ServiceAccount X in namespace Y get role Z". So only those pods may create load balancers, not every pod on the node.
+The last one uses **EKS Pod Identity**: "pods with ServiceAccount X in namespace Y get role Z". So only those pods may create load balancers, not every pod on the node. The add-on `eks-pod-identity-agent` hands them the keys.
+
+> [!IMPORTANT]
+> The Pod Identity Agent gives a pod (**Load Balancer Controller pod, External Secrets Operator pod and CloudWatch agent pod**) temporary AWS keys for its own IAM role, so you never store keys in the cluster.
+>
+> The **frontend and backend pods get no keys**. They never call AWS with an IAM role.
+
+![Pod Identity Agent: from a token to temporary AWS keys](diagrams/phase-02-pod-identity.svg)
 
 ## 🧠 Check yourself
 1. Which part of the cluster does AWS run, and which part do you run?

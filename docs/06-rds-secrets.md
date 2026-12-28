@@ -14,6 +14,11 @@ RDS ──creates──> Secrets Manager ──> External Secrets Operator ─�
 
 Nobody types the password, and it is not in Terraform, Git or the YAML files. RDS changes it every 7 days. The operator copies the new one within 5 minutes, and the backend restarts itself when the old one stops working.
 
+> [!NOTE]
+> The **External Secrets Operator pod** needs AWS keys to read the password from Secrets Manager. It gets temporary ones for its own IAM role, `eshop-eks-external-secrets`, from the **Pod Identity Agent** ([Phase 2](02-eks-cluster.md)). No keys are stored in the cluster.
+>
+> The backend pod gets no AWS keys, only the database user and password.
+
 ## Who may connect to the database
 
 ![Security groups: who may connect to whom](diagrams/phase-06-security-groups.svg)
