@@ -11,20 +11,21 @@ I built this project to learn how the pieces of a cloud platform fit together. I
 | Version | What |
 |---|---|
 | [**v1.0**](https://github.com/masumshamsur/eshop-eks-terraform/tree/v1.0) | Terraform, EKS, Helm, RDS, GitHub Actions with OIDC, CloudWatch. Deployed and tested on AWS |
-| **Version 2** (this code) | adds GitOps with Argo CD, customer login with Amazon Cognito, HTTPS with CloudFront, and Terraform state in S3. Tested locally, not yet deployed to AWS |
+| **Version 2** (this code) | adds GitOps with Argo CD, customer login with Amazon Cognito, HTTPS with CloudFront, and Terraform state in S3. Deployed and tested on AWS |
 
 ## Results
 
-Measured with version 1 on AWS:
+Measured on AWS:
 
 | What | Result |
 |---|---|
-| **Infrastructure as code** | 67 AWS resources created, and removed again, with Terraform |
-| **Automatic deployment** | under 3 minutes from `git push` to the new version on EKS, all checks included |
-| **Self-healing** | I deleted a running backend pod under traffic: every request in the test still returned `200` |
-| **Safe releases** | I released a broken image: the old pods kept running, and one command rolled it back |
+| **Infrastructure as code** | 70 AWS resources, all created with Terraform. The state is in S3, with locking |
+| **Automatic deployment** | about 2 minutes from `git push` until Argo CD updated the cluster, all checks included |
+| **Self-healing** | I scaled a Deployment by hand: Argo CD changed it back within seconds. I also deleted a running backend pod under traffic, and every request still returned `200` |
+| **Safe releases** | I released an image that does not exist: the old pods kept running, and one `git revert` rolled it back |
+| **Protected orders** | without a login, or with a false token, the API answers `401` |
 | **Image security** | known problems found by the ECR scan: 55 before, 0 after updating the base images |
-| **No stored AWS keys** | GitHub logs in with short-lived OIDC credentials |
+| **No stored AWS keys** | GitHub logs in with short-lived OIDC credentials, and has no access to the cluster |
 
 ## Architecture
 
@@ -34,19 +35,21 @@ Measured with version 1 on AWS:
 
 ## Screenshots
 
-From version 1.
+**GitOps:** Argo CD shows everything it manages, after a release made by GitHub Actions. [How to read it](docs/10-cicd.md#how-to-read-the-argo-cd-tree).
 
-**Automatic deployment:** the checks run first, then GitHub Actions updates the pods on EKS.
+![The shop in Argo CD, healthy and synced](docs/images/argocd-tree.png)
 
-![GitHub Actions deployment](docs/images/github-deploy.png)
+**A bad release:** the two new pods (broken hearts) cannot find their image. The five old pods keep the shop online.
 
-**Monitoring:** requests, response time, pods and nodes in CloudWatch.
+![A bad release in Argo CD](docs/images/argocd-bad-release.png)
 
-![CloudWatch dashboard](docs/images/cloudwatch-dashboard.png)
-
-**An order,** saved in PostgreSQL. The backend calculates the total, never the browser.
+**An order,** after logging in with Amazon Cognito. It is saved in PostgreSQL, and the backend calculates the total, never the browser.
 
 ![Order confirmation](docs/images/shop-order.png)
+
+**Monitoring:** requests, response time, pods and nodes in CloudWatch. The two peaks are my test traffic.
+
+![CloudWatch dashboard](docs/images/cloudwatch-dashboard.png)
 
 ## Find your way
 
@@ -226,7 +229,9 @@ Stopped for today? Tear it down and build it again tomorrow.
 - **A working image is not always a safe image.** The first ECR scan found 6 critical problems in the frontend image. They came from the base image, not from my code, so I updated NGINX and Alpine and pushed a new tag.
 - **A successful `terraform apply` is not the end.** Two dashboard panels stayed empty, because the search asked for the exact load balancer name. I only noticed by looking at the dashboard.
 - **The order of deleting matters.** The load balancer is created by Kubernetes, not by Terraform. The Ingress must go first, while the controller is still there to clean up.
-- **Logging in and being allowed are two steps.** The EKS access entry lets the GitHub role into the cluster, and Kubernetes RBAC decides what it may do there.
+- **Logging in and being allowed are two steps.** Cognito says who the customer is, and the backend decides which orders this customer may see.
+- **"Synced" does not mean "working".** Argo CD was synced with a broken release, because Git itself asked for the wrong image. I now look at both: synced and healthy.
+- **Public registries have limits.** My first release failed with `429 Too Many Requests`, while downloading the NGINX image. I compared the image digests and switched to a registry that has the same image. The shop stayed online, because the new tag goes into Git only after both images are pushed.
 
 ## Ideas for later
 - Your own domain, with HTTPS on the load balancer too (ACM + Route 53)
