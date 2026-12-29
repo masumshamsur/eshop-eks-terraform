@@ -15,7 +15,7 @@ export function HomePage() {
   return (
     <>
       <section className="intro">
-        <h1>Good things, delivered by GitHub</h1>
+        <h1>Good things, delivered by Argo CD</h1>
         <p>Headphones, backpacks, a plant for your desk. Pick what you like.</p>
       </section>
 
