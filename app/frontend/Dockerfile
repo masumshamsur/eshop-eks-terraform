@@ -10,7 +10,7 @@ RUN npm run build
 
 # ---------- 2. Run: NGINX with only the built files ----------
 # The "unprivileged" NGINX image runs as user 101, not root.
-FROM public.ecr.aws/nginx/nginx-unprivileged:1.30.9-alpine
+FROM ghcr.io/nginx/nginx-unprivileged:1.30.9-alpine
 # Install the latest security updates of Alpine Linux. This needs root; the app itself does not.
 USER root
 RUN apk upgrade --no-cache
