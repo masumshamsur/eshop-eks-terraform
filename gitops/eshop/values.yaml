@@ -3,7 +3,7 @@
 # The version that runs in the cluster. The deploy workflow writes a new tag here after
 # every release, and Argo CD follows. To go back: git revert that commit.
 image:
-  tag: "does-not-exist"
+  tag: "6dcfab0db075da1c5d56d6f833d577479b857837"
 
 # The rest is different in every AWS account, and this repository is public. So these stay
 # empty here. scripts/render-k8s.sh takes them from Terraform.
