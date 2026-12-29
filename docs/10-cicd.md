@@ -116,7 +116,7 @@ Get the password in a second terminal:
 kubectl -n argocd get secret argocd-initial-admin-secret -o jsonpath='{.data.password}' | base64 -d; echo
 ```
 
-Open **https://localhost:8081**, user `admin`. The browser warns you, because Argo CD made its own certificate. For your own tunnel that is fine. Click on `eshop` to see everything it manages.
+Open **https://localhost:8081**, user `admin`. The browser warns you, because Argo CD made its own certificate. For your own tunnel that is fine. Click on `eshop` to see everything it manages. [How to read that page](#how-to-read-the-argo-cd-tree).
 
 ### 6. Switch on automatic releases
 The role is not a password, but it contains your AWS account number. As a secret, GitHub hides it in the logs. Set `DEPLOY_ENABLED` last: it is the switch.
@@ -173,6 +173,23 @@ kubectl -n eshop scale deployment eshop-frontend --replicas=4
 ```bash
 kubectl -n eshop get deployment eshop-frontend
 ```
+
+## How to read the Argo CD tree
+
+![The eshop application in Argo CD, after the first release](images/argocd-tree.png)
+
+Read it from left to right: each part creates the next one.
+
+| Column | What it is |
+|---|---|
+| 1. `eshop` | the Argo CD Application |
+| 2. The 9 parts | the YAML files in Git: ConfigMap, Namespace, 2 Services, 2 Deployments, ExternalSecret, SecretStore and Ingress |
+| 3. `rs` and `secret` | made by Kubernetes and the External Secrets Operator, not by you |
+| 4. `pod` | the 5 running pods |
+
+- **Why are there 3 `rs` (ReplicaSets) for each Deployment?** Each one is a version of the pods: `rev:1` is the first deployment (Phase 7), `rev:2` is the restart in Phase 9, and `rev:3` is the new release. Only the newest one has pods. Kubernetes keeps the old ones so it can go back.
+- **💚 The heart** means healthy. **✅ The check mark** means the same as in Git. Pods have only a heart, because they are not in Git themselves.
+- **At the top** you see `main` and a commit ID. That is the commit GitHub made with the new tag.
 
 ## Good to know
 - **A green run does not mean "live".** It means: tested, in ECR, and in Git. Argo CD shows when it is live.
